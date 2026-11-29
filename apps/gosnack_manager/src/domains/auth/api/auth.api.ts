@@ -42,12 +42,22 @@ export async function signInWithPassword(supabase: SupabaseClient, { email, pass
  *
  * @param emailRedirectTo - URL de destino do link de confirmação enviado por email.
  */
-export async function signUpWithPassword(supabase: SupabaseClient, { email, password }: SignUpInput, emailRedirectTo?: string): Promise<AuthResult> {
+export async function signUpWithPassword(supabase: SupabaseClient, { email, password, firstName, lastName, role }: SignUpInput, emailRedirectTo?: string): Promise<AuthResult> {
   // Executar cadastro no Supabase Auth
   const { error } = await supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo },
+    options: {
+      // URL de destino do link de confirmação enviado por email:
+      emailRedirectTo,
+
+      // Metadados:
+      data: {
+        first_name: firstName,
+        last_name: lastName ?? null,
+        role: role,
+      },
+    },
   });
 
   return toResult(error); // Retornar resultado

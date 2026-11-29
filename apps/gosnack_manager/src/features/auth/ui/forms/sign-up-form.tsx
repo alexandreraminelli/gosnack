@@ -37,6 +37,9 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
   // IDs dos fields
   const emailId = useId();
   const passwordId = useId();
+  const firstNameId = useId();
+  const lastNameId = useId();
+  const roleId = useId();
 
   const router = useRouter();
 
@@ -76,6 +79,9 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
   const fieldErrors = state.status === "invalid" ? state.fieldErrors : undefined;
   const emailError = getValidationMessage(fieldErrors?.email?.[0]);
   const passwordError = getValidationMessage(fieldErrors?.password?.[0]);
+  const firstNameError = getValidationMessage(fieldErrors?.firstName?.[0]);
+  const lastNameError = getValidationMessage(fieldErrors?.lastName?.[0]);
+  const roleError = getValidationMessage(fieldErrors?.role?.[0]);
 
   // Erro para o Alert
   const errorDescription = state.status === "error" ? getErrorMessage(state.code).description : null;
@@ -93,9 +99,29 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
 
       <form action={formAction}>
         <FieldGroup>
-          {/* TODO(Sign-Up): adicionar campos de nome e sobrenome */}
+          {/* Campo Primeiro Nome ------------------------------------------ */}
+          <Field>
+            {/* Label */}
+            <FieldLabel htmlFor={firstNameId}>{texts("auth.fields.firstName.label")}</FieldLabel>
+            {/* Input */}
+            <Input id={firstNameId} name="firstName" type="text" autoComplete="given-name" placeholder={texts("auth.fields.firstName.placeholder")} required />
+            {/* Error */}
+            {firstNameError && <FieldError>{firstNameError}</FieldError>}
+          </Field>
 
-          {/* Campo E-mail */}
+          {/* Campo Sobrenome ---------------------------------------------- */}
+          <Field>
+            {/* Label */}
+            <FieldLabel htmlFor={lastNameId}>{texts("auth.fields.lastName.label")}</FieldLabel>
+            {/* Input */}
+            <Input id={lastNameId} name="lastName" type="text" autoComplete="family-name" placeholder={texts("auth.fields.lastName.placeholder")} required />
+            {/* Error */}
+            {lastNameError && <FieldError>{lastNameError}</FieldError>}
+          </Field>
+
+          {/* Campo Papel -------------------------------------------------- */}
+
+          {/* Campo Email -------------------------------------------------- */}
           <Field>
             {/* Label */}
             <FieldLabel htmlFor={emailId}>{texts("auth.fields.email.label")}</FieldLabel>
@@ -105,7 +131,7 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
             {emailError && <FieldError>{emailError}</FieldError>}
           </Field>
 
-          {/* Campo de Senha */}
+          {/* Campo Senha -------------------------------------------------- */}
           <Field>
             {/* Label */}
             <FieldLabel htmlFor={passwordId}>{texts("auth.fields.password.label")}</FieldLabel>
@@ -115,7 +141,7 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
             {passwordError && <FieldError>{passwordError}</FieldError>}
           </Field>
 
-          {/* Botão de submissão */}
+          {/* Botão De Submissão ------------------------------------------- */}
           <Field>
             <Button type="submit" className="w-full" disabled={isPending}>
               {isPending ? (

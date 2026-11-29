@@ -34,10 +34,13 @@ export async function signUpAction(_prevState: SignUpState, formData: FormData):
   // Extrair dados do formulário
   const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
+  const firstName = String(formData.get("firstName") ?? "");
+  const lastName = String(formData.get("lastName") ?? "");
+  const role = String(formData.get("role") ?? "");
   const next = formData.get("next");
 
   // Validar formulário
-  const parsed = signUpSchema.safeParse({ email, password });
+  const parsed = signUpSchema.safeParse({ email, password, firstName, lastName, role });
   if (!parsed.success) {
     const { fieldErrors } = z.flattenError(parsed.error);
     return {
@@ -46,6 +49,9 @@ export async function signUpAction(_prevState: SignUpState, formData: FormData):
       fieldErrors: {
         email: fieldErrors.email?.[0],
         password: fieldErrors.password?.[0],
+        firstName: fieldErrors.firstName?.[0],
+        lastName: fieldErrors.lastName?.[0],
+        role: fieldErrors.role?.[0],
       },
     };
   }

@@ -27,6 +27,14 @@
         "label": "Senha",
         "show": "Mostrar senha",
         "hide": "Ocultar senha"
+      },
+      "firstName": {
+        "label": "Primeiro Nome",
+        "placeholder": "Digite seu primeiro nome"
+      },
+      "lastName": {
+        "label": "Sobrenome",
+        "placeholder": "Digite seu sobrenome"
       }
     },
     "backToLogin": "Voltar para o login",
@@ -131,6 +139,45 @@
   "profile": {
     "myAccount": {
       "label": "Minha Conta"
+    },
+
+    "role": {
+      "label": "Função",
+      "placeholder": "Selecione o papel do usuário",
+      "options": {
+        "student": {
+          "singular": "Aluno",
+          "plural": "Alunos"
+        },
+        "teacher": {
+          "singular": "Professor",
+          "plural": "Professores"
+        },
+        "coordinator": {
+          "singular": "Coordenador",
+          "plural": "Coordenadores"
+        },
+        "staff": {
+          "singular": "Funcionário do Colégio",
+          "plural": "Funcionários do Colégio"
+        },
+        "guardian": {
+          "singular": "Responsável",
+          "plural": "Responsáveis"
+        },
+        "employee": {
+          "singular": "Funcionário da Lanchonete",
+          "plural": "Funcionários da Lanchonete"
+        },
+        "manager": {
+          "singular": "Gerente da Lanchonete",
+          "plural": "Gerentes da Lanchonete"
+        },
+        "admin": {
+          "singular": "Administrador do Sistema",
+          "plural": "Administradores do Sistema"
+        }
+      }
     }
   },
 
