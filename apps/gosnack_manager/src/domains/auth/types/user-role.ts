@@ -1,7 +1,12 @@
 /**
- * Papel do usuário no sistema.
+ * Lista de papéis de usuário no sistema.
  */
-export type UserRole = "student" | "teacher" | "coordinator" | "staff" | "guardian" | "employee" | "manager" | "admin";
+export const USER_ROLES = ["student", "teacher", "coordinator", "staff", "guardian", "employee", "manager", "admin"] as const;
+
+/**
+ * Tipagem dos papeis do usuário no sistema.
+ */
+export type UserRole = (typeof USER_ROLES)[number];
 
 /**
  * Papéis que são apenas clientes do aplicativo.

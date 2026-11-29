@@ -11,3 +11,4 @@ export * from "./schemas/sign-up.schema";
 
 // Types
 export * from "./types/auth-error";
+export * from "./types/user-role";

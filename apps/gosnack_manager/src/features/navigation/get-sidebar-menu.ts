@@ -1,5 +1,5 @@
+import { UserRole } from "@/domains/auth";
 import { SidebarMenuGroup } from "@/ui/layout/sidebar/sidebar-menu.types";
-import { UserRole } from "../../domains/auth/types/user-role";
 import { SIDEBAR_MENU } from "../navigation/sidebar-menu.config";
 
 /**
