@@ -162,8 +162,8 @@
           "plural": "Funcionários do Colégio"
         },
         "guardian": {
-          "singular": "Responsável",
-          "plural": "Responsáveis"
+          "singular": "Pai / Responsável",
+          "plural": "Pais / Responsáveis"
         },
         "employee": {
           "singular": "Funcionário da Lanchonete",

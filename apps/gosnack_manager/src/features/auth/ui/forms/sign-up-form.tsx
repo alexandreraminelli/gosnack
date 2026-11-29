@@ -17,6 +17,8 @@ import { useRouter } from "next/navigation";
 import { signUpAction, SignUpState } from "../../actions/sign-up.action";
 import { useAuthErrorMessage } from "../../hooks/use-auth-error-message";
 import PasswordInput from "../../ui/password-input";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/ui/primitives/select";
+import { USER_ROLES } from "@/domains/auth";
 
 /**
  * Estado inicial do formulário de cadastro.
@@ -40,6 +42,12 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
   const firstNameId = useId();
   const lastNameId = useId();
   const roleId = useId();
+
+  // Opções de funções
+  const roleItems = USER_ROLES.map((role) => ({
+    value: role,
+    label: texts(`profile.role.options.${role}.singular`),
+  }));
 
   const router = useRouter();
 
@@ -120,6 +128,32 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
           </Field>
 
           {/* Campo Papel -------------------------------------------------- */}
+          <Field>
+            {/* Label */}
+            <FieldLabel htmlFor={roleId}>{texts("profile.role.label")}</FieldLabel>
+
+            {/* Select */}
+            <Select items={roleItems} name="role">
+              {/* Trigger */}
+              <SelectTrigger>
+                <SelectValue placeholder={texts("profile.role.placeholder")} />
+              </SelectTrigger>
+
+              {/* Content */}
+              <SelectContent>
+                <SelectGroup>
+                  {roleItems.map((role) => (
+                    <SelectItem key={role.value} value={role.value}>
+                      {role.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+
+            {/* Error */}
+            {roleError && <FieldError>{roleError}</FieldError>}
+          </Field>
 
           {/* Campo Email -------------------------------------------------- */}
           <Field>
