@@ -1,5 +1,5 @@
 import { SidebarIcon } from "@/ui/layout/sidebar/sidebar-menu.types";
-import { UserRole } from "../../domains/auth/types/user-role";
+import { UserRole } from "../../../domains/auth/types/user-role";
 
 /**
  * Configuração de um item do menu lateral.

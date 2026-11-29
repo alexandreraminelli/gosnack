@@ -1,6 +1,6 @@
 import AppSidebarHeader from "@/ui/layout/sidebar/app-sidebar-header";
-import NavSidebar from "@/ui/layout/sidebar/nav-sidebar";
-import NavSidebarSkeleton from "@/ui/layout/sidebar/nav-sidebar-skeleton";
+import NavSidebar from "@/features/navigation/ui/nav-sidebar";
+import NavSidebarSkeleton from "@/features/navigation/ui/nav-sidebar-skeleton";
 import NavUser from "@/ui/layout/sidebar/nav-user";
 import { Sidebar, SidebarContent, SidebarSeparator, SidebarFooter } from "@/ui/primitives/sidebar";
 import { Suspense } from "react";

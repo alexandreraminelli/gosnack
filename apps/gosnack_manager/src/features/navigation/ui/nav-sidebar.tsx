@@ -1,13 +1,12 @@
 "use client";
 
-/* eslint-disable no-restricted-imports */
-import { UserRole } from "@/domains/auth/types/user-role";
-import { getSidebarMenu } from "@/features/navigation";
+import { UserRole } from "@/domains/auth";
 import { SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/ui/primitives/sidebar";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getSidebarMenu } from "../application/get-sidebar-menu";
 
 /**
  * Menu de navegação do sidebar.
