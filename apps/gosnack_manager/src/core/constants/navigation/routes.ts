@@ -4,6 +4,7 @@
 export const ROUTES = {
   /* Autenticação ----------------------------------------------------------- */
   auth: {
+    base: "/auth",
     login: "/auth/login",
     forgotPassword: "/auth/recuperar-senha",
     updatePassword: "/auth/atualizar-senha",

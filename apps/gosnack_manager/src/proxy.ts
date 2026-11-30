@@ -5,7 +5,9 @@ import { updateSession } from "@/core/supabase/session";
 /**
  * Proxy que atualiza a sessão do usuário com base no request recebido.
  *
- * Se o usuário não estiver autenticado e tentar acessar uma rota protegida, ele será redirecionado para a página de login.
+ * Redireciona o usuário de acordo com seu estado de autenticação:
+ * - Usuários não autenticados que tentam acessar rotas protegidas são redirecionados para a página de login.
+ * - Usuários autenticados que tentam acessar rotas de autenticação para não autenticados são redirecionados para a página inicial.
  */
 export async function proxy(request: NextRequest) {
   return await updateSession(request);
