@@ -4,7 +4,7 @@ import { Skeleton } from "@/ui/primitives/skeleton";
 /**
  * Skeleton do `NavSidebar`.
  */
-export default function NavSidebarSkeleton() {
+export function NavSidebarSkeleton() {
   return (
     <>
       {Array.from({ length: 3 }).map((_, index) => (

@@ -21,7 +21,7 @@ interface UserData {
 /**
  * Menu de navegação de opções do usuário no sidebar.
  */
-export default function NavUser() {
+export function NavUser() {
   const { isMobile } = useSidebar();
   const texts = useTranslations("core");
 

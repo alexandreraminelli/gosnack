@@ -1,5 +1,5 @@
-import AppHeader from "@/ui/layout/header/app-header";
-import AppSidebar from "@/ui/layout/sidebar/app-sidebar";
+import AppHeader from "@/app/(private)/_components/app-header";
+import AppSidebar from "@/app/(private)/_components/app-sidebar";
 import { SidebarProvider } from "@/ui/primitives/sidebar";
 
 /**

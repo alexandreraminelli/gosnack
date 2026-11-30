@@ -1,6 +1,6 @@
 import { UserRole } from "@/domains/auth";
-import { SidebarMenuGroup } from "@/ui/layout/sidebar/sidebar-menu.types";
 import { SIDEBAR_MENU } from "../model/sidebar-menu.config";
+import { SidebarMenuGroup } from "../model/sidebar-menu.types";
 
 /**
  * Monta o menu da sidebar para o papel, filtrando grupos e itens.

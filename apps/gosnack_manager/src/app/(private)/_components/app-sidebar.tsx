@@ -1,9 +1,8 @@
-import AppSidebarHeader from "@/ui/layout/sidebar/app-sidebar-header";
-import NavSidebar from "@/features/navigation/ui/nav-sidebar";
-import NavSidebarSkeleton from "@/features/navigation/ui/nav-sidebar-skeleton";
-import NavUser from "@/ui/layout/sidebar/nav-user";
+import { NavSidebar, NavSidebarSkeleton } from "@/features/navigation";
+import AppSidebarHeader from "@/app/(private)/_components/app-sidebar-header";
 import { Sidebar, SidebarContent, SidebarSeparator, SidebarFooter } from "@/ui/primitives/sidebar";
 import { Suspense } from "react";
+import { NavUser } from "@/features/profile";
 
 /**
  * Sidebar do dashboard.

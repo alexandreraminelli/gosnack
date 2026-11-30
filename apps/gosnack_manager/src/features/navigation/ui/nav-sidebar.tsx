@@ -11,7 +11,7 @@ import { getSidebarMenu } from "../application/get-sidebar-menu";
 /**
  * Menu de navegação do sidebar.
  */
-export default function NavSidebar() {
+export function NavSidebar() {
   const texts = useTranslations("core");
   // TODO: Obter papel do usuário da sessão
   const role: UserRole = "admin";

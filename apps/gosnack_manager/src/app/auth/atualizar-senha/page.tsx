@@ -1,6 +1,6 @@
-import { UpdatePasswordForm } from "@/features/auth/ui/forms/update-password-form";
-
 // TODO: Adaptar esse arquivo gerado automaticamente pelo `pnpm dlx shadcn@latest add @supabase/password-based-auth-nextjs` para o projeto
+
+import { UpdatePasswordForm } from "@/features/auth";
 
 export default function Page() {
   return (

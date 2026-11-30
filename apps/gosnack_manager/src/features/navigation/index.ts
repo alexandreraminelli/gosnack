@@ -4,6 +4,7 @@ export * from "./application/get-sidebar-menu";
 // Model
 export * from "./model/navigation.types";
 export * from "./model/sidebar-menu.config";
+export * from "./model/sidebar-menu.types";
 
 // UI
 export * from "./ui/nav-sidebar";
