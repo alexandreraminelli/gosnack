@@ -11,6 +11,9 @@ import { useTranslations } from "next-intl";
 import { useLogoutToast } from "../../profile/hooks/use-logout-toast";
 
 /* Props -------------------------------------------------------------------- */
+/**
+ * Props de {@link NavUser}.
+ */
 interface Props {
   profile: Profile;
   onLogout: () => Promise<AuthResult>;
@@ -33,10 +36,10 @@ export function NavUser({ profile, onLogout }: Props) {
         <DropdownMenu>
           {/* Trigger ------------------------------------------------------ */}
           <DropdownMenuTrigger
+            // Evitar que botão fique deslocado
+            className="group-data-[collapsible=icon]:px-0! py-6"
             render={
               <SidebarMenuButton
-                // Evitar que botão fique deslocado
-                className="group-data-[collapsible=icon]:p-0!"
                 // Tooltip: nome + email
                 tooltip={`${getFullName(profile.firstName, profile.lastName ?? "")} ${profile.email && `(${profile.email})`}`}
               />
