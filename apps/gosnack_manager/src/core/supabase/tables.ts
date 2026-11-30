@@ -238,6 +238,18 @@ export const TABLES = {
    */
   profile: {
     table: "profile",
+    columns: {
+      uid: "uid",
+      firstName: "first_name",
+      lastName: "last_name",
+      role: "role",
+      email: "email",
+      phone: "phone",
+      stripeCustomerId: "stripe_customer_id",
+      active: "active",
+      createdAt: "created_at",
+      schoolUnitId: "school_unit_id",
+    },
   },
 
   /* ------------------------------------------------------------------------ */
