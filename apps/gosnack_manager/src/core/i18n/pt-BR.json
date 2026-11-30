@@ -89,15 +89,9 @@
     },
     "logout": {
       "label": "Sair da conta",
-      "loading": {
-        "title": "Saindo..."
-      },
-      "success": {
-        "title": "Logout bem-sucedido"
-      },
-      "error": {
-        "title": "Erro ao encerrar sessão"
-      }
+      "loading": "Saindo...",
+      "success": "Logout bem-sucedido",
+      "error": "Erro ao encerrar sessão"
     }
   },
 

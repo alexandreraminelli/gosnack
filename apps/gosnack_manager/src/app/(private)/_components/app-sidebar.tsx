@@ -3,7 +3,7 @@ import AppSidebarHeader from "@/app/(private)/_components/app-sidebar-header";
 import { Sidebar, SidebarContent, SidebarSeparator, SidebarFooter } from "@/ui/primitives/sidebar";
 import { Suspense } from "react";
 import { NavUser } from "@/features/profile";
-import { getCurrentProfile } from "@/features/auth";
+import { getCurrentProfile, logoutAction } from "@/features/auth";
 
 /**
  * Sidebar do dashboard.
@@ -28,7 +28,7 @@ export default async function AppSidebar() {
       {/* Footer */}
       <SidebarSeparator className="mx-0" />
       <SidebarFooter>
-        <NavUser profile={profile} />
+        <NavUser profile={profile} onLogout={logoutAction} />
       </SidebarFooter>
     </Sidebar>
   );

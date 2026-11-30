@@ -2,26 +2,31 @@
 
 import { ICONS } from "@/core/constants/icons";
 import { getFullName, getInitials } from "@/core/lib/user.utils";
-import { Profile } from "@/domains/auth";
+import { AuthResult, Profile } from "@/domains/auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/ui/primitives/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/ui/primitives/dropdown-menu";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/ui/primitives/sidebar";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
+import { useLogoutToast } from "../../profile/hooks/use-logout-toast";
 
 /* Props -------------------------------------------------------------------- */
 interface Props {
   profile: Profile;
+  onLogout: () => Promise<AuthResult>;
 }
 
 /* Component ---------------------------------------------------------------- */
 /**
  * Menu de navegação de opções do usuário no sidebar.
  */
-export function NavUser({ profile }: Props) {
+export function NavUser({ profile, onLogout }: Props) {
   const { isMobile } = useSidebar();
   const texts = useTranslations("core");
 
+  const showLogoutToast = useLogoutToast();
+
+  /* Component -------------------------------------------------------------- */
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -68,8 +73,8 @@ export function NavUser({ profile }: Props) {
                 <span>{texts("profile.myAccount.label")}</span>
               </DropdownMenuItem>
 
-              {/* TODO: Botão de logout */}
-              <DropdownMenuItem variant="destructive">
+              {/* Botão de logout */}
+              <DropdownMenuItem variant="destructive" onClick={() => showLogoutToast(onLogout)}>
                 <HugeiconsIcon icon={ICONS.auth.logout} />
                 <span>{texts("auth.logout.label")}</span>
               </DropdownMenuItem>
@@ -84,7 +89,7 @@ export function NavUser({ profile }: Props) {
 /**
  * Tile com avatar, nome do usuário e e-mail.
  */
-function UserTile({ profile }: Props) {
+function UserTile({ profile }: Pick<Props, "profile">) {
   return (
     <>
       {/* Avatar ----------------------------------------------------------- */}

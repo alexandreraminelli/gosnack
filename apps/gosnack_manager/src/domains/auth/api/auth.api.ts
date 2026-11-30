@@ -7,7 +7,7 @@ import { AuthError, SupabaseClient } from "@supabase/supabase-js";
 /**
  * Resultado padrão das operações de autenticação.
  */
-type AuthResult = { error: AuthErrorCode | null };
+export type AuthResult = { error: AuthErrorCode | null };
 
 /**
  * Converter erro do Supabase Auth, se houver, em um resultado serializável.
