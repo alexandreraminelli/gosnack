@@ -98,7 +98,21 @@
   "entities": {
     "unit": {
       "singular": "Unidade",
-      "plural": "Unidades"
+      "fullSingular": "Unidade Escolar",
+      "plural": "Unidades",
+      "fullPlural": "Unidades Escolares",
+      "management": {
+        "title": "Gerenciar Unidades",
+        "subtitle": "Gerencie as unidades escolares e suas lanchonetes associadas."
+      },
+      "actions": {
+        "add": {
+          "label": "Adicionar Unidade",
+          "success": {
+            "title": "Unidade adicionada com sucesso"
+          }
+        }
+      }
     },
     "cafeteria": {
       "singular": "Lanchonete",
