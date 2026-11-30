@@ -1,6 +1,7 @@
 "use client";
 
 import { ICONS } from "@/core/constants/icons";
+import { IMAGES } from "@/core/constants/images";
 import { ROUTES } from "@/core/constants/navigation/routes";
 import { Button } from "@/ui/primitives/button";
 import EmptyMessage from "@/ui/shared/feedback/empty-message";
@@ -17,7 +18,7 @@ export default function NotFoundPage() {
   const router = useRouter();
 
   return (
-    <EmptyMessage title={texts("error.notFoundPage.title")} description={[texts("error.notFoundPage.description1")]}>
+    <EmptyMessage title={texts("error.notFoundPage.title")} description={[texts("error.notFoundPage.description1")]} image={IMAGES.illustrations.notFound}>
       {/* Botão de voltar */}
       <Button size="lg" variant="outline" onClick={() => router.back()}>
         <HugeiconsIcon icon={ICONS.arrow.back} />
