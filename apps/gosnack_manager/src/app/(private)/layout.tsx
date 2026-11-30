@@ -1,6 +1,7 @@
 import AppHeader from "@/app/(private)/_components/app-header";
 import AppSidebar from "@/app/(private)/_components/app-sidebar";
 import { SidebarProvider } from "@/ui/primitives/sidebar";
+import { Suspense } from "react";
 
 /**
  * Layout das páginas privadas do sistema.
@@ -11,7 +12,9 @@ export default function PrivateLayout({ children }: { children: React.ReactNode 
       <SidebarProvider>
         <div className="flex flex-1">
           {/* Sidebar */}
-          <AppSidebar />
+          <Suspense fallback={<></>}>
+            <AppSidebar />
+          </Suspense>
 
           <div className="flex flex-col flex-1">
             {/* Header */}

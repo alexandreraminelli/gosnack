@@ -2,47 +2,41 @@
 
 import { ICONS } from "@/core/constants/icons";
 import { getFullName, getInitials } from "@/core/lib/user.utils";
+import { Profile } from "@/domains/auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/ui/primitives/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/ui/primitives/dropdown-menu";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/ui/primitives/sidebar";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 
-/**
- * Dados do usuário pro componente.
- */
-interface UserData {
-  firstName: string;
-  lastName: string;
-  email?: string;
-  avatarUrl?: string;
+/* Props -------------------------------------------------------------------- */
+interface Props {
+  profile: Profile;
 }
 
+/* Component ---------------------------------------------------------------- */
 /**
  * Menu de navegação de opções do usuário no sidebar.
  */
-export function NavUser() {
+export function NavUser({ profile }: Props) {
   const { isMobile } = useSidebar();
   const texts = useTranslations("core");
-
-  // TODO: Obter dados do usuário
-  const userData: UserData = {
-    firstName: "Alexandre",
-    lastName: "Raminelli",
-    email: "alexandre.raminelli05@gmail.com",
-  };
-
-  // TODO: Criar utilitário para obter nome completo do usuário
-  const tooltipText = `${getFullName(userData.firstName, userData.lastName)} ${userData.email && `(${userData.email})`}`;
 
   return (
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
           {/* Trigger ------------------------------------------------------ */}
-          <DropdownMenuTrigger render={<SidebarMenuButton tooltip={tooltipText} />}>
+          <DropdownMenuTrigger
+            render={
+              <SidebarMenuButton
+                // Tooltip: nome + email
+                tooltip={`${getFullName(profile.firstName, profile.lastName ?? "")} ${profile.email && `(${profile.email})`}`}
+              />
+            }
+          >
             {/* User Tile */}
-            <UserTile userData={userData} />
+            <UserTile profile={profile} />
 
             {/* Arrow */}
             <HugeiconsIcon icon={isMobile ? ICONS.arrow.up : ICONS.arrow.right} className="ms-auto" />
@@ -59,7 +53,7 @@ export function NavUser() {
               {/* User Info -------------------------------------------------- */}
               <DropdownMenuLabel>
                 <div className="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
-                  <UserTile userData={userData} />
+                  <UserTile profile={profile} />
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -88,22 +82,22 @@ export function NavUser() {
 /**
  * Tile com avatar, nome do usuário e e-mail.
  */
-function UserTile({ userData }: { userData: UserData }) {
+function UserTile({ profile }: Props) {
   return (
     <>
       {/* Avatar ----------------------------------------------------------- */}
       <Avatar>
-        <AvatarImage src={userData.avatarUrl} />
-        <AvatarFallback className="bg-accent-foreground text-accent">{getInitials(userData.firstName, userData.lastName) || <HugeiconsIcon icon={ICONS.profile.user} />}</AvatarFallback>
+        <AvatarImage src={profile.avatarUrl} />
+        <AvatarFallback className="bg-accent-foreground text-accent">{getInitials(profile.firstName, profile.lastName ?? "") || <HugeiconsIcon icon={ICONS.profile.user} />}</AvatarFallback>
       </Avatar>
 
       {/* Info ------------------------------------------------------------- */}
       <div className="grid flex-1 text-start text-sm leading-tight text-foreground">
         {/* Nome */}
-        <span className="truncate font-medium">{getFullName(userData.firstName, userData.lastName)}</span>
+        <span className="truncate font-medium">{getFullName(profile.firstName, profile.lastName ?? "")}</span>
 
         {/* E-mail */}
-        <span className="truncate text-xs">{userData.email}</span>
+        <span className="truncate text-xs">{profile.email}</span>
       </div>
     </>
   );

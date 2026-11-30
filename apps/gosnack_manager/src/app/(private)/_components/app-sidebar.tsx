@@ -3,11 +3,16 @@ import AppSidebarHeader from "@/app/(private)/_components/app-sidebar-header";
 import { Sidebar, SidebarContent, SidebarSeparator, SidebarFooter } from "@/ui/primitives/sidebar";
 import { Suspense } from "react";
 import { NavUser } from "@/features/profile";
+import { getCurrentProfile } from "@/features/auth";
 
 /**
  * Sidebar do dashboard.
  */
-export default function AppSidebar() {
+export default async function AppSidebar() {
+  // Obter dados do usuário
+  const profile = await getCurrentProfile();
+  if (!profile) return null;
+
   return (
     <Sidebar variant="sidebar" collapsible="icon">
       {/* Header */}
@@ -16,14 +21,14 @@ export default function AppSidebar() {
       {/* Nav Menu */}
       <SidebarContent>
         <Suspense fallback={<NavSidebarSkeleton />}>
-          <NavSidebar />
+          <NavSidebar role={profile.role} />
         </Suspense>
       </SidebarContent>
 
       {/* Footer */}
       <SidebarSeparator className="mx-0" />
       <SidebarFooter>
-        <NavUser />
+        <NavUser profile={profile} />
       </SidebarFooter>
     </Sidebar>
   );

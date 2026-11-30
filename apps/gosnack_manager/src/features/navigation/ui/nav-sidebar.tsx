@@ -8,13 +8,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getSidebarMenu } from "../application/get-sidebar-menu";
 
+/** Props de `NavSidebar`. */
+interface Props {
+  role: UserRole;
+}
+
 /**
  * Menu de navegação do sidebar.
  */
-export function NavSidebar() {
+export function NavSidebar({ role }: Props) {
   const texts = useTranslations("core");
-  // TODO: Obter papel do usuário da sessão
-  const role: UserRole = "admin";
   const menu = getSidebarMenu(role, (key) => texts(key as never));
 
   const pathname = usePathname(); // Obtém a rota atual para destacar o item ativo

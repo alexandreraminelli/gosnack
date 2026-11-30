@@ -8,6 +8,9 @@ export * from "./actions/sign-up.action";
 /* Hooks -------------------------------------------------------------------- */
 export * from "./hooks/use-auth-error-message";
 
+/* Queries ------------------------------------------------------------------ */
+export * from "./queries/get-current-profile";
+
 /* UI ----------------------------------------------------------------------- */
 
 export * from "./ui/forms/forgot-password-form";

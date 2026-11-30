@@ -28,4 +28,9 @@ export interface Profile {
    * Papel do usuário.
    */
   role: UserRole;
+
+  /**
+   * URL do avatar do usuário.
+   */
+  avatarUrl?: string;
 }
