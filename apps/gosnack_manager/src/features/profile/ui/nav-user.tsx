@@ -30,6 +30,8 @@ export function NavUser({ profile }: Props) {
           <DropdownMenuTrigger
             render={
               <SidebarMenuButton
+                // Evitar que botão fique deslocado
+                className="group-data-[collapsible=icon]:p-0!"
                 // Tooltip: nome + email
                 tooltip={`${getFullName(profile.firstName, profile.lastName ?? "")} ${profile.email && `(${profile.email})`}`}
               />
