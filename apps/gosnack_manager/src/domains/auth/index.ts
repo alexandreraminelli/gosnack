@@ -1,5 +1,6 @@
 // API
 export * from "./api/auth.api";
+export * from "./api/profile.api";
 
 // Mappers
 export * from "./mappers/auth-error.mapper";
