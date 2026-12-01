@@ -121,9 +121,11 @@
           "labelFull": "Adicionar Unidade Escolar",
           "subtitle": "Adicione uma nova unidade ao sistema.",
           "loading": "Criando unidade...",
-          "success": {
-            "title": "Unidade adicionada com sucesso"
-          }
+          "success": "Unidade adicionada com sucesso",
+          "error": "Erro ao adicionar unidade"
+        },
+        "view": {
+          "label": "Ver unidade"
         }
       },
 
