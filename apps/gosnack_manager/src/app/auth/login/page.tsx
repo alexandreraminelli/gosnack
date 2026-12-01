@@ -2,10 +2,13 @@ import { LoginForm, SignUpForm } from "@/features/auth";
 import { Button } from "@/ui/primitives/button";
 import { CardHeader } from "@/ui/primitives/card";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/ui/primitives/sheet";
+import { Heading } from "@/ui/typography/heading";
+import { Text } from "@/ui/typography/text";
 import { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
+/* Metadata ----------------------------------------------------------------- */
 /**
  * Metadados da página de login.
  */
@@ -17,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/* Page --------------------------------------------------------------------- */
 /**
  * Página de login.
  */
@@ -30,12 +34,14 @@ export default function LoginPage() {
         {/* Header */}
         <CardHeader className="px-0 space-y-2 text-center md:text-start">
           {/* Título */}
-          <h1 className="text-2xl font-bold">
-            {texts("appName.complete")} <br />
+          <Heading level="h1" size="h2">
+            {texts("appName.complete")}
+          </Heading>
+          <Heading level="h2" size="h3">
             {texts("auth.login.title")}
-          </h1>
-          {/* <CardDescription>{texts("subtitle")}</CardDescription> */}
-          <p className="text-muted-foreground text-base">{texts("auth.login.subtitle")}</p>
+          </Heading>
+          {/* Subtítulo */}
+          <Text variant="lead">{texts("auth.login.subtitle")}</Text>
         </CardHeader>
 
         {/* Form */}
