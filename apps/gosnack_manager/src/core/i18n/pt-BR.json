@@ -105,6 +105,9 @@
       "fields": {
         "name": {
           "label": "Nome da unidade"
+        },
+        "address": {
+          "label": "Endereço"
         }
       },
 
@@ -117,6 +120,7 @@
           "label": "Adicionar Unidade",
           "labelFull": "Adicionar Unidade Escolar",
           "subtitle": "Adicione uma nova unidade ao sistema.",
+          "loading": "Criando unidade...",
           "success": {
             "title": "Unidade adicionada com sucesso"
           }

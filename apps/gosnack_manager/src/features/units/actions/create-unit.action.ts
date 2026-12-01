@@ -5,6 +5,7 @@ import { createClient } from "@/core/supabase/server";
 import { createUnit, createUnitSchema } from "@/domains/units";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import z from "zod";
 
 /* States ------------------------------------------------------------------- */
 /**
@@ -35,7 +36,7 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
   // Validar formulário
   const parsed = createUnitSchema.safeParse(values);
   if (!parsed.success) {
-    const flat = parsed.error.flatten().fieldErrors;
+    const flat = z.flattenError(parsed.error).fieldErrors;
     return {
       values,
       fieldErrors: {
