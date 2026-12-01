@@ -12,7 +12,7 @@ import z from "zod";
  */
 export type CreateUnitState =
   | { status: "idle" }
-  | { status: "success"; unitId: string }
+  | { status: "success"; unitId: string; name: string }
   | {
       status: "error";
       formError?: string;
@@ -64,5 +64,6 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
 
   // Redirecionar para a lista de unidades
   revalidatePath(ROUTES.units.list);
-  return { status: "success", unitId: result.id };
+  // Retornar dados da unidade
+  return { status: "success", unitId: result.id, name: parsed.data.name };
 }

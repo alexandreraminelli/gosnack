@@ -21,6 +21,7 @@ export function useCreateUnitFeedback(state: CreateUnitState) {
     toast.add({
       type: "success",
       title: texts("entities.unit.actions.add.success"),
+      description: state.name,
       // Botão de Ver Unidade
       actionProps: {
         children: texts("entities.unit.actions.view.label"),
