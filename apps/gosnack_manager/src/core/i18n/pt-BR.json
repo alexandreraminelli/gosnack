@@ -108,12 +108,6 @@
         }
       },
 
-      "validation": {
-        "nameRequired": "O nome da unidade é obrigatório.",
-        "nameTooLong": "O nome da unidade deve ter no máximo 50 caracteres.",
-        "addressRequired": "O endereço da unidade é obrigatório."
-      },
-
       "management": {
         "title": "Gerenciar Unidades",
         "subtitle": "Gerencie as unidades escolares e suas lanchonetes associadas."
@@ -127,6 +121,18 @@
             "title": "Unidade adicionada com sucesso"
           }
         }
+      },
+
+      "validation": {
+        "nameRequired": "O nome da unidade é obrigatório.",
+        "nameTooLong": "O nome da unidade deve ter no máximo 50 caracteres.",
+        "addressRequired": "O endereço da unidade é obrigatório.",
+        "nameDuplicate": "Já existe uma unidade com este nome.",
+        "addressDuplicate": "Já existe uma unidade com este endereço."
+      },
+
+      "errors": {
+        "createFailed": "Falha ao criar a unidade. Por favor, tente novamente."
       }
     },
     "cafeteria": {
