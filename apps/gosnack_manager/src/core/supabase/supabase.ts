@@ -43,6 +43,7 @@ export type Database = {
           name: string;
           school_unit_id: string;
         };
+        ComputedFields: never;
         Insert: {
           active?: boolean;
           id?: string;
@@ -78,6 +79,7 @@ export type Database = {
           is_manager: boolean;
           profile_uid: string;
         };
+        ComputedFields: never;
         Insert: {
           available_to_prepare_orders?: boolean;
           cafeteria_id: string;
@@ -115,6 +117,7 @@ export type Database = {
           opens_at: string;
           weekly_period: Database["public"]["Enums"]["weekly_period"];
         };
+        ComputedFields: never;
         Insert: {
           cafeteria_id: string;
           closes_at: string;
@@ -151,6 +154,7 @@ export type Database = {
           name: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active?: boolean;
           cafeteria_id: string;
@@ -187,6 +191,7 @@ export type Database = {
         Row: {
           menu_item_id: string;
         };
+        ComputedFields: never;
         Insert: {
           menu_item_id: string;
         };
@@ -209,6 +214,7 @@ export type Database = {
           product_menu_item_id: string;
           quantity: number;
         };
+        ComputedFields: never;
         Insert: {
           combo_menu_item_id: string;
           product_menu_item_id: string;
@@ -242,6 +248,7 @@ export type Database = {
           id: string;
           name: string;
         };
+        ComputedFields: never;
         Insert: {
           icon_url?: string | null;
           id?: string;
@@ -264,6 +271,7 @@ export type Database = {
           role: Database["public"]["Enums"]["user_role"];
           start_at: string | null;
         };
+        ComputedFields: never;
         Insert: {
           active?: boolean;
           end_at?: string | null;
@@ -296,6 +304,7 @@ export type Database = {
         Row: {
           profile_uid: string;
         };
+        ComputedFields: never;
         Insert: {
           profile_uid: string;
         };
@@ -326,6 +335,7 @@ export type Database = {
           price: number;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           available?: boolean;
           cafeteria_id: string;
@@ -380,6 +390,7 @@ export type Database = {
           quantity: number;
           unit_price: number;
         };
+        ComputedFields: never;
         Insert: {
           discount?: number;
           id?: string;
@@ -433,6 +444,7 @@ export type Database = {
           total: number | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           cafeteria_employee_profile_uid?: string | null;
           cafeteria_id: string;
@@ -445,7 +457,7 @@ export type Database = {
           profile_uid: string;
           status?: Database["public"]["Enums"]["order_status"];
           subtotal: number;
-          total?: number | null;
+          total?: never;
           updated_at?: string;
         };
         Update: {
@@ -460,7 +472,7 @@ export type Database = {
           profile_uid?: string;
           status?: Database["public"]["Enums"]["order_status"];
           subtotal?: number;
-          total?: number | null;
+          total?: never;
           updated_at?: string;
         };
         Relationships: [
@@ -493,6 +505,7 @@ export type Database = {
           stock_quantity: number | null;
           tracks_stock: boolean;
         };
+        ComputedFields: never;
         Insert: {
           menu_item_id: string;
           stock_quantity?: number | null;
@@ -518,6 +531,7 @@ export type Database = {
           dietary_restriction_id: string;
           product_menu_item_id: string;
         };
+        ComputedFields: never;
         Insert: {
           dietary_restriction_id: string;
           product_menu_item_id: string;
@@ -556,6 +570,7 @@ export type Database = {
           stripe_customer_id: string | null;
           uid: string;
         };
+        ComputedFields: never;
         Insert: {
           active?: boolean;
           created_at?: string;
@@ -598,6 +613,7 @@ export type Database = {
           profile_uid: string;
           rating: number;
         };
+        ComputedFields: never;
         Insert: {
           comment?: string | null;
           created_at?: string;
@@ -631,6 +647,7 @@ export type Database = {
           marked_for_deletion: boolean;
           name: string;
         };
+        ComputedFields: never;
         Insert: {
           active?: boolean;
           address: string;
@@ -653,6 +670,7 @@ export type Database = {
         Row: {
           profile_uid: string;
         };
+        ComputedFields: never;
         Insert: {
           profile_uid: string;
         };
@@ -674,6 +692,7 @@ export type Database = {
           guard_profile_uid: string;
           student_profile_uid: string;
         };
+        ComputedFields: never;
         Insert: {
           guard_profile_uid: string;
           student_profile_uid: string;
@@ -704,6 +723,7 @@ export type Database = {
           dietary_restriction_id: string;
           profile_uid: string;
         };
+        ComputedFields: never;
         Insert: {
           dietary_restriction_id: string;
           profile_uid: string;
@@ -734,7 +754,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
     };
     Enums: {
       cancellation_source: "customer" | "cafeteria";
