@@ -5,10 +5,10 @@ import z from "zod";
  */
 export const createUnitSchema = z.object({
   /** Validação do campo de nome. */
-  name: z.string().trim().min(1, "unit.validation.nameRequired").max(50, "unit.validation.nameTooLong"),
+  name: z.string().trim().min(1, "entities.unit.validation.nameRequired").max(50, "unit.validation.nameTooLong"),
 
   /** Validação do campo de endereço. */
-  address: z.string().trim().min(1, "unit.validation.addressRequired"),
+  address: z.string().trim().min(1, "entities.unit.validation.addressRequired"),
 });
 
 /**
