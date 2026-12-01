@@ -1,10 +1,12 @@
-import { SquareIconBadge } from "@/ui/shared/icons/square-icon-badge";
+import { TitleWithIcon } from "@/ui/typography/components/title-with-icon";
+import { TitleWithSubtitle } from "@/ui/typography/components/title-with-subtitle";
 import { IconSvgElement } from "@hugeicons/react";
 
+/* Props -------------------------------------------------------------------- */
 /**
  * Props de {@link PageHeader}.
  */
-interface Props {
+interface PageHeaderProps {
   /** Título do cabeçalho. */
   title: string;
   /** Subtítulo do cabeçalho. */
@@ -17,23 +19,15 @@ interface Props {
   children?: React.ReactNode;
 }
 
+/* Component ---------------------------------------------------------------- */
 /**
  * Cabeçalho de página com título e, opcionalmente, botões de ação.
  */
-export function PageHeader({ title, subtitle, icon, children }: Props) {
+export function PageHeader({ title, subtitle, icon, children }: PageHeaderProps) {
   return (
     <header className="flex flex-col sm:flex-row gap-4 justify-between items-center">
-      <div className="flex flex-col xs:flex-row items-center gap-2">
-        {/* Ícone */}
-        {icon && <SquareIconBadge icon={icon} className="xs:self-start" />}
-
-        <div>
-          {/* Título */}
-          <h2 className="font-semibold text-3xl text-center xs:text-start">{title}</h2>
-          {/* Subtítulo */}
-          <p className="text-muted-foreground text-center xs:text-start">{subtitle}</p>
-        </div>
-      </div>
+      {/* Título */}
+      {icon ? <TitleWithIcon level="h2" title={title} subtitle={subtitle} icon={icon} /> : <TitleWithSubtitle level="h2" title={title} subtitle={subtitle} />}
 
       {/* End Content */}
       <div>{children}</div>
