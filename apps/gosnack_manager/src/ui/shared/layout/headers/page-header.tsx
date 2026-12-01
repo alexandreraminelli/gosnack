@@ -1,4 +1,5 @@
-import { HugeiconsIcon, IconSvgElement } from "@hugeicons/react";
+import { SquareIconBadge } from "@/ui/shared/icons/square-icon-badge";
+import { IconSvgElement } from "@hugeicons/react";
 
 /**
  * Props de {@link PageHeader}.
@@ -24,11 +25,7 @@ export function PageHeader({ title, subtitle, icon, children }: Props) {
     <header className="flex flex-col sm:flex-row gap-4 justify-between items-center">
       <div className="flex flex-col xs:flex-row items-center gap-2">
         {/* Ícone */}
-        {icon && (
-          <div className="bg-accent rounded-md p-2 xs:self-start">
-            <HugeiconsIcon icon={icon} className="size-9" />
-          </div>
-        )}
+        {icon && <SquareIconBadge icon={icon} className="xs:self-start" />}
 
         <div>
           {/* Título */}

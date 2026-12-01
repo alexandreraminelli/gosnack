@@ -1,5 +1,5 @@
 import { SidebarHeader, SidebarMenu, SidebarMenuButton } from "@/ui/primitives/sidebar";
-import Logo from "@/ui/shared/logo";
+import Logo from "@/ui/shared/icons/logo";
 
 /**
  * Cabeçalho do sidebar.
