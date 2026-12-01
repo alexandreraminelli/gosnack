@@ -101,6 +101,19 @@
       "fullSingular": "Unidade Escolar",
       "plural": "Unidades",
       "fullPlural": "Unidades Escolares",
+
+      "fields": {
+        "name": {
+          "label": "Nome da unidade"
+        }
+      },
+
+      "validation": {
+        "nameRequired": "O nome da unidade é obrigatório.",
+        "nameTooLong": "O nome da unidade deve ter no máximo 50 caracteres.",
+        "addressRequired": "O endereço da unidade é obrigatório."
+      },
+
       "management": {
         "title": "Gerenciar Unidades",
         "subtitle": "Gerencie as unidades escolares e suas lanchonetes associadas."
