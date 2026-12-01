@@ -1,15 +1,16 @@
 "use client";
 
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/ui/primitives/field";
-import { useTranslations } from "next-intl";
-import { useActionState, useId } from "react";
-import { createUnitAction, CreateUnitState } from "../../actions/create-unit.action";
-import { Input } from "@/ui/primitives/input";
-import { Button } from "@/ui/primitives/button";
-import LoadingSpinner from "@/ui/shared/feedback/loading-spinner";
-import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { ICONS } from "@/core/constants/icons";
+import { useTranslateKey } from "@/core/hooks/use-translate-key";
+import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
+import { Field, FieldGroup } from "@/ui/primitives/field";
+import { SubmitButton } from "@/ui/shared/form/submit-button";
+import { TextField } from "@/ui/shared/form/text-field";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { useTranslations } from "next-intl";
+import { useActionState } from "react";
+import { createUnitAction, CreateUnitState } from "../../actions/create-unit.action";
+import { useCreateUnitFeedback } from "../../hooks/use-create-unit-feedback";
 
 /**
  * Formulário de cadastro de unidades.
@@ -17,62 +18,53 @@ import { ICONS } from "@/core/constants/icons";
 export function CreateUnitForm() {
   // Translations
   const texts = useTranslations("core");
+  const translate = useTranslateKey();
 
-  // IDs dos fields
-  const nameId = useId();
-  const addressId = useId();
+  // Action
+  const [state, action] = useActionState<CreateUnitState, FormData>(createUnitAction, { status: "idle" });
+  useCreateUnitFeedback(state); // Feedback de sucesso
 
-  // Estado
-  const [state, action, isLoading] = useActionState<CreateUnitState, FormData>(createUnitAction, {});
-
-  /** Tradução de chave de erro vinda da action/schema. */
-  const translateError = (key?: string) => (key ? texts(key as Parameters<typeof texts>[0]) : undefined);
+  // Só existe erro quando o estado é "error"
+  const error = state.status === "error" ? state : undefined;
 
   return (
     <form action={action}>
       <FieldGroup>
         {/* Error ---------------------------------------------------------- */}
-        {state.formError && (
+        {error && (
           <Alert variant="destructive">
             <HugeiconsIcon icon={ICONS.feedback.error} />
-            <AlertTitle>{texts("auth.login.error.title")}</AlertTitle>
-            <AlertDescription>{translateError(state.formError)}</AlertDescription>
+            <AlertTitle>{texts("entities.unit.actions.add.error")}</AlertTitle>
+            <AlertDescription>{translate(error.formError)}</AlertDescription>
           </Alert>
         )}
 
-        {/* Nome --------------------------------------------------------- */}
-        <Field data-invalid={!!state.fieldErrors?.name}>
-          {/* Label */}
-          <FieldLabel htmlFor={nameId}>{texts("entities.unit.fields.name.label")}</FieldLabel>
-          {/* Input */}
-          <Input id={nameId} name="name" type="text" defaultValue={state.values?.name} aria-invalid={!!state.fieldErrors?.name} maxLength={50} required />
-          {/* Error */}
-          {state.fieldErrors?.name && <FieldError>{translateError(state.fieldErrors.name)}</FieldError>}
-        </Field>
+        {/* Nome ----------------------------------------------------------- */}
+        <TextField
+          name="name" //
+          label={texts("entities.unit.actions.add.label")}
+          defaultValue={error?.values?.name}
+          error={translate(error?.fieldErrors?.name)}
+          maxLength={50}
+          required
+        />
 
-        {/* Endereço ----------------------------------------------------- */}
-        <Field data-invalid={!!state.fieldErrors?.name}>
-          {/* Label */}
-          <FieldLabel htmlFor={addressId}>{texts("entities.unit.fields.address.label")}</FieldLabel>
-          {/* Input */}
-          <Input id={addressId} name="address" type="text" defaultValue={state.values?.address} aria-invalid={!!state.fieldErrors?.address} maxLength={50} required />
-          {/* Error */}
-          {state.fieldErrors?.address && <FieldError>{translateError(state.fieldErrors.address)}</FieldError>}
-        </Field>
+        {/* Endereço ------------------------------------------------------- */}
+        <TextField
+          name="address" //
+          label={texts("entities.unit.fields.address.label")}
+          defaultValue={error?.values?.address}
+          error={translate(error?.fieldErrors?.address)}
+          maxLength={100}
+          required
+        />
 
         {/* Buttons -------------------------------------------------------- */}
         <Field orientation="responsive">
-          {/* Submit */}
-          <Button type="submit" disabled={isLoading}>
-            {isLoading ? (
-              <>
-                <LoadingSpinner />
-                <span>{texts("entities.unit.actions.add.loading")}</span>
-              </>
-            ) : (
-              <span>{texts("actions.create")}</span>
-            )}
-          </Button>
+          <SubmitButton loadingLabel={texts("entities.unit.actions.add.loading")}>
+            <HugeiconsIcon icon={ICONS.actions.create} />
+            <span>{texts("actions.create")}</span>
+          </SubmitButton>
         </Field>
       </FieldGroup>
     </form>

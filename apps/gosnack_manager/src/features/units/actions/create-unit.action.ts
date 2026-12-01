@@ -4,18 +4,21 @@ import { ROUTES } from "@/core/constants/navigation/routes";
 import { createClient } from "@/core/supabase/server";
 import { createUnit, createUnitSchema } from "@/domains/units";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import z from "zod";
 
 /* States ------------------------------------------------------------------- */
 /**
  * Estado do cadastro de unidades.
  */
-export type CreateUnitState = {
-  fieldErrors?: Partial<Record<"name" | "address", string>>;
-  formError?: string;
-  values?: { name: string; address: string };
-};
+export type CreateUnitState =
+  | { status: "idle" }
+  | { status: "success"; unitId: string }
+  | {
+      status: "error";
+      formError?: string;
+      fieldErrors?: Partial<Record<"name" | "address", string>>;
+      values?: { name: string; address: string };
+    };
 
 /* Action ------------------------------------------------------------------- */
 /**
@@ -38,6 +41,7 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
   if (!parsed.success) {
     const flat = z.flattenError(parsed.error).fieldErrors;
     return {
+      status: "error",
       values,
       fieldErrors: {
         name: flat.name?.[0],
@@ -53,12 +57,12 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
   // Verificar se houve erro
   if (!result.ok) {
     if (result.code === "duplicate" && result.field) {
-      return { values, fieldErrors: { [result.field]: `entities.unit.validation.${result.field}Duplicate` } };
+      return { status: "error", values, fieldErrors: { [result.field]: `entities.unit.validation.${result.field}Duplicate` } };
     }
-    return { values, formError: "entities.unit.errors.createFailed" };
+    return { status: "error", values, formError: "entities.unit.errors.createFailed" };
   }
 
   // Redirecionar para a lista de unidades
   revalidatePath(ROUTES.units.list);
-  redirect(ROUTES.units.list);
+  return { status: "success", unitId: result.id };
 }
