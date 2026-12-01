@@ -1,4 +1,3 @@
-import { Card } from "@/ui/primitives/card";
 import { useTranslations } from "next-intl";
 
 /**
