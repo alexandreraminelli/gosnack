@@ -12,16 +12,20 @@ interface TitleWithSubtitleProps {
 
   /** Nível do título. */
   level: ComponentProps<typeof Heading>["level"];
+  /** Tamanho do título. */
+  size?: ComponentProps<typeof Heading>["size"];
 }
 
 /* Component ---------------------------------------------------------------- */
 /**
  * Componente de título com subtítulo.
  */
-export function TitleWithSubtitle({ title, level, subtitle }: TitleWithSubtitleProps) {
+export function TitleWithSubtitle({ title, level, size, subtitle }: TitleWithSubtitleProps) {
   return (
     <hgroup className="space-y-0.5">
-      <Heading level={level}>{title}</Heading>
+      <Heading level={level} size={size}>
+        {title}
+      </Heading>
       {subtitle && <Text variant="lead">{subtitle}</Text>}
     </hgroup>
   );

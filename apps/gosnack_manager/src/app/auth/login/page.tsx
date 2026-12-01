@@ -2,8 +2,8 @@ import { LoginForm, SignUpForm } from "@/features/auth";
 import { Button } from "@/ui/primitives/button";
 import { CardHeader } from "@/ui/primitives/card";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/ui/primitives/sheet";
+import { TitleWithSubtitle } from "@/ui/typography/components/title-with-subtitle";
 import { Heading } from "@/ui/typography/heading";
-import { Text } from "@/ui/typography/text";
 import { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -33,15 +33,13 @@ export default function LoginPage() {
       <main className="space-y-5">
         {/* Header */}
         <CardHeader className="px-0 space-y-2 text-center md:text-start">
-          {/* Título */}
+          {/* Nome do App */}
           <Heading level="h1" size="h2">
             {texts("appName.complete")}
           </Heading>
-          <Heading level="h2" size="h3">
-            {texts("auth.login.title")}
-          </Heading>
-          {/* Subtítulo */}
-          <Text variant="lead">{texts("auth.login.subtitle")}</Text>
+
+          {/* Título */}
+          <TitleWithSubtitle level="h2" size="h3" title={texts("auth.login.title")} subtitle={texts("auth.login.subtitle")} />
         </CardHeader>
 
         {/* Form */}
