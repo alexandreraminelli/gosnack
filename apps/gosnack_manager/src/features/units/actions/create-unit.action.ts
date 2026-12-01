@@ -52,9 +52,9 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
   // Verificar se houve erro
   if (!result.ok) {
     if (result.code === "duplicate" && result.field) {
-      return { values, fieldErrors: { [result.field]: `unit.validation.${result.field}Duplicate` } };
+      return { values, fieldErrors: { [result.field]: `entities.unit.validation.${result.field}Duplicate` } };
     }
-    return { values, formError: "unit.errors.createFailed" };
+    return { values, formError: "entities.unit.errors.createFailed" };
   }
 
   // Redirecionar para a lista de unidades
