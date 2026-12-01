@@ -108,6 +108,8 @@
       "actions": {
         "add": {
           "label": "Adicionar Unidade",
+          "labelFull": "Adicionar Unidade Escolar",
+          "subtitle": "Adicione uma nova unidade ao sistema.",
           "success": {
             "title": "Unidade adicionada com sucesso"
           }
