@@ -1,5 +1,8 @@
 import { SchoolUnit } from "@/domains/units";
 import { UnitCard } from "./unit-card";
+import EmptyMessage from "@/ui/shared/feedback/empty-message";
+import { IMAGES } from "@/core/constants/images";
+import { useTranslations } from "next-intl";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -18,6 +21,13 @@ interface UnitListProps {
  * Lista de unidades escolares.
  */
 export function UnitList({ units, total, page, pageSize, search }: UnitListProps) {
+  const texts = useTranslations("core.entities.unit.actions.list");
+
+  // Verificar se tem unidades
+  if (units.length === 0) {
+    // Mensagem Sem Unidades
+    return <EmptyMessage title={texts("error.empty.title")} description={[texts("error.empty.description")]} image={IMAGES.illustrations.schoolUnit}></EmptyMessage>;
+  }
   return (
     <section>
       {/* Lista de Unidades */}

@@ -126,7 +126,11 @@
         },
         "list": {
           "error": {
-            "title": "Erro ao carregar unidades"
+            "title": "Erro ao carregar unidades",
+            "empty": {
+              "title": "Sem unidades para mostrar",
+              "description": "Parece que não tem nenhuma unidade escolar cadastrada no sistema. Clique no botão abaixo para adicionar a primeira unidade."
+            }
           }
         },
         "view": {
