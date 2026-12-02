@@ -5,4 +5,4 @@ export * from "./api/units.api";
 export * from "./schemas/create-unit-schema";
 
 /* Types -------------------------------------------------------------------- */
-// export * from "./types/unit";
+export * from "./types/school-unit";
