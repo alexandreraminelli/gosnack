@@ -9,3 +9,5 @@ export * from "./queries/get-units";
 
 /* UI ----------------------------------------------------------------------- */
 export * from "./ui/forms/create-unit-form";
+export * from "./ui/unit-card";
+export * from "./ui/unit-list";
