@@ -57,7 +57,7 @@ export function CreateUnitForm() {
           name="address" //
           label={texts("entities.unit.fields.address.label")}
           defaultValue={values?.address}
-          error={unitValidation(fieldErrors?.name)}
+          error={unitValidation(fieldErrors?.address)}
           maxLength={100}
           required
         />
