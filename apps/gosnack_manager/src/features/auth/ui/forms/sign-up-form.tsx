@@ -80,11 +80,11 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
 
   // Erros de validação por campo
   const fieldErrors = state.status === "invalid" ? state.fieldErrors : undefined;
-  const emailError = getValidationMessage(fieldErrors?.email?.[0]);
-  const passwordError = getValidationMessage(fieldErrors?.password?.[0]);
-  const firstNameError = getValidationMessage(fieldErrors?.firstName?.[0]);
-  const lastNameError = getValidationMessage(fieldErrors?.lastName?.[0]);
-  const roleError = getValidationMessage(fieldErrors?.role?.[0]);
+  const emailError = getValidationMessage(fieldErrors?.email);
+  const passwordError = getValidationMessage(fieldErrors?.password);
+  const firstNameError = getValidationMessage(fieldErrors?.firstName);
+  const lastNameError = getValidationMessage(fieldErrors?.lastName);
+  const roleError = getValidationMessage(fieldErrors?.role);
 
   // Erro para o Alert
   const errorDescription = state.status === "error" ? getErrorMessage(state.code).description : null;
