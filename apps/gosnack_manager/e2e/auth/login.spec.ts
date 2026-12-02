@@ -26,6 +26,7 @@ test("rejeita um e-mail em formato inválido antes do envio", async ({ page }) =
   await page.getByRole("button", { name: "Entrar" }).click();
 
   expect(await email.evaluate((element) => element.matches(":invalid"))).toBe(true);
+  await expect(page).toHaveURL(/\/auth\/login$/);
 });
 
 test("permite mostrar e ocultar a senha", async ({ page }) => {
