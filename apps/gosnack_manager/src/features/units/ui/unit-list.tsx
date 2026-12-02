@@ -23,8 +23,14 @@ interface UnitListProps {
 export function UnitList({ units, total, page, pageSize, search }: UnitListProps) {
   const texts = useTranslations("core.entities.unit.actions.list");
 
+  const isSearch = !!search;
+
   // Verificar se tem unidades
   if (units.length === 0) {
+    if (isSearch) {
+      // Mensagem Sem Resultados
+      return <EmptyMessage title={texts("error.noResults.title")} description={[texts("error.noResults.description")]} image={IMAGES.illustrations.noSearch}></EmptyMessage>;
+    }
     // Mensagem Sem Unidades
     return <EmptyMessage title={texts("error.empty.title")} description={[texts("error.empty.description")]} image={IMAGES.illustrations.schoolUnit}></EmptyMessage>;
   }
