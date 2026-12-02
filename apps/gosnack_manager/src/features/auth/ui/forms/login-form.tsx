@@ -1,21 +1,22 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useActionState, useId } from "react";
+import { useActionState } from "react";
 
 import { ICONS } from "@/core/constants/icons";
 import { ROUTES } from "@/core/constants/navigation/routes";
 import { useValidationMessage } from "@/core/hooks/use-validation-message";
 import { cn } from "@/core/lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/ui/primitives/field";
+import { Button } from "@/ui/primitives/button";
+import { Field, FieldGroup } from "@/ui/primitives/field";
 import { toast } from "@/ui/primitives/toast";
+import PasswordField from "@/ui/shared/form/password-field";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
 import { TextField } from "@/ui/shared/form/text-field";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import PasswordField from "../../../../ui/shared/form/password-field";
 import { loginAction, LoginState } from "../../actions/login.action";
 import { useAuthErrorMessage } from "../../hooks/use-auth-error-message";
 
@@ -32,9 +33,6 @@ const initialState: LoginState = { status: "idle", email: "" };
 export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRef<"div">) {
   // Textos
   const texts = useTranslations("core");
-
-  // IDs dos fields
-  const passwordId = useId();
 
   const router = useRouter(); // Hook do Next.js para navegação
   const getValidationMessage = useValidationMessage();
@@ -103,17 +101,18 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
           />
 
           {/* Campo Senha -------------------------------------------------- */}
-          <Field>
-            <div className="flex items-center">
-              <FieldLabel htmlFor={passwordId}>{texts("auth.fields.password.label")}</FieldLabel>
-              {/* Botão de esqueceu a senha */}
-              <Link href={ROUTES.auth.forgotPassword} className="ms-auto inline-block text-sm underline-offset-4 hover:underline">
+          <PasswordField
+            name="password" //
+            label={texts("auth.fields.password.label")}
+            labelButton={
+              <Button variant="link" render={<Link href={ROUTES.auth.forgotPassword} />}>
                 {texts("auth.forgotPassword.label")}
-              </Link>
-            </div>
-            <PasswordField id={passwordId} name="password" required autoComplete="current-password" />
-            {passwordError && <FieldError>{passwordError}</FieldError>}
-          </Field>
+              </Button>
+            }
+            autoComplete="current-password"
+            error={passwordError}
+            required
+          />
 
           {/* Botão Login -------------------------------------------------- */}
           <Field>

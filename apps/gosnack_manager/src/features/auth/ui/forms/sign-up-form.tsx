@@ -10,12 +10,12 @@ import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/ui/primitives/field";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/ui/primitives/select";
 import { toast } from "@/ui/primitives/toast";
+import PasswordField from "@/ui/shared/form/password-field";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
 import { TextField } from "@/ui/shared/form/text-field";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import PasswordField from "../../../../ui/shared/form/password-field";
 import { signUpAction, SignUpState } from "../../actions/sign-up.action";
 import { useAuthErrorMessage } from "../../hooks/use-auth-error-message";
 
@@ -36,7 +36,6 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
   const texts = useTranslations("core");
 
   // IDs dos fields
-  const passwordId = useId();
   const roleId = useId();
 
   // Opções de funções
@@ -165,14 +164,13 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
           />
 
           {/* Campo Senha -------------------------------------------------- */}
-          <Field>
-            {/* Label */}
-            <FieldLabel htmlFor={passwordId}>{texts("auth.fields.password.label")}</FieldLabel>
-            {/* Input */}
-            <PasswordField id={passwordId} name="password" autoComplete="new-password" required />
-            {/* Label */}
-            {passwordError && <FieldError>{passwordError}</FieldError>}
-          </Field>
+          <PasswordField
+            name="password" //
+            label={texts("auth.fields.password.label")}
+            autoComplete="new-password"
+            required
+            error={passwordError}
+          />
 
           {/* Botão De Submissão ------------------------------------------- */}
           <Field>
