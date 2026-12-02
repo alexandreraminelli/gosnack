@@ -9,7 +9,7 @@ import { useState } from "react";
 /**
  * Field de senha com funcionalidade de ocultar/exibir a senha.
  */
-export default function PasswordInput({ className, ...props }: React.ComponentProps<"input">) {
+export default function PasswordField({ className, ...props }: React.ComponentProps<"input">) {
   const texts = useTranslations("core.auth.fields.password");
 
   // Estado da visibilidade da senha

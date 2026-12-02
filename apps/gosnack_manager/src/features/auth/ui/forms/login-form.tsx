@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useActionState, useId } from "react";
 
 import { ICONS } from "@/core/constants/icons";
+import { ROUTES } from "@/core/constants/navigation/routes";
+import { useValidationMessage } from "@/core/hooks/use-validation-message";
 import { cn } from "@/core/lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
 import { Button } from "@/ui/primitives/button";
@@ -14,11 +16,9 @@ import LoadingSpinner from "@/ui/shared/feedback/loading-spinner";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import PasswordField from "../../../../ui/shared/form/password-field";
 import { loginAction, LoginState } from "../../actions/login.action";
 import { useAuthErrorMessage } from "../../hooks/use-auth-error-message";
-import PasswordInput from "../password-input";
-import { useValidationMessage } from "@/core/hooks/use-validation-message";
-import { ROUTES } from "@/core/constants/navigation/routes";
 
 /**
  * Estado inicial do formulário de login.
@@ -108,7 +108,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
                 {texts("auth.forgotPassword.label")}
               </Link>
             </div>
-            <PasswordInput id={passwordId} name="password" required autoComplete="current-password" />
+            <PasswordField id={passwordId} name="password" required autoComplete="current-password" />
             {passwordError && <FieldError>{passwordError}</FieldError>}
           </Field>
 

@@ -5,20 +5,20 @@ import { useActionState, useId } from "react";
 import { ICONS } from "@/core/constants/icons";
 import { useValidationMessage } from "@/core/hooks/use-validation-message";
 import { cn } from "@/core/lib/utils";
+import { USER_ROLES } from "@/domains/auth";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
 import { Button } from "@/ui/primitives/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/ui/primitives/field";
 import { Input } from "@/ui/primitives/input";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/ui/primitives/select";
 import { toast } from "@/ui/primitives/toast";
 import LoadingSpinner from "@/ui/shared/feedback/loading-spinner";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import PasswordField from "../../../../ui/shared/form/password-field";
 import { signUpAction, SignUpState } from "../../actions/sign-up.action";
 import { useAuthErrorMessage } from "../../hooks/use-auth-error-message";
-import PasswordInput from "../../ui/password-input";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/ui/primitives/select";
-import { USER_ROLES } from "@/domains/auth";
 
 /**
  * Estado inicial do formulário de cadastro.
@@ -170,7 +170,7 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
             {/* Label */}
             <FieldLabel htmlFor={passwordId}>{texts("auth.fields.password.label")}</FieldLabel>
             {/* Input */}
-            <PasswordInput id={passwordId} name="password" autoComplete="new-password" required />
+            <PasswordField id={passwordId} name="password" autoComplete="new-password" required />
             {/* Label */}
             {passwordError && <FieldError>{passwordError}</FieldError>}
           </Field>
