@@ -8,11 +8,10 @@ import { ROUTES } from "@/core/constants/navigation/routes";
 import { useValidationMessage } from "@/core/hooks/use-validation-message";
 import { cn } from "@/core/lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
-import { Button } from "@/ui/primitives/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/ui/primitives/field";
-import { Input } from "@/ui/primitives/input";
 import { toast } from "@/ui/primitives/toast";
-import LoadingSpinner from "@/ui/shared/feedback/loading-spinner";
+import { SubmitButton } from "@/ui/shared/form/submit-button";
+import { TextField } from "@/ui/shared/form/text-field";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -35,14 +34,13 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
   const texts = useTranslations("core");
 
   // IDs dos fields
-  const emailId = useId();
   const passwordId = useId();
 
   const router = useRouter(); // Hook do Next.js para navegação
   const getValidationMessage = useValidationMessage();
   const getErrorMessage = useAuthErrorMessage();
 
-  const [state, formAction, isPending] = useActionState(async (prevState: LoginState, formData: FormData): Promise<LoginState> => {
+  const [state, formAction] = useActionState(async (prevState: LoginState, formData: FormData): Promise<LoginState> => {
     // Repassar parâmetro next da URL para a action validar
     formData.set("next", new URLSearchParams(window.location.search).get("next") ?? "");
 
@@ -92,14 +90,19 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
 
       <form action={formAction}>
         <FieldGroup>
-          {/* Campo E-mail */}
-          <Field>
-            <FieldLabel htmlFor={emailId}>{texts("auth.fields.email.label")}</FieldLabel>
-            <Input id={emailId} name="email" type="email" autoComplete="email" placeholder={texts("auth.fields.email.placeholder")} required />
-            {emailError && <FieldError>{emailError}</FieldError>}
-          </Field>
+          {/* Campo E-mail ------------------------------------------------- */}
+          <TextField
+            name="email" //
+            type="email"
+            label={texts("auth.fields.email.label")}
+            autoComplete="email"
+            placeholder={texts("auth.fields.email.placeholder")}
+            defaultValue={state.email}
+            error={emailError}
+            required
+          />
 
-          {/* Campo de Senha */}
+          {/* Campo Senha -------------------------------------------------- */}
           <Field>
             <div className="flex items-center">
               <FieldLabel htmlFor={passwordId}>{texts("auth.fields.password.label")}</FieldLabel>
@@ -112,18 +115,11 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
             {passwordError && <FieldError>{passwordError}</FieldError>}
           </Field>
 
-          {/* Botão de login */}
+          {/* Botão Login -------------------------------------------------- */}
           <Field>
-            <Button type="submit" className="w-full" disabled={isPending}>
-              {isPending ? (
-                <>
-                  <LoadingSpinner />
-                  <span>{texts("auth.login.submit.loading")}</span>
-                </>
-              ) : (
-                <span>{texts("auth.login.submit.label")}</span>
-              )}
-            </Button>
+            <SubmitButton loadingLabel={texts("auth.login.submit.loading")}>
+              <span>{texts("auth.login.submit.label")}</span>
+            </SubmitButton>
           </Field>
         </FieldGroup>
       </form>

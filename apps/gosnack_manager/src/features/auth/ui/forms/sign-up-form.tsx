@@ -7,12 +7,11 @@ import { useValidationMessage } from "@/core/hooks/use-validation-message";
 import { cn } from "@/core/lib/utils";
 import { USER_ROLES } from "@/domains/auth";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
-import { Button } from "@/ui/primitives/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/ui/primitives/field";
-import { Input } from "@/ui/primitives/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/ui/primitives/select";
 import { toast } from "@/ui/primitives/toast";
-import LoadingSpinner from "@/ui/shared/feedback/loading-spinner";
+import { SubmitButton } from "@/ui/shared/form/submit-button";
+import { TextField } from "@/ui/shared/form/text-field";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -37,10 +36,7 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
   const texts = useTranslations("core");
 
   // IDs dos fields
-  const emailId = useId();
   const passwordId = useId();
-  const firstNameId = useId();
-  const lastNameId = useId();
   const roleId = useId();
 
   // Opções de funções
@@ -54,7 +50,7 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
   const getValidationMessage = useValidationMessage();
   const getErrorMessage = useAuthErrorMessage();
 
-  const [state, formAction, isPending] = useActionState(async (prevState: SignUpState, formData: FormData): Promise<SignUpState> => {
+  const [state, formAction] = useActionState(async (prevState: SignUpState, formData: FormData): Promise<SignUpState> => {
     // Repassar parâmetro next da URL para a action validar
     formData.set("next", new URLSearchParams(window.location.search).get("next") ?? "");
 
@@ -108,24 +104,26 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
       <form action={formAction}>
         <FieldGroup>
           {/* Campo Primeiro Nome ------------------------------------------ */}
-          <Field>
-            {/* Label */}
-            <FieldLabel htmlFor={firstNameId}>{texts("auth.fields.firstName.label")}</FieldLabel>
-            {/* Input */}
-            <Input id={firstNameId} name="firstName" type="text" autoComplete="given-name" placeholder={texts("auth.fields.firstName.placeholder")} required />
-            {/* Error */}
-            {firstNameError && <FieldError>{firstNameError}</FieldError>}
-          </Field>
+          <TextField
+            name="firstName" //
+            label={texts("auth.fields.firstName.label")}
+            placeholder={texts("auth.fields.firstName.placeholder")}
+            type="text"
+            autoComplete="given-name"
+            error={firstNameError}
+            required
+          />
 
           {/* Campo Sobrenome ---------------------------------------------- */}
-          <Field>
-            {/* Label */}
-            <FieldLabel htmlFor={lastNameId}>{texts("auth.fields.lastName.label")}</FieldLabel>
-            {/* Input */}
-            <Input id={lastNameId} name="lastName" type="text" autoComplete="family-name" placeholder={texts("auth.fields.lastName.placeholder")} required />
-            {/* Error */}
-            {lastNameError && <FieldError>{lastNameError}</FieldError>}
-          </Field>
+          <TextField
+            name="lastName" //
+            label={texts("auth.fields.lastName.label")}
+            placeholder={texts("auth.fields.lastName.placeholder")}
+            type="text"
+            autoComplete="family-name"
+            error={lastNameError}
+            required
+          />
 
           {/* Campo Papel -------------------------------------------------- */}
           <Field>
@@ -156,14 +154,15 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
           </Field>
 
           {/* Campo Email -------------------------------------------------- */}
-          <Field>
-            {/* Label */}
-            <FieldLabel htmlFor={emailId}>{texts("auth.fields.email.label")}</FieldLabel>
-            {/* Input */}
-            <Input id={emailId} name="email" type="email" autoComplete="email" placeholder={texts("auth.fields.email.placeholder")} required />
-            {/* Error */}
-            {emailError && <FieldError>{emailError}</FieldError>}
-          </Field>
+          <TextField
+            name="email" //
+            label={texts("auth.fields.email.label")}
+            placeholder={texts("auth.fields.email.placeholder")}
+            type="email"
+            autoComplete="email"
+            required
+            error={emailError}
+          />
 
           {/* Campo Senha -------------------------------------------------- */}
           <Field>
@@ -177,16 +176,9 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
 
           {/* Botão De Submissão ------------------------------------------- */}
           <Field>
-            <Button type="submit" className="w-full" disabled={isPending}>
-              {isPending ? (
-                <>
-                  <LoadingSpinner />
-                  <span>{texts("auth.signUp.submit.loading")}</span>
-                </>
-              ) : (
-                <span>{texts("auth.signUp.submit.label")}</span>
-              )}
-            </Button>
+            <SubmitButton loadingLabel={texts("auth.signUp.submit.loading")}>
+              <span>{texts("auth.signUp.submit.label")}</span>
+            </SubmitButton>
           </Field>
         </FieldGroup>
       </form>
