@@ -125,6 +125,7 @@
           "error": "Erro ao adicionar unidade"
         },
         "list": {
+          "label": "Lista de Unidades",
           "error": {
             "title": "Erro ao carregar unidades",
             "empty": {

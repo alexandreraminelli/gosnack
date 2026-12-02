@@ -29,11 +29,17 @@ export function UnitList({ units, total, page, pageSize, search }: UnitListProps
     return <EmptyMessage title={texts("error.empty.title")} description={[texts("error.empty.description")]} image={IMAGES.illustrations.schoolUnit}></EmptyMessage>;
   }
   return (
-    <section>
-      {/* Lista de Unidades */}
-      {units.map((unit) => (
-        <UnitCard key={unit.id} unit={unit} />
-      ))}
+    <section className="py-5">
+      <h3 className="sr-only">{texts("label")}</h3>
+
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4">
+        {/* Lista de Unidades */}
+        {units.map((unit) => (
+          <li key={unit.id} className="flex">
+            <UnitCard key={unit.id} unit={unit} className="w-full" />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
