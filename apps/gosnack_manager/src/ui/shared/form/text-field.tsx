@@ -1,9 +1,8 @@
-/* Props -------------------------------------------------------------------- */
-
 import { Field, FieldError, FieldLabel } from "@/ui/primitives/field";
 import { Input } from "@/ui/primitives/input";
 import { useId } from "react";
 
+/* Props -------------------------------------------------------------------- */
 /**
  * Props do componente {@link TextField}.
  */
