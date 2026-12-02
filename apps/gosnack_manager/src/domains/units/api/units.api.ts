@@ -13,7 +13,7 @@ type Client = SupabaseClient<Database>;
  * - Se a operação for bem-sucedida, retorna o ID da unidade criada.
  * - Se houver erro, retorna o campo que causou o erro e o código do erro.
  */
-export type CreateUnitResult = { ok: true; id: string } | { ok: false; field?: "name" | "address"; code: "duplicate" | "unknown" };
+export type CreateUnitResult = { success: true; id: string } | { success: false; field?: "name" | "address"; code: "duplicate" | "unknown" };
 
 /**
  * Cria uma nova unidade no banco de dados.
@@ -27,11 +27,11 @@ export async function createUnit(supabase: Client, input: CreateUnitInput): Prom
     // TODO(Error): Mapear erros do Postgres para códigos de erro amigáveis
     if (error.code === "23505") {
       const field = error.message.includes("address") ? "address" : "name";
-      return { ok: false, field, code: "duplicate" };
+      return { success: false, field, code: "duplicate" };
     }
-    return { ok: false, code: "unknown" };
+    return { success: false, code: "unknown" };
   }
-  return { ok: true, id: data.id };
+  return { success: true, id: data.id };
 }
 
 /* Get Units ---------------------------------------------------------------- */
@@ -52,13 +52,13 @@ export type GetUnitsParams = {
  * Resultado da função {@link getUnits}.
  */
 export type GetUnitsResult =
-  | { ok: true; units: SchoolUnit[]; total: number } // Sucesso
-  | { ok: false; code: "forbidden" | "unknown" }; // Erro
+  | { success: true; units: SchoolUnit[]; total: number } // Sucesso
+  | { success: false; code: "forbidden" | "unknown" }; // Erro
 
 /**
  * Busca unidades escolares no banco de dados.
  */
-export async function getUnits(supabase: Client, { search, page = 1, pageSize = 10 }: GetUnitsParams) {
+export async function getUnits(supabase: Client, { search, page = 1, pageSize = 10 }: GetUnitsParams): Promise<GetUnitsResult> {
   // Intervalos para paginação
   const from = (page - 1) * pageSize; // Intervalo inicial
   const to = from + pageSize - 1; // Intervalo final
@@ -81,10 +81,10 @@ export async function getUnits(supabase: Client, { search, page = 1, pageSize = 
   // Se houver erro
   if (error)
     return {
-      ok: false,
+      success: false,
       // TODO(Error): Mapear erros do Postgres para códigos de erro amigáveis
       code: error.code === "42501" ? "forbidden" : "unknown",
     };
   // Se houver sucesso, retornar dados
-  return { ok: true, units: data ?? [], total: count ?? 0 };
+  return { success: true, units: data ?? [], total: count ?? 0 };
 }

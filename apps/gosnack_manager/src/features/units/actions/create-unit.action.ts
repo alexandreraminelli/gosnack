@@ -65,7 +65,7 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
   const result = await createUnit(supabase, parsed.data);
 
   // Verificar se houve erro
-  if (!result.ok) {
+  if (!result.success) {
     if (result.code === "duplicate" && result.field) {
       return result.field === "name"
         ? // Nome duplicado

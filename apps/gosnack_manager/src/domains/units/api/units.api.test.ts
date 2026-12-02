@@ -42,7 +42,7 @@ describe("createUnit", () => {
     });
 
     await expect(createUnit(client, { name: "Central", address: "Rua Um" })).resolves.toEqual({
-      ok: true,
+      success: true,
       id: "unit-1",
     });
 
@@ -63,7 +63,7 @@ describe("createUnit", () => {
     });
 
     await expect(createUnit(client, { name: "Central", address: "Rua Um" })).resolves.toEqual({
-      ok: false,
+      success: false,
       field,
       code: "duplicate",
     });
@@ -77,7 +77,7 @@ describe("createUnit", () => {
     });
 
     await expect(createUnit(client, { name: "Central", address: "Rua Um" })).resolves.toEqual({
-      ok: false,
+      success: false,
       code: "unknown",
     });
   });
@@ -92,7 +92,7 @@ describe("getUnits", () => {
     });
 
     await expect(getUnits(client, { search: "  Central  ", page: 3, pageSize: 10 })).resolves.toEqual({
-      ok: true,
+      success: true,
       units: [],
       total: 23,
     });
@@ -112,7 +112,7 @@ describe("getUnits", () => {
     });
 
     await expect(getUnits(client, { search: "   " })).resolves.toEqual({
-      ok: true,
+      success: true,
       units: [],
       total: 0,
     });
@@ -132,7 +132,7 @@ describe("getUnits", () => {
     });
 
     await expect(getUnits(client, {})).resolves.toEqual({
-      ok: false,
+      success: false,
       code: expectedCode,
     });
   });

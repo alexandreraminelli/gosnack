@@ -58,7 +58,7 @@ describe("createUnitAction", () => {
   it("creates a unit with trimmed values and revalidates the units list", async () => {
     const supabase = {};
     mocks.createClient.mockResolvedValue(supabase);
-    mocks.createUnit.mockResolvedValue({ ok: true, id: "unit-1" });
+    mocks.createUnit.mockResolvedValue({ success: true, id: "unit-1" });
 
     const result = await createUnitAction(
       initialState,
@@ -79,7 +79,7 @@ describe("createUnitAction", () => {
 
   it("returns a field error when the unit name already exists", async () => {
     mocks.createClient.mockResolvedValue({});
-    mocks.createUnit.mockResolvedValue({ ok: false, code: "duplicate", field: "name" });
+    mocks.createUnit.mockResolvedValue({ success: false, code: "duplicate", field: "name" });
 
     const result = await createUnitAction(
       initialState,
@@ -96,7 +96,7 @@ describe("createUnitAction", () => {
 
   it("returns a field error when the unit address already exists", async () => {
     mocks.createClient.mockResolvedValue({});
-    mocks.createUnit.mockResolvedValue({ ok: false, code: "duplicate", field: "address" });
+    mocks.createUnit.mockResolvedValue({ success: false, code: "duplicate", field: "address" });
 
     const result = await createUnitAction(
       initialState,
@@ -113,7 +113,7 @@ describe("createUnitAction", () => {
 
   it("returns a generic error when unit creation fails unexpectedly", async () => {
     mocks.createClient.mockResolvedValue({});
-    mocks.createUnit.mockResolvedValue({ ok: false, code: "unknown" });
+    mocks.createUnit.mockResolvedValue({ success: false, code: "unknown" });
 
     const result = await createUnitAction(
       initialState,
