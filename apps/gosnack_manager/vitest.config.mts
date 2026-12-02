@@ -19,5 +19,6 @@ export default defineConfig({
      * Neste caso, usando o ambiente "jsdom" para simular um navegador no Node.js.
      */
     environment: "jsdom",
+    include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
   },
 });
