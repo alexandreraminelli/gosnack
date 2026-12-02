@@ -2,7 +2,7 @@ import { ICONS } from "@/core/constants/icons";
 import { ROUTES } from "@/core/constants/navigation/routes";
 import { SchoolUnit } from "@/domains/units";
 import { Button } from "@/ui/primitives/button";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/ui/primitives/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/ui/primitives/card";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ClassNameValue, cn } from "cn";
 import { useTranslations } from "next-intl";

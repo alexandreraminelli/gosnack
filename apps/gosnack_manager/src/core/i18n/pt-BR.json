@@ -185,6 +185,12 @@
     "alt": "Logo do GoSnack"
   },
 
+  "pagination": {
+    "label": "Controle de Paginação",
+    "previous": "Anterior",
+    "next": "Próximo"
+  },
+
   "profile": {
     "myAccount": {
       "label": "Minha Conta"
