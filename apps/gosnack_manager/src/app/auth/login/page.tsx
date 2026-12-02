@@ -49,10 +49,8 @@ export default function LoginPage() {
       {/* Botão criar contas para teste */}
       {process.env.NODE_ENV === "development" && (
         <Sheet>
-          <SheetTrigger className="w-full">
-            <Button variant="secondary" className="w-full">
-              {texts("auth.signUp.label")}
-            </Button>
+          <SheetTrigger render={<Button variant="secondary" />} className="w-full">
+            {texts("auth.signUp.label")}
           </SheetTrigger>
           {/* Sheet com form de criar conta */}
           <SheetContent>

@@ -1,6 +1,7 @@
 import { createClient } from "@/core/supabase/server";
 import { getProfileByUid, Profile } from "@/domains/auth";
 import { cache } from "react";
+import { connection } from "next/server";
 
 /**
  * Obter o perfil do usuário autenticado.
@@ -8,6 +9,8 @@ import { cache } from "react";
  * Retorna `null` se não houver sessão ou perfil.
  */
 export const getCurrentProfile = cache(async (): Promise<Profile | null> => {
+  await connection(); // Garantir que a conexão esteja ativa
+
   const supabase = await createClient();
 
   // Obter sessão atual

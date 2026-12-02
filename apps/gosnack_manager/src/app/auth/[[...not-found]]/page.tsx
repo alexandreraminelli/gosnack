@@ -16,7 +16,7 @@ export default function AuthNotFound() {
   return (
     <EmptyMessage title={texts("error.notFoundPage.title")} description={[texts("error.notFoundPage.description1")]} image={IMAGES.illustrations.notFound}>
       {/* Botão de ir pro login */}
-      <Button size="lg" render={<Link href={ROUTES.auth.login} />}>
+      <Button size="lg" nativeButton={false} render={<Link href={ROUTES.auth.login} />}>
         <HugeiconsIcon icon={ICONS.auth.login} />
         <span>{texts("auth.backToLogin")}</span>
       </Button>

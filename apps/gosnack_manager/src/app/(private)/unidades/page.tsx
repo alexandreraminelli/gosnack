@@ -17,7 +17,7 @@ export default function ManageUnitsPage() {
       {/* Header */}
       <PageHeader title={texts("management.title")} subtitle={texts("management.subtitle")} icon={ICONS.entities.unit}>
         {/* Botão de Adicionar Unidade */}
-        <Button render={<Link href={ROUTES.units.add} />}>
+        <Button nativeButton={false} render={<Link href={ROUTES.units.add} />}>
           <HugeiconsIcon icon={ICONS.actions.create} />
           <span>{texts("actions.add.label")}</span>
         </Button>

@@ -26,7 +26,7 @@ export default function NotFoundPage() {
       </Button>
 
       {/* Botão de voltar pro início */}
-      <Button size="lg" render={<Link href={ROUTES.home} />}>
+      <Button nativeButton={false} size="lg" render={<Link href={ROUTES.home} />}>
         <HugeiconsIcon icon={ICONS.pages.home} />
         <span>{texts("navigation.backToHome")}</span>
       </Button>

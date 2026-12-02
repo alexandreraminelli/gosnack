@@ -12,7 +12,8 @@ export default function PrivateLayout({ children }: { children: React.ReactNode 
       <SidebarProvider>
         <div className="flex flex-1">
           {/* Sidebar */}
-          <Suspense fallback={<></>}>
+          {/* TODO(Sidebar): Skeleton pra Sidebar */}
+          <Suspense fallback={<div></div>}>
             <AppSidebar />
           </Suspense>
 

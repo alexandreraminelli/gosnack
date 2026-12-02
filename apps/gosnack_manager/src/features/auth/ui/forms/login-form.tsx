@@ -72,7 +72,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
             name="password" //
             label={texts("auth.fields.password.label")}
             labelButton={
-              <Button variant="link" render={<Link href={ROUTES.auth.forgotPassword} />}>
+              <Button variant="link" nativeButton={false} render={<Link href={ROUTES.auth.forgotPassword} />}>
                 {texts("auth.forgotPassword.label")}
               </Button>
             }
