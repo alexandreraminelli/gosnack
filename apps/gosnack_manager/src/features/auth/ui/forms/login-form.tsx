@@ -40,20 +40,16 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
 
   // Erros de validação por campo
   const fieldErrors = state.status === "invalid" ? state.fieldErrors : undefined;
-  const emailError = getValidationMessage(fieldErrors?.email?.[0]);
-  const passwordError = getValidationMessage(fieldErrors?.password?.[0]);
-
-  // Erro para o Alert
-  const errorDescription = state.status === "error" ? getErrorMessage(state.code).description : null;
+  const error = state.status === "error" ? getErrorMessage(state.code) : undefined;
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       {/* Alert Erro */}
-      {errorDescription && (
+      {error && (
         <Alert variant="destructive">
           <HugeiconsIcon icon={ICONS.feedback.error} />
           <AlertTitle>{texts("auth.login.error.title")}</AlertTitle>
-          <AlertDescription>{errorDescription}</AlertDescription>
+          <AlertDescription>{error.description}</AlertDescription>
         </Alert>
       )}
 
@@ -67,7 +63,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
             autoComplete="email"
             placeholder={texts("auth.fields.email.placeholder")}
             defaultValue={state.email}
-            error={emailError}
+            error={getValidationMessage(fieldErrors?.email)}
             required
           />
 
@@ -81,7 +77,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
               </Button>
             }
             autoComplete="current-password"
-            error={passwordError}
+            error={getValidationMessage(fieldErrors?.password)}
             required
           />
 

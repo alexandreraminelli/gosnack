@@ -32,7 +32,7 @@ export async function loginAction(_prevState: LoginState, formData: FormData): P
   const password = String(formData.get("password") ?? "");
   const next = formData.get("next");
 
-  // Tratar entrada inválida como credencial inválida
+  // Validar dados do formulário
   const parsed = loginSchema.safeParse({ email, password });
   if (!parsed.success) {
     const { fieldErrors } = z.flattenError(parsed.error);
