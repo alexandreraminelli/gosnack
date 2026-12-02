@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useActionState } from "react";
 
 import { ICONS } from "@/core/constants/icons";
@@ -10,7 +9,6 @@ import { cn } from "@/core/lib/utils";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
 import { Button } from "@/ui/primitives/button";
 import { Field, FieldGroup } from "@/ui/primitives/field";
-import { toast } from "@/ui/primitives/toast";
 import PasswordField from "@/ui/shared/form/password-field";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
 import { TextField } from "@/ui/shared/form/text-field";
@@ -19,11 +17,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { loginAction, LoginState } from "../../actions/login.action";
 import { useAuthErrorMessage } from "../../hooks/use-auth-error-message";
-
-/**
- * Estado inicial do formulário de login.
- */
-const initialState: LoginState = { status: "idle", email: "" };
+import { useLoginFeedback } from "../../hooks/use-login-feedback";
 
 /**
  * Formulário de login.
@@ -34,38 +28,15 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
   // Textos
   const texts = useTranslations("core");
 
-  const router = useRouter(); // Hook do Next.js para navegação
   const getValidationMessage = useValidationMessage();
   const getErrorMessage = useAuthErrorMessage();
 
-  const [state, formAction] = useActionState(async (prevState: LoginState, formData: FormData): Promise<LoginState> => {
-    // Repassar parâmetro next da URL para a action validar
-    formData.set("next", new URLSearchParams(window.location.search).get("next") ?? "");
-
-    // Executar action de login
-    const result = await loginAction(prevState, formData);
-
-    if (result.status === "success") {
-      // Notificação de sucesso
-      toast.add({
-        type: "success",
-        title: texts("auth.login.success.title"),
-        description: texts("auth.login.success.message"),
-      });
-      // Redirecionar para a página de destino
-      router.push(result.redirectTo);
-    } else if (result.status === "error") {
-      // Notificação de erro
-      const { title, description } = getErrorMessage(result.code);
-      toast.add({
-        type: "error",
-        title,
-        description,
-      });
-    }
-
-    return result;
-  }, initialState);
+  // Action
+  const [state, formAction] = useActionState<LoginState, FormData>(
+    loginAction, // Ação de login
+    { status: "idle", email: "" }, // Estado inicial
+  );
+  useLoginFeedback(state); // Feedback de sucesso
 
   // Erros de validação por campo
   const fieldErrors = state.status === "invalid" ? state.fieldErrors : undefined;
