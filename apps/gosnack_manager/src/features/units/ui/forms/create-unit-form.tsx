@@ -1,7 +1,6 @@
 "use client";
 
 import { ICONS } from "@/core/constants/icons";
-import { useTranslateKey } from "@/core/hooks/use-translate-key";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
 import { Field, FieldGroup } from "@/ui/primitives/field";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
@@ -11,6 +10,7 @@ import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { createUnitAction, CreateUnitState } from "../../actions/create-unit.action";
 import { useCreateUnitFeedback } from "../../hooks/use-create-unit-feedback";
+import { useValidationMessage } from "@/core/hooks/use-validation-message";
 
 /**
  * Formulário de cadastro de unidades.
@@ -18,33 +18,36 @@ import { useCreateUnitFeedback } from "../../hooks/use-create-unit-feedback";
 export function CreateUnitForm() {
   // Translations
   const texts = useTranslations("core");
-  const translate = useTranslateKey();
+  // Errors
+  const unitValidation = useValidationMessage("core.entities.unit.validation");
 
   // Action
   const [state, action] = useActionState<CreateUnitState, FormData>(createUnitAction, { status: "idle" });
   useCreateUnitFeedback(state); // Feedback de sucesso
 
-  // Só existe erro quando o estado é "error"
-  const error = state.status === "error" ? state : undefined;
+  // Erros
+  const fieldErrors = state.status === "invalid" ? state.fieldErrors : undefined;
+  const values = state.status === "invalid" || state.status === "error" ? state.values : undefined;
+  const formError = state.status === "error" ? state : undefined;
 
   return (
     <form action={action}>
       <FieldGroup>
         {/* Error ---------------------------------------------------------- */}
-        {error && (
+        {formError && (
           <Alert variant="destructive">
             <HugeiconsIcon icon={ICONS.feedback.error} />
             <AlertTitle>{texts("entities.unit.actions.add.error")}</AlertTitle>
-            <AlertDescription>{translate(error.formError)}</AlertDescription>
+            <AlertDescription>{formError.formError}</AlertDescription>
           </Alert>
         )}
 
         {/* Nome ----------------------------------------------------------- */}
         <TextField
           name="name" //
-          label={texts("entities.unit.actions.add.label")}
-          defaultValue={error?.values?.name}
-          error={translate(error?.fieldErrors?.name)}
+          label={texts("entities.unit.fields.name.label")}
+          defaultValue={values?.name}
+          error={unitValidation(fieldErrors?.name)}
           maxLength={50}
           required
         />
@@ -53,8 +56,8 @@ export function CreateUnitForm() {
         <TextField
           name="address" //
           label={texts("entities.unit.fields.address.label")}
-          defaultValue={error?.values?.address}
-          error={translate(error?.fieldErrors?.address)}
+          defaultValue={values?.address}
+          error={unitValidation(fieldErrors?.name)}
           maxLength={100}
           required
         />

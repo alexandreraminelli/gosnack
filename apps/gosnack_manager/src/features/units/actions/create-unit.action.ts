@@ -4,7 +4,21 @@ import { ROUTES } from "@/core/constants/navigation/routes";
 import { createClient } from "@/core/supabase/server";
 import { createUnit, createUnitSchema } from "@/domains/units";
 import { revalidatePath } from "next/cache";
-import z from "zod";
+
+/* Types -------------------------------------------------------------------- */
+
+/**
+ * Tipagem para os valores do formulário de cadastro de unidades.
+ */
+type CreateUnitValues = {
+  name: string;
+  address: string;
+};
+
+/**
+ * Tipagem para os erros de validação do formulário de cadastro de unidades.
+ */
+type CreateUnitFieldErrors = Partial<Record<keyof CreateUnitValues, string>>;
 
 /* States ------------------------------------------------------------------- */
 /**
@@ -12,13 +26,13 @@ import z from "zod";
  */
 export type CreateUnitState =
   | { status: "idle" }
-  | { status: "success"; unitId: string; name: string }
+  | { status: "invalid"; values: CreateUnitValues; fieldErrors: CreateUnitFieldErrors }
   | {
       status: "error";
-      formError?: string;
-      fieldErrors?: Partial<Record<"name" | "address", string>>;
-      values?: { name: string; address: string };
-    };
+      values: CreateUnitValues;
+      formError: "createFailed" | "forbidden";
+    }
+  | { status: "success"; unitId: string; name: string };
 
 /* Action ------------------------------------------------------------------- */
 /**
@@ -39,14 +53,10 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
   // Validar formulário
   const parsed = createUnitSchema.safeParse(values);
   if (!parsed.success) {
-    const flat = z.flattenError(parsed.error).fieldErrors;
     return {
       status: "error",
       values,
-      fieldErrors: {
-        name: flat.name?.[0],
-        address: flat.address?.[0],
-      },
+      formError: "createFailed",
     };
   }
 
@@ -57,9 +67,13 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
   // Verificar se houve erro
   if (!result.ok) {
     if (result.code === "duplicate" && result.field) {
-      return { status: "error", values, fieldErrors: { [result.field]: `entities.unit.validation.${result.field}Duplicate` } };
+      return result.field === "name"
+        ? // Nome duplicado
+          { status: "invalid", values, fieldErrors: { name: "nameDuplicate" } }
+        : // Endereço duplicado
+          { status: "invalid", values, fieldErrors: { address: "addressDuplicate" } };
     }
-    return { status: "error", values, formError: "entities.unit.errors.createFailed" };
+    return { status: "error", values, formError: "createFailed" };
   }
 
   // Redirecionar para a lista de unidades
