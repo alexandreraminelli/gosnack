@@ -124,6 +124,11 @@
           "success": "Unidade adicionada com sucesso",
           "error": "Erro ao adicionar unidade"
         },
+        "list": {
+          "error": {
+            "title": "Erro ao carregar unidades"
+          }
+        },
         "view": {
           "label": "Ver unidade"
         }
