@@ -139,7 +139,13 @@
           }
         },
         "view": {
-          "label": "Ver unidade"
+          "label": "Ver unidade",
+          "error": {
+            "notFound": {
+              "title": "Unidade Não Encontrada",
+              "description": "A unidade escolar que você está tentando acessar não existe ou foi removida."
+            }
+          }
         }
       },
 

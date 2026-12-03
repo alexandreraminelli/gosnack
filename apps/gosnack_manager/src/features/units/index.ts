@@ -5,6 +5,7 @@ export * from "./actions/create-unit.action";
 export * from "./hooks/use-create-unit-feedback";
 
 /* Queries ------------------------------------------------------------------ */
+export * from "./queries/get-unit";
 export * from "./queries/get-units";
 
 /* UI ----------------------------------------------------------------------- */
