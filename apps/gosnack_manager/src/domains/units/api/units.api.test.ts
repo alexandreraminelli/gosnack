@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createUnit, getUnits } from "./units.api";
+import { createUnit, getUnitById, getUnits } from "./units.api";
 
 type SupabaseResult = {
   data: unknown;
@@ -16,6 +16,8 @@ function createSupabaseMock(result: SupabaseResult) {
     order: vi.fn(),
     range: vi.fn(),
     ilike: vi.fn(),
+    eq: vi.fn(),
+    maybeSingle: vi.fn(),
     then: response.then.bind(response),
   };
 
@@ -25,6 +27,8 @@ function createSupabaseMock(result: SupabaseResult) {
   query.order.mockReturnValue(query);
   query.range.mockReturnValue(query);
   query.ilike.mockReturnValue(query);
+  query.eq.mockReturnValue(query);
+  query.maybeSingle.mockReturnValue(query);
 
   const client = {
     from: vi.fn().mockReturnValue(query),
@@ -134,6 +138,58 @@ describe("getUnits", () => {
     await expect(getUnits(client, {})).resolves.toEqual({
       success: false,
       code: expectedCode,
+    });
+  });
+});
+
+describe("getUnitById", () => {
+  it("returns the unit and filters out units marked for deletion", async () => {
+    const unit = { id: "unit-1", name: "Central", address: "Rua Um", marked_for_deletion: false };
+    const { client, query } = createSupabaseMock({
+      data: unit,
+      count: null,
+      error: null,
+    });
+
+    await expect(getUnitById(client, "unit-1")).resolves.toEqual({
+      success: true,
+      unit,
+    });
+
+    expect(client.from).toHaveBeenCalledWith("school_unit");
+    expect(query.select).toHaveBeenCalledWith("*");
+    expect(query.eq).toHaveBeenNthCalledWith(1, "id", "unit-1");
+    expect(query.eq).toHaveBeenNthCalledWith(2, "marked_for_deletion", false);
+    expect(query.maybeSingle).toHaveBeenCalled();
+  });
+
+  it.each([
+    ["42501", "forbidden"],
+    ["22P02", "notFound"],
+    ["other", "unknown"],
+  ] as const)("maps query error %s to %s", async (code, expectedCode) => {
+    const { client } = createSupabaseMock({
+      data: null,
+      count: null,
+      error: { code, message: "Query failed" },
+    });
+
+    await expect(getUnitById(client, "unit-1")).resolves.toEqual({
+      success: false,
+      code: expectedCode,
+    });
+  });
+
+  it("returns notFound when the query succeeds without a matching unit", async () => {
+    const { client } = createSupabaseMock({
+      data: null,
+      count: null,
+      error: null,
+    });
+
+    await expect(getUnitById(client, "unit-1")).resolves.toEqual({
+      success: false,
+      code: "notFound",
     });
   });
 });
