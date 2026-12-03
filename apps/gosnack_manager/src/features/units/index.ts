@@ -4,6 +4,7 @@ export * from "./actions/update-unit.action";
 
 /* Hooks -------------------------------------------------------------------- */
 export * from "./hooks/use-create-unit-feedback";
+export * from "./hooks/use-update-unit-feedback";
 
 /* Queries ------------------------------------------------------------------ */
 export * from "./queries/get-unit";

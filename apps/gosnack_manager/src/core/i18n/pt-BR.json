@@ -124,6 +124,27 @@
           "success": "Unidade adicionada com sucesso",
           "error": "Erro ao adicionar unidade"
         },
+        "edit": {
+          "label": "Editar Unidade",
+          "field": {
+            "name": {
+              "label": "Editar Nome da Unidade",
+              "placeholder": "Digite o novo nome da unidade"
+            },
+            "address": {
+              "label": "Editar Endereço da Unidade",
+              "placeholder": "Digite o novo endereço da unidade"
+            }
+          },
+          "success": {
+            "title": "Unidade atualizada com sucesso",
+            "message": "As informações da unidade foram atualizadas com sucesso."
+          },
+          "error": {
+            "title": "Erro ao atualizar unidade",
+            "message": "Ocorreu um erro ao tentar atualizar as informações da unidade. Por favor, tente novamente."
+          }
+        },
         "list": {
           "label": "Lista de Unidades",
           "error": {
