@@ -1,5 +1,6 @@
 /* Actions ------------------------------------------------------------------ */
 export * from "./actions/create-unit.action";
+export * from "./actions/update-unit.action";
 
 /* Hooks -------------------------------------------------------------------- */
 export * from "./hooks/use-create-unit-feedback";
