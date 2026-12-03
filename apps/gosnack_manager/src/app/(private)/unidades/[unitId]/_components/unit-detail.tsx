@@ -1,7 +1,10 @@
 import { ICONS } from "@/core/constants/icons";
 import { SchoolUnit } from "@/domains/units";
 import { EditUnitDialog } from "@/features/units";
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/ui/primitives/card";
+import { Card, CardAction, CardContent, CardHeader } from "@/ui/primitives/card";
+import { Field, FieldGroup, FieldLabel } from "@/ui/primitives/field";
+import { Input } from "@/ui/primitives/input";
+import { ReadOnlyField } from "@/ui/shared/form/read-only-field";
 import { TitleWithIcon } from "@/ui/typography/components/title-with-icon";
 import { Heading } from "@/ui/typography/heading";
 import { useTranslations } from "next-intl";
@@ -32,13 +35,20 @@ export function UnitDetail({ unit }: UnitDetailProps) {
         <Card>
           <CardHeader>
             <Heading level="h3">{texts("common.detail.plural")}</Heading>
+            {/* Botão de editar */}
             <CardAction>
               <EditUnitDialog unit={unit} />
             </CardAction>
           </CardHeader>
 
-          <CardContent>{/* TODO(Unit): Form de editar nome e endereço da unidade */}</CardContent>
-          <div></div>
+          <CardContent>
+            <FieldGroup className="max-w-sm">
+              {/* Nome da unidade */}
+              <ReadOnlyField label={texts("entities.unit.fields.name.label")} value={unit.name} />
+              {/* Endereço */}
+              <ReadOnlyField label={texts("entities.unit.fields.address.label")} value={unit.address} />
+            </FieldGroup>
+          </CardContent>
         </Card>
 
         <Card>
