@@ -95,6 +95,17 @@
     }
   },
 
+  "common": {
+    "detail": {
+      "singular": "Detalhe",
+      "plural": "Detalhes"
+    },
+    "image": {
+      "singular": "Imagem",
+      "plural": "Imagens"
+    }
+  },
+
   "entities": {
     "unit": {
       "singular": "Unidade",
@@ -126,6 +137,7 @@
         },
         "edit": {
           "label": "Editar Unidade",
+          "loading": "Atualizando unidade...",
           "field": {
             "name": {
               "label": "Editar Nome da Unidade",
@@ -178,9 +190,10 @@
         "nameDuplicate": "Já existe uma unidade com este nome.",
         "addressDuplicate": "Já existe uma unidade com este endereço."
       },
-
       "errors": {
-        "createFailed": "Falha ao criar a unidade. Por favor, tente novamente."
+        "createFailed": "Falha ao criar a unidade. Por favor, tente novamente.",
+        "notFound": "Unidade não encontrada.",
+        "updateFailed": "Falha ao atualizar a unidade. Por favor, tente novamente."
       }
     },
     "cafeteria": {

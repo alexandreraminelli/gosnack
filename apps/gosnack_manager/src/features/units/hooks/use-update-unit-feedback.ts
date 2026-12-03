@@ -22,7 +22,7 @@ export function useUpdateUnitFeedback(state: UpdateUnitState, onSuccess?: () => 
         });
         onSuccess?.();
         return;
-      } else {
+      } else if (state.status === "error") {
         // Erro
         toast.add({
           type: "error",
