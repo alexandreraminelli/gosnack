@@ -35,6 +35,6 @@ export default async function UnitDetailPage({ params }: UnitPageProps) {
   if (!unit) {
     return <UnitNotFound />;
   }
-// Exibir detalhes
+  // Exibir detalhes
   return <UnitDetail unit={unit} />;
 }
