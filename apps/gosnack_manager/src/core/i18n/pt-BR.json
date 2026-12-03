@@ -140,6 +140,7 @@
         },
         "view": {
           "label": "Ver unidade",
+          "title": "Unidade {unitName}",
           "error": {
             "notFound": {
               "title": "Unidade Não Encontrada",

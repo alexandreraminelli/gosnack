@@ -1,4 +1,5 @@
 import UnitNotFound from "@/app/(private)/unidades/[unitId]/[...not-found]/page";
+import { UnitDetail } from "@/app/(private)/unidades/[unitId]/_components/unit-detail";
 import { getUnit } from "@/features/units";
 import { Metadata } from "next";
 
@@ -34,11 +35,6 @@ export default async function UnitDetailPage({ params }: UnitPageProps) {
   if (!unit) {
     return <UnitNotFound />;
   }
-
-  return (
-    <section>
-      <p>Nome: {unit?.name}</p>
-      <p>Endereço: {unit?.address}</p>
-    </section>
-  );
+// Exibir detalhes
+  return <UnitDetail unit={unit} />;
 }
