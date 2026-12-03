@@ -1,3 +1,4 @@
+import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
 import { Database } from "@/core/supabase/supabase";
 import { CreateUnitInput } from "@/domains/units/schemas/create-unit-schema";
 import { SchoolUnit } from "@/domains/units/types/school-unit";
@@ -5,6 +6,15 @@ import { SupabaseClient } from "@supabase/supabase-js";
 
 /* Supabase Client ---------------------------------------------------------- */
 type Client = SupabaseClient<Database>;
+
+/* Helpers ------------------------------------------------------------------ */
+
+/**
+ * Descobrir qual campo violou a constraint `unique`.
+ */
+function duplicateField(message: string): "name" | "address" {
+  return message.includes("school_unit_address_key") ? "address" : "name";
+}
 
 /* Create Unit -------------------------------------------------------------- */
 
@@ -24,8 +34,7 @@ export async function createUnit(supabase: Client, input: CreateUnitInput): Prom
 
   // Verificar se houve erro
   if (error) {
-    // TODO(Error): Mapear erros do Postgres para códigos de erro amigáveis
-    if (error.code === "23505") {
+    if (error.code === PostgresErrorCode.uniqueViolation) {
       const field = error.message.includes("address") ? "address" : "name";
       return { success: false, field, code: "duplicate" };
     }
@@ -82,8 +91,7 @@ export async function getUnits(supabase: Client, { search, page = 1, pageSize = 
   if (error)
     return {
       success: false,
-      // TODO(Error): Mapear erros do Postgres para códigos de erro amigáveis
-      code: error.code === "42501" ? "forbidden" : "unknown",
+      code: error.code === PostgresErrorCode.insufficientPrivilege ? "forbidden" : "unknown",
     };
   // Se houver sucesso, retornar dados
   return { success: true, units: data ?? [], total: count ?? 0 };
@@ -115,9 +123,8 @@ export async function getUnitById(supabase: Client, unitId: string): Promise<Get
 
   // Se houver erro
   if (error) {
-    // TODO(Error): Salvar erros do Postgres em constantes
-    if (error.code === "42501") return { success: false, code: "forbidden" };
-    if (error.code === "22P02") return { success: false, code: "notFound" };
+    if (error.code === PostgresErrorCode.insufficientPrivilege) return { success: false, code: "forbidden" };
+    if (error.code === PostgresErrorCode.invalidTextRepresentation) return { success: false, code: "notFound" };
     return { success: false, code: "unknown" };
   }
   // Se não houver dados
@@ -125,4 +132,46 @@ export async function getUnitById(supabase: Client, unitId: string): Promise<Get
 
   // Retornar dados
   return { success: true, unit: data };
+}
+
+/* Edit Text Fields --------------------------------------------------------- */
+
+/**
+ * Campos de texto da unidade que podem ser editados.
+ */
+export type UnitPatch = Partial<Pick<SchoolUnit, "name" | "address">>;
+
+/**
+ * Resultado da operação de edição de campos de texto da unidade.
+ */
+export type UpdateUnitResult =
+  | { success: true } // sucesso
+  | { success: false; code: "duplicate"; field: "name" | "address" } // duplicado
+  | { success: false; code: "notFound" | "forbidden" | "unknown" }; // outro erro
+
+/**
+ * Atualizar os campos de texto informados de uma unidade.
+ */
+export async function updateUnit(supabase: Client, id: string, patch: UnitPatch): Promise<UpdateUnitResult> {
+  // Executar atualização no Supabase
+  const { data, error } = await supabase
+    .from("school_unit") // tabela
+    .update(patch) // campos a atualizar
+    .eq("id", id) // filtrar pelo ID
+    .eq("marked_for_deletion", false) // não atualizar unidades marcadas para exclusão
+    .select("id") // Selecionar unidade atualizada
+    .maybeSingle(); // Uma única linha
+
+  // Se houve erro
+  if (error) {
+    if (error.code === PostgresErrorCode.uniqueViolation) return { success: false, code: "duplicate", field: duplicateField(error.message) };
+    if (error.code === PostgresErrorCode.insufficientPrivilege) return { success: false, code: "forbidden" };
+    if (error.code === PostgresErrorCode.invalidTextRepresentation) return { success: false, code: "notFound" };
+    return { success: false, code: "unknown" };
+  }
+
+  // Nenhuma linha atualizada: ID inexistente ou RLS bloqueou acesso
+  if (!data) return { success: false, code: "notFound" };
+
+  return { success: true }; // Sucesso
 }

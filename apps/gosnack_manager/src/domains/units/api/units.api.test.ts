@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createUnit, getUnitById, getUnits } from "./units.api";
+import { createUnit, getUnitById, getUnits, updateUnit } from "./units.api";
 
 type SupabaseResult = {
   data: unknown;
@@ -11,6 +11,7 @@ function createSupabaseMock(result: SupabaseResult) {
   const response = Promise.resolve(result);
   const query = {
     insert: vi.fn(),
+    update: vi.fn(),
     select: vi.fn(),
     single: vi.fn(),
     order: vi.fn(),
@@ -22,6 +23,7 @@ function createSupabaseMock(result: SupabaseResult) {
   };
 
   query.insert.mockReturnValue(query);
+  query.update.mockReturnValue(query);
   query.select.mockReturnValue(query);
   query.single.mockReturnValue(query);
   query.order.mockReturnValue(query);
@@ -177,6 +179,73 @@ describe("getUnitById", () => {
     await expect(getUnitById(client, "unit-1")).resolves.toEqual({
       success: false,
       code: expectedCode,
+    });
+  });
+
+  describe("updateUnit", () => {
+    it("updates the requested fields of a unit that is not marked for deletion", async () => {
+      const patch = { name: "Central Nova" };
+      const { client, query } = createSupabaseMock({
+        data: { id: "unit-1" },
+        count: null,
+        error: null,
+      });
+
+      await expect(updateUnit(client, "unit-1", patch)).resolves.toEqual({ success: true });
+
+      expect(client.from).toHaveBeenCalledWith("school_unit");
+      expect(query.update).toHaveBeenCalledWith(patch);
+      expect(query.eq).toHaveBeenNthCalledWith(1, "id", "unit-1");
+      expect(query.eq).toHaveBeenNthCalledWith(2, "marked_for_deletion", false);
+      expect(query.select).toHaveBeenCalledWith("id");
+      expect(query.maybeSingle).toHaveBeenCalled();
+    });
+
+    it.each([
+      ["address", 'duplicate key value violates unique constraint "school_unit_address_key"'],
+      ["name", 'duplicate key value violates unique constraint "school_unit_name_key"'],
+    ] as const)("maps a duplicate %s error to its field", async (field, message) => {
+      const { client } = createSupabaseMock({
+        data: null,
+        count: null,
+        error: { code: "23505", message },
+      });
+
+      await expect(updateUnit(client, "unit-1", { name: "Central Nova" })).resolves.toEqual({
+        success: false,
+        code: "duplicate",
+        field,
+      });
+    });
+
+    it.each([
+      ["42501", "forbidden"],
+      ["22P02", "notFound"],
+      ["other", "unknown"],
+    ] as const)("maps query error %s to %s", async (code, expectedCode) => {
+      const { client } = createSupabaseMock({
+        data: null,
+        count: null,
+        error: { code, message: "Query failed" },
+      });
+
+      await expect(updateUnit(client, "unit-1", { address: "Rua Dois" })).resolves.toEqual({
+        success: false,
+        code: expectedCode,
+      });
+    });
+
+    it("returns notFound when no unit is updated", async () => {
+      const { client } = createSupabaseMock({
+        data: null,
+        count: null,
+        error: null,
+      });
+
+      await expect(updateUnit(client, "unit-1", { address: "Rua Dois" })).resolves.toEqual({
+        success: false,
+        code: "notFound",
+      });
     });
   });
 
