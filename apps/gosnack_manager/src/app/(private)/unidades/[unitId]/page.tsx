@@ -1,5 +1,6 @@
 import UnitNotFound from "@/app/(private)/unidades/[unitId]/[...not-found]/page";
 import { UnitDetail } from "@/app/(private)/unidades/[unitId]/_components/unit-detail";
+import { SetBreadcrumbLabel } from "@/features/navigation";
 import { getUnit } from "@/features/units";
 import { Metadata } from "next";
 
@@ -36,5 +37,13 @@ export default async function UnitDetailPage({ params }: UnitPageProps) {
     return <UnitNotFound />;
   }
   // Exibir detalhes
-  return <UnitDetail unit={unit} />;
+  return (
+    <>
+      {/* Breadcrumb */}
+      <SetBreadcrumbLabel label={unit.name} />
+
+      {/* Detalhes */}
+      <UnitDetail unit={unit} />
+    </>
+  );
 }
