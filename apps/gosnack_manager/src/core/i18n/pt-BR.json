@@ -121,6 +121,10 @@
           "label": "Endereço"
         }
       },
+      "state": {
+        "enabled": "Habilitada",
+        "disabled": "Desabilitada"
+      },
 
       "management": {
         "title": "Gerenciar Unidades",

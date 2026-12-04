@@ -8,6 +8,7 @@ import { ClassNameValue, cn } from "cn";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { UnitImage } from "./unit-image";
+import { Badge } from "@/ui/primitives/badge";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -36,7 +37,10 @@ export function UnitCard({ unit, className }: UnitCardProps) {
         <CardDescription>{unit.address}</CardDescription>
       </CardHeader>
 
-      <CardContent>{/* TODO: Badges de estado */}</CardContent>
+      <CardContent>
+        {/* TODO: Badges de estado */}
+        {!unit.active && <Badge variant="destructive">{texts("state.disabled")}</Badge>}
+      </CardContent>
 
       <CardFooter>
         <Button nativeButton={false} render={<Link href={ROUTES.units.details(unit.id)} />} variant="secondary" className="w-full">
