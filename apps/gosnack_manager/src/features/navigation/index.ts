@@ -9,6 +9,7 @@ export * from "./model/sidebar-menu.types";
 
 /* UI ----------------------------------------------------------------------- */
 // Breadcrumb
+export * from "./ui/breadcrumb/breadcrumb-collapsed-menu";
 export * from "./ui/breadcrumb/breadcrumb-provider";
 export * from "./ui/breadcrumb/header-breadcrumb-skeleton";
 export * from "./ui/breadcrumb/header-breadcrumb";
