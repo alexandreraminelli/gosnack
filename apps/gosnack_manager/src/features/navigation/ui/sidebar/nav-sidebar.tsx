@@ -6,7 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { getSidebarMenu } from "../application/get-sidebar-menu";
+import { getSidebarMenu } from "../../application/get-sidebar-menu";
 
 /** Props de `NavSidebar`. */
 interface Props {

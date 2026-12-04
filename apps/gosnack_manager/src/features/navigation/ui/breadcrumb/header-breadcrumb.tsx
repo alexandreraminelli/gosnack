@@ -5,7 +5,7 @@ import { Skeleton } from "@/ui/primitives/skeleton";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment } from "react/jsx-runtime";
-import { buildBreadcrumbs } from "../model/breadcrumb.config";
+import { buildBreadcrumbs } from "../../model/breadcrumb.config";
 import { useBreadcrumb } from "./breadcrumb-provider";
 
 /**
