@@ -1,6 +1,7 @@
 /* Actions ------------------------------------------------------------------ */
 export * from "./actions/create-unit.action";
 export * from "./actions/set-unit-image.action";
+export * from "./actions/toggle-unit-active.action";
 export * from "./actions/update-unit.action";
 
 /* Hooks -------------------------------------------------------------------- */

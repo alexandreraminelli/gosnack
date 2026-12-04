@@ -175,3 +175,36 @@ export async function updateUnit(supabase: Client, id: string, patch: UnitPatch)
 
   return { success: true }; // Sucesso
 }
+
+/* Ativar / Desativar ------------------------------------------------------- */
+
+/**
+ * Resultado da operação de ativação/desativação de uma unidade.
+ */
+export type ToggleUnitActiveResult =
+  | { success: true } // sucesso
+  | { success: false; code: "notFound" | "forbidden" | "unknown" }; // erro
+
+/**
+ * Ativa ou desativa uma unidade.
+ *
+ * @param supabase Cliente Supabase
+ * @param id ID da unidade
+ * @param active Novo estado da unidade (true = ativar, false = desativar)
+ */
+export async function toggleUnitActive(supabase: Client, id: string, active: boolean): Promise<ToggleUnitActiveResult> {
+  // Executar atualização no Supabase
+  const { data, error } = await supabase.from("school_unit").update({ active }).eq("id", id).eq("marked_for_deletion", false).select("id").maybeSingle();
+
+  // Se houve erro
+  if (error) {
+    if (error.code === PostgresErrorCode.insufficientPrivilege) return { success: false, code: "forbidden" };
+    if (error.code === PostgresErrorCode.invalidTextRepresentation) return { success: false, code: "notFound" };
+    return { success: false, code: "unknown" };
+  }
+
+  // Nenhuma linha atualizada: ID inexistente ou RLS bloqueou acesso
+  if (!data) return { success: false, code: "notFound" };
+
+  return { success: true }; // Sucesso
+}
