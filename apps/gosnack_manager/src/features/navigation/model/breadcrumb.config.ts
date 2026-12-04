@@ -34,7 +34,7 @@ const STATIC_LABELS: Record<string, string> = {
 /**
  * Rotas dinâmicas, cujo label é informado pela própria página.
  */
-// TODO(Breacrumb): Gerar rotas de forma mais eficiente e automática
+// TODO(Breadcrumb): Gerar rotas de forma mais eficiente e automática
 const DYNAMIC_ROUTES: RegExp[] = [/^\/unidades\/[^/]+$/, /^\/lanchonetes\/[^/]+$/];
 
 /**

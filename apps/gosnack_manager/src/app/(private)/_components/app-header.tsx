@@ -1,3 +1,4 @@
+import { HeaderBreadcrumb } from "@/features/navigation";
 import { SidebarTrigger } from "@/ui/primitives/sidebar";
 import { ModeToggle } from "@/ui/shared/buttons/mode-toggle";
 
@@ -13,8 +14,7 @@ export default function AppHeader() {
 
         {/* Breadcrumb */}
         <div className="w-full flex items-center justify-start mx-4">
-          {/* TODO(Breadcrumb): Adicionar Breadcrumb */}
-          {/* <HeaderBreadcrumb /> */}
+          <HeaderBreadcrumb />
         </div>
 
         {/* Botão de tema */}
