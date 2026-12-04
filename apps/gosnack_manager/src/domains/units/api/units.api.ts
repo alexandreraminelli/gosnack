@@ -139,7 +139,7 @@ export async function getUnitById(supabase: Client, unitId: string): Promise<Get
 /**
  * Campos de texto da unidade que podem ser editados.
  */
-export type UnitPatch = Partial<Pick<SchoolUnit, "name" | "address">>;
+export type UnitPatch = Partial<Pick<SchoolUnit, "name" | "address" | "image_url">>;
 
 /**
  * Resultado da operação de edição de campos de texto da unidade.
