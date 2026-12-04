@@ -205,7 +205,8 @@
           },
           "enable": {
             "label": "Habilitar Unidade",
-            "description": "Habilitar esta unidade fará com que ela volte a estar visível para os usuários, assim como suas lanchonetes associadas."
+            "description": "Habilitar esta unidade fará com que ela volte a estar visível para os usuários, assim como suas lanchonetes associadas.",
+            "title": "Tem certeza que deseja habilitar a unidade {unitName}?"
           }
         }
       },
