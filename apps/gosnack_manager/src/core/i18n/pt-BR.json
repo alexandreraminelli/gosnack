@@ -180,6 +180,18 @@
               "description": "A unidade escolar que você está tentando acessar não existe ou foi removida."
             }
           }
+        },
+        "image": {
+          "dragHint": "Arraste e solte a imagem da unidade aqui, ou clique para selecionar um arquivo.",
+          "dropHere": "Solte a imagem aqui para enviar.",
+          "formats": "Formatos suportados: JPG, PNG, GIF. Tamanho máximo: 2MB.",
+          "loading": "Enviando imagem da unidade...",
+          "error": {
+            "title": "Erro ao enviar imagem da unidade"
+          },
+          "success": {
+            "title": "Imagem da unidade enviada com sucesso"
+          }
         }
       },
 
@@ -193,7 +205,11 @@
       "errors": {
         "createFailed": "Falha ao criar a unidade. Por favor, tente novamente.",
         "notFound": "Unidade não encontrada.",
-        "updateFailed": "Falha ao atualizar a unidade. Por favor, tente novamente."
+        "updateFailed": "Falha ao atualizar a unidade. Por favor, tente novamente.",
+        "image": {
+          "uploadFailed": "Falha ao enviar a imagem da unidade. Por favor, tente novamente.",
+          "deleteFailed": "Falha ao excluir a imagem da unidade. Por favor, tente novamente."
+        }
       }
     },
     "cafeteria": {
@@ -219,6 +235,15 @@
     "notFoundPage": {
       "title": "Página Não Encontrada",
       "description1": "A página que você está procurando não existe ou foi removida."
+    },
+    "imageUpload": {
+      "unknown": "Ocorreu um erro ao processar a imagem. Por favor, tente novamente.",
+      "tooLarge": "O arquivo de imagem é muito grande. Por favor, envie um arquivo menor.",
+      "invalidType": "O tipo de arquivo enviado não é suportado. Por favor, envie uma imagem válida.",
+      "forbidden": "Você não tem permissão para enviar este tipo de arquivo. Por favor, envie uma imagem válida.",
+      "invalidPath": "O caminho do arquivo de imagem é inválido. Por favor, tente novamente.",
+      "updateFailed": "Falha ao atualizar a imagem. Por favor, tente novamente.",
+      "notFound": "A imagem que você está tentando acessar não foi encontrada. Por favor, verifique o caminho e tente novamente."
     }
   },
 
