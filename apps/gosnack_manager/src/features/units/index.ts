@@ -18,5 +18,6 @@ export * from "./ui/forms/unit-form-fields";
 export * from "./ui/edit-unit-dialog";
 export * from "./ui/unit-card";
 export * from "./ui/unit-image-upload";
+export * from "./ui/unit-image";
 export * from "./ui/unit-list-skeleton";
 export * from "./ui/unit-list";

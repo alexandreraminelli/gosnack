@@ -1,13 +1,12 @@
 import { ICONS } from "@/core/constants/icons";
 import { SchoolUnit } from "@/domains/units";
-import { EditUnitDialog, UnitImageUpload } from "@/features/units";
+import { EditUnitDialog, UnitImage, UnitImageUpload } from "@/features/units";
 import { Card, CardAction, CardContent, CardHeader } from "@/ui/primitives/card";
 import { FieldGroup } from "@/ui/primitives/field";
 import { ReadOnlyField } from "@/ui/shared/form/read-only-field";
 import { TitleWithIcon } from "@/ui/typography/components/title-with-icon";
 import { Heading } from "@/ui/typography/heading";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -57,7 +56,7 @@ export function UnitDetail({ unit }: UnitDetailProps) {
             <Heading level="h3">{texts("common.image.singular")}</Heading>
           </CardHeader>
           <CardContent>
-            {unit.image_url ? <Image src={unit.image_url} alt={unit.name} width={200} height={100} /> : <span>Sem imagem</span>}
+            <UnitImage src={unit.image_url} alt={unit.name} className="mx-auto aspect-video" />
             <UnitImageUpload unitId={unit.id} />
           </CardContent>
         </Card>

@@ -182,7 +182,7 @@
           }
         },
         "image": {
-          "dragHint": "Arraste e solte a imagem da unidade aqui, ou clique para selecionar um arquivo.",
+          "dragHint": "Arraste e solte uma nova imagem da unidade aqui, ou clique para selecionar um arquivo.",
           "dropHere": "Solte a imagem aqui para enviar.",
           "formats": "Formatos suportados: JPG, PNG, GIF. Tamanho máximo: 2MB.",
           "loading": "Enviando imagem da unidade...",
