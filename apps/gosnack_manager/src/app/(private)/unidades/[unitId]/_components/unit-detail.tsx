@@ -1,7 +1,8 @@
 import { ICONS } from "@/core/constants/icons";
 import { SchoolUnit } from "@/domains/units";
 import { EditUnitDialog, UnitImage, UnitImageUpload } from "@/features/units";
-import { Card, CardAction, CardContent, CardHeader } from "@/ui/primitives/card";
+import { Button } from "@/ui/primitives/button";
+import { Card, CardAction, CardContent, CardFooter, CardHeader } from "@/ui/primitives/card";
 import { FieldGroup } from "@/ui/primitives/field";
 import { ReadOnlyField } from "@/ui/shared/form/read-only-field";
 import { TitleWithIcon } from "@/ui/typography/components/title-with-icon";
@@ -29,7 +30,7 @@ export function UnitDetail({ unit }: UnitDetailProps) {
         <TitleWithIcon level="h2" title={texts("entities.unit.actions.view.title", { unitName: unit.name })} icon={ICONS.entities.unit} />
       </header>
 
-      <main className="grid grid-cols-[repeat(auto-fill,minmax(var(--container-sm),1fr))] gap-4">
+      <main className="grid grid-cols-[repeat(auto-fill,minmax(var(--container-sm),1fr))] gap-4 *:h-fit">
         {/* Detalhes */}
         <Card>
           <CardHeader>
@@ -59,6 +60,17 @@ export function UnitDetail({ unit }: UnitDetailProps) {
             <UnitImage src={unit.image_url} alt={unit.name} className="mx-auto aspect-video" />
             <UnitImageUpload unitId={unit.id} />
           </CardContent>
+        </Card>
+
+        {/* Habilitar e desabilitar */}
+        <Card>
+          <CardHeader>
+            <Heading level="h3">{texts(unit.active ? "entities.unit.actions.disable.label" : "entities.unit.actions.active.label")}</Heading>
+          </CardHeader>
+          <CardContent>{texts(unit.active ? "entities.unit.actions.disable.description" : "entities.unit.actions.active.description")}</CardContent>
+          <CardFooter>
+            <Button variant={unit.active ? "destructive" : "default"}>{texts(unit.active ? "entities.unit.actions.disable.label" : "entities.unit.actions.active.label")}</Button>
+          </CardFooter>
         </Card>
       </main>
     </section>
