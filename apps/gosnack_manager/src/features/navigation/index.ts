@@ -11,3 +11,4 @@ export * from "./model/sidebar-menu.types";
 export * from "./ui/breadcrumb-provider";
 export * from "./ui/nav-sidebar";
 export * from "./ui/nav-sidebar-skeleton";
+export * from "./ui/set-breadcrumb-label";
