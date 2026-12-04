@@ -2,6 +2,7 @@
 export * from "./application/get-sidebar-menu";
 
 // Model
+export * from "./model/breadcrumb.config";
 export * from "./model/navigation.types";
 export * from "./model/sidebar-menu.config";
 export * from "./model/sidebar-menu.types";
