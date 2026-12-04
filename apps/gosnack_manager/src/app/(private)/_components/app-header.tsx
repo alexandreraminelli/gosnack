@@ -1,6 +1,7 @@
-import { HeaderBreadcrumb } from "@/features/navigation";
+import { HeaderBreadcrumb, HeaderBreadcrumbSkeleton } from "@/features/navigation";
 import { SidebarTrigger } from "@/ui/primitives/sidebar";
 import { ModeToggle } from "@/ui/shared/buttons/mode-toggle";
+import { Suspense } from "react";
 
 /**
  * Cabeçalho do aplicativo, exibido em todas as páginas.
@@ -14,7 +15,9 @@ export default function AppHeader() {
 
         {/* Breadcrumb */}
         <div className="w-full flex items-center justify-start mx-4">
-          <HeaderBreadcrumb />
+          <Suspense fallback={<HeaderBreadcrumbSkeleton />}>
+            <HeaderBreadcrumb />
+          </Suspense>
         </div>
 
         {/* Botão de tema */}
