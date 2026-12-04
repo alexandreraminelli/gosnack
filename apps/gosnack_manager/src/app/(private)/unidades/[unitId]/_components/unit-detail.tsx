@@ -1,7 +1,6 @@
 import { ICONS } from "@/core/constants/icons";
 import { SchoolUnit } from "@/domains/units";
-import { EditUnitDialog, UnitImage, UnitImageUpload } from "@/features/units";
-import { Button } from "@/ui/primitives/button";
+import { EditUnitDialog, ToggleUnitActiveDialog, UnitImage, UnitImageUpload } from "@/features/units";
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from "@/ui/primitives/card";
 import { FieldGroup } from "@/ui/primitives/field";
 import { ReadOnlyField } from "@/ui/shared/form/read-only-field";
@@ -65,11 +64,11 @@ export function UnitDetail({ unit }: UnitDetailProps) {
         {/* Habilitar e desabilitar */}
         <Card>
           <CardHeader>
-            <Heading level="h3">{texts(unit.active ? "entities.unit.actions.disable.label" : "entities.unit.actions.active.label")}</Heading>
+            <Heading level="h3">{texts(`entities.unit.actions.toggleActive.${unit.active ? "disable" : "enable"}.label`)}</Heading>
           </CardHeader>
-          <CardContent>{texts(unit.active ? "entities.unit.actions.disable.description" : "entities.unit.actions.active.description")}</CardContent>
+          <CardContent>{texts(`entities.unit.actions.toggleActive.${unit.active ? "disable" : "enable"}.description`)}</CardContent>
           <CardFooter>
-            <Button variant={unit.active ? "destructive" : "default"}>{texts(unit.active ? "entities.unit.actions.disable.label" : "entities.unit.actions.active.label")}</Button>
+            <ToggleUnitActiveDialog unit={unit} />
           </CardFooter>
         </Card>
       </main>

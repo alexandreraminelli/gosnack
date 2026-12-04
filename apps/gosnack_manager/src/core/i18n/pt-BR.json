@@ -197,13 +197,16 @@
             "title": "Imagem da unidade enviada com sucesso"
           }
         },
-        "disable": {
-          "label": "Desabilitar Unidade",
-          "description": "Desabilitar esta unidade fará com que ela deixe de estar visível para os usuários, assim como suas lanchonetes associadas. Você pode reabilitá-la a qualquer momento."
-        },
-        "active": {
-          "label": "Habilitar Unidade",
-          "description": "Habilitar esta unidade fará com que ela volte a estar visível para os usuários, assim como suas lanchonetes associadas."
+        "toggleActive": {
+          "disable": {
+            "label": "Desabilitar Unidade",
+            "description": "Desabilitar esta unidade fará com que ela deixe de estar visível para os usuários, assim como suas lanchonetes associadas. Você pode reabilitá-la a qualquer momento.",
+            "title": "Tem certeza que deseja desabilitar a unidade {unitName}?"
+          },
+          "enable": {
+            "label": "Habilitar Unidade",
+            "description": "Habilitar esta unidade fará com que ela volte a estar visível para os usuários, assim como suas lanchonetes associadas."
+          }
         }
       },
 
