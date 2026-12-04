@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ClassNameValue, cn } from "cn";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { UnitImage } from "./unit-image";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -25,8 +26,9 @@ export function UnitCard({ unit, className }: UnitCardProps) {
   const texts = useTranslations("core.entities.unit");
 
   return (
-    <Card className={cn("justify-between", className)}>
-      {/* TODO(Unit): Adicionar imagem */}
+    <Card className={cn("justify-between pt-0", className)}>
+      {/* Imagem */}
+      <UnitImage src={unit.image_url} alt={unit.name} className="rounded-none" />
 
       {/* Header */}
       <CardHeader>
