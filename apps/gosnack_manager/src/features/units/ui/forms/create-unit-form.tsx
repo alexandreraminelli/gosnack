@@ -1,8 +1,9 @@
 "use client";
 
 import { ICONS } from "@/core/constants/icons";
-import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
+import { useValidationMessage } from "@/core/hooks/use-validation-message";
 import { Field, FieldGroup } from "@/ui/primitives/field";
+import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
 import { TextField } from "@/ui/shared/form/text-field";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -10,7 +11,6 @@ import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { createUnitAction, CreateUnitState } from "../../actions/create-unit.action";
 import { useCreateUnitFeedback } from "../../hooks/use-create-unit-feedback";
-import { useValidationMessage } from "@/core/hooks/use-validation-message";
 
 /**
  * Formulário de cadastro de unidades.
@@ -34,13 +34,7 @@ export function CreateUnitForm() {
     <form action={action}>
       <FieldGroup>
         {/* Error ---------------------------------------------------------- */}
-        {formError && (
-          <Alert variant="destructive">
-            <HugeiconsIcon icon={ICONS.feedback.error} />
-            <AlertTitle>{texts("entities.unit.actions.add.error")}</AlertTitle>
-            <AlertDescription>{formError.formError}</AlertDescription>
-          </Alert>
-        )}
+        {formError && <ErrorAlert title={texts("entities.unit.actions.add.error")} description={formError.formError} />}
 
         {/* Nome ----------------------------------------------------------- */}
         <TextField

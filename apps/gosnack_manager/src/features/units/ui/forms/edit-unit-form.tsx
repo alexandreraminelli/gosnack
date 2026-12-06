@@ -1,12 +1,10 @@
 "use client";
 
-import { ICONS } from "@/core/constants/icons";
 import { SchoolUnit } from "@/domains/units";
-import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
 import { DialogClose } from "@/ui/primitives/dialog";
 import { Field, FieldGroup } from "@/ui/primitives/field";
+import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { updateUnitAction, UpdateUnitState } from "../../actions/update-unit.action";
@@ -50,11 +48,7 @@ export function EditUnitForm({ unit, onSuccess }: EditUnitFormProps) {
         {/* Error ---------------------------------------------------------- */}
         {state.status === "error" && (
           // TODO(Error): Extrair Alert para componente separado
-          <Alert variant="destructive">
-            <HugeiconsIcon icon={ICONS.feedback.error} />
-            <AlertTitle>{texts("entities.unit.actions.edit.error.title")}</AlertTitle>
-            <AlertDescription>{errorTexts(state.formError)}</AlertDescription>
-          </Alert>
+          <ErrorAlert title={texts("entities.unit.actions.edit.error.title")} description={errorTexts(state.formError)} />
         )}
 
         {/* Fields --------------------------------------------------------- */}

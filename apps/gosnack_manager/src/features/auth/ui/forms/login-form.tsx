@@ -2,17 +2,15 @@
 
 import { useActionState } from "react";
 
-import { ICONS } from "@/core/constants/icons";
 import { ROUTES } from "@/core/constants/navigation/routes";
 import { useValidationMessage } from "@/core/hooks/use-validation-message";
 import { cn } from "@/core/lib/utils";
-import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
 import { Button } from "@/ui/primitives/button";
 import { Field, FieldGroup } from "@/ui/primitives/field";
+import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
 import PasswordField from "@/ui/shared/form/password-field";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
 import { TextField } from "@/ui/shared/form/text-field";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { loginAction, LoginState } from "../../actions/login.action";
@@ -45,13 +43,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       {/* Alert Erro */}
-      {error && (
-        <Alert variant="destructive">
-          <HugeiconsIcon icon={ICONS.feedback.error} />
-          <AlertTitle>{texts("auth.login.error.title")}</AlertTitle>
-          <AlertDescription>{error.description}</AlertDescription>
-        </Alert>
-      )}
+      {error && <ErrorAlert title={texts("auth.login.error.title")} description={error.description} />}
 
       <form action={formAction}>
         <FieldGroup>

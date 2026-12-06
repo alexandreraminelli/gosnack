@@ -2,18 +2,16 @@
 
 import { useActionState, useId } from "react";
 
-import { ICONS } from "@/core/constants/icons";
 import { useValidationMessage } from "@/core/hooks/use-validation-message";
 import { cn } from "@/core/lib/utils";
 import { USER_ROLES } from "@/domains/auth";
-import { Alert, AlertDescription, AlertTitle } from "@/ui/primitives/alert";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/ui/primitives/field";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/ui/primitives/select";
 import { toast } from "@/ui/primitives/toast";
+import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
 import PasswordField from "@/ui/shared/form/password-field";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
 import { TextField } from "@/ui/shared/form/text-field";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { signUpAction, SignUpState } from "../../actions/sign-up.action";
@@ -92,13 +90,7 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       {/* Alert Erro */}
-      {errorDescription && (
-        <Alert variant="destructive">
-          <HugeiconsIcon icon={ICONS.feedback.error} />
-          <AlertTitle>{texts("auth.signUp.error.title")}</AlertTitle>
-          <AlertDescription>{errorDescription}</AlertDescription>
-        </Alert>
-      )}
+      {errorDescription && <ErrorAlert title={texts("auth.signUp.error.title")} description={errorDescription} />}
 
       <form action={formAction}>
         <FieldGroup>
