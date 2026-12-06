@@ -9,10 +9,9 @@ export type FieldErrors<TField extends string = string> = Partial<Record<TField,
 /**
  * Estado padrão retornado pelas Server Actions do formulário.
  *
- * @param TValues Tipo do objeto que contém os valores do formulário. Por padrão, é `Record<string, string>`.
- * @param TField Tipo de campo do formulário. Por padrão, é `string`.
- * @param TCode Tipo do código de erro retornado pela Server Action. Por padrão, é `string`.
- * @returns Um objeto que representa o estado do formulário, incluindo status, valores, erros de campo e código de erro.
+ * @template TValues Tipo do objeto que contém os valores do formulário. Por padrão, é `Record<string, string>`.
+ * @template TField Tipo de campo do formulário. Por padrão, é `string`.
+ * @template TCode Tipo do código de erro retornado pela Server Action. Por padrão, é `string`.
  *
  * Estados disponíveis:
  * - `idle`: Estado inicial do formulário, sem nenhuma ação realizada.
@@ -29,8 +28,7 @@ export type FormState<TValues = Record<string, string>, TField extends string = 
 /**
  * Extrai o estado de um `status` específico.
  *
- * @param S Tipo do estado do formulário.
- * @param K Tipo do status a ser extraído.
- * @returns O estado do formulário correspondente ao status especificado.
+ * @template S Tipo do estado do formulário.
+ * @template K Tipo do status a ser extraído.
  */
 export type FormStateOf<S extends { status: string }, K extends S["status"]> = Extract<S, { status: K }>;
