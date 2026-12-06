@@ -11,7 +11,8 @@ export type FieldErrors<TField extends string = string> = Partial<Record<TField,
  *
  * @template TValues Tipo do objeto que contém os valores do formulário. Por padrão, é `Record<string, string>`.
  * @template TField Tipo de campo do formulário. Por padrão, é `string`.
- * @template TCode Tipo do código de erro retornado pela Server Action. Por padrão, é `string`.
+ * @template TErrorCode Tipo do código de erro retornado pela Server Action. Por padrão, é `string`.
+ * @template TSuccess Tipo do objeto que contém os valores retornados pela Server Action em caso de sucesso.
  *
  * Estados disponíveis:
  * - `idle`: Estado inicial do formulário, sem nenhuma ação realizada.
@@ -19,11 +20,16 @@ export type FieldErrors<TField extends string = string> = Partial<Record<TField,
  * - `error`: Estado em que ocorreu um erro na Server Action, com o código de erro disponível.
  * - `success`: Estado em que a Server Action foi concluída com sucesso, com os valores do formulário disponíveis.
  */
-export type FormState<TValues = Record<string, string>, TField extends string = string, TCode extends string = string> =
+export type FormState<
+  TValues = Record<string, string>, // valores do form
+  TField extends string = string, // campos do form
+  TErrorCode extends string = string, // códigos de erro
+  TSuccess extends object = { redirectTo?: string }, // valores de sucesso
+> =
   | { status: "idle"; values?: TValues } // Estado inicial
   | { status: "invalid"; fieldErrors: FieldErrors<TField>; values?: TValues } // Erros de validação
-  | { status: "error"; code: TCode; values?: TValues } // Erro na Server Action
-  | { status: "success"; redirectTo?: string }; // Sucesso na Server Action
+  | { status: "error"; code: TErrorCode; values?: TValues } // Erro na Server Action
+  | ({ status: "success" } & TSuccess); // Sucesso na Server Action
 
 /**
  * Extrai o estado de um `status` específico.
