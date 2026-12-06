@@ -20,7 +20,7 @@ export type FieldErrors<TField extends string = string> = Partial<Record<TField,
  * - `success`: Estado em que a Server Action foi concluída com sucesso, com os valores do formulário disponíveis.
  */
 export type FormState<TValues = Record<string, string>, TField extends string = string, TCode extends string = string> =
-  | { status: "idle" } // Estado inicial
+  | { status: "idle"; values?: TValues } // Estado inicial
   | { status: "invalid"; fieldErrors: FieldErrors<TField>; values?: TValues } // Erros de validação
   | { status: "error"; code: TCode; values?: TValues } // Erro na Server Action
   | { status: "success"; redirectTo?: string }; // Sucesso na Server Action
