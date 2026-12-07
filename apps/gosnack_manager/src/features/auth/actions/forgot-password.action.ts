@@ -2,25 +2,29 @@
 
 import appEnvs from "@/core/config/env";
 import { ROUTES } from "@/core/constants/navigation/routes";
+import { FormState } from "@/core/forms/form-state";
 import { createClient } from "@/core/supabase/server";
 import { AuthErrorCode, forgotPassword, forgotPasswordSchema } from "@/domains/auth";
 import { headers } from "next/headers";
 import z from "zod";
 
+/* Types -------------------------------------------------------------------- */
 /**
  * Tipagem para os erros de campo do formulário de redefinição de senha.
  */
 export type ForgotPasswordFieldErrors = Partial<Record<keyof typeof forgotPasswordSchema.shape, string>>;
 
+/* State -------------------------------------------------------------------- */
 /**
  * Estado da redefinição de senha.
  */
-export type ForgotPasswordState =
-  | { status: "idle"; email: string } // Estado inicial
-  | { status: "invalid"; email: string; fieldErrors: ForgotPasswordFieldErrors } // Estado de validação inválida
-  | { status: "success"; email: string } // Estado de sucesso
-  | { status: "error"; email: string; code: AuthErrorCode }; // Estado de erro
+export type ForgotPasswordState = FormState<
+  { email: string }, // valores do form
+  keyof typeof forgotPasswordSchema.shape, // campos do form
+  AuthErrorCode // códigos de erro
+>;
 
+/* Action ------------------------------------------------------------------- */
 /**
  * Ação de redefinição de senha.
  *
@@ -35,13 +39,10 @@ export async function forgotPasswordAction(_prevState: ForgotPasswordState, form
   // Validar formulário
   const parsed = forgotPasswordSchema.safeParse({ email });
   if (!parsed.success) {
-    const { fieldErrors } = z.flattenError(parsed.error);
     return {
       status: "invalid",
-      email,
-      fieldErrors: {
-        email: fieldErrors.email?.[0],
-      },
+      values: { email },
+      fieldErrors: z.flattenError(parsed.error).fieldErrors,
     };
   }
 
@@ -57,11 +58,10 @@ export async function forgotPasswordAction(_prevState: ForgotPasswordState, form
   const { error } = await forgotPassword(supabase, { ...parsed.data, redirectTo });
 
   // Verificar se houve erro
-  if (error) return { status: "error", email, code: error };
+  if (error) return { status: "error", values: { email }, code: error };
 
   // Sucesso
   return {
     status: "success",
-    email,
   };
 }
