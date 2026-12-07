@@ -10,6 +10,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import { createUnitAction, CreateUnitState } from "../../actions/create-unit.action";
 import { UnitFormFields } from "./unit-form-fields";
+import { useRouter } from "next/navigation";
+import { ROUTES } from "@/core/constants/navigation/routes";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -28,6 +30,8 @@ export function CreateUnitForm({ onSuccess }: CreateUnitFormProps) {
   // Translations
   const texts = useTranslations("core");
   const errorTexts = useTranslations("core.entities.unit.errors");
+  // NextJS Router
+  const router = useRouter();
 
   // Executar action
   const { action, fieldErrors, errorCode, values } = useFormAction<CreateUnitState>(
@@ -35,10 +39,14 @@ export function CreateUnitForm({ onSuccess }: CreateUnitFormProps) {
     { status: "idle" }, // Estado inicial
     {
       // Feedback de sucesso
-      onSuccess: () => {
+      onSuccess: (state) => {
         toast.add({
           type: "success",
           title: texts("entities.unit.actions.add.success"),
+          actionProps: {
+            children: texts("entities.unit.actions.view.label"),
+            onClick: () => router.push(ROUTES.units.details(state.unitId)),
+          },
         });
         onSuccess?.(); // Chamar callback de sucesso
       },

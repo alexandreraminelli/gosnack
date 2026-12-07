@@ -5,7 +5,6 @@ export * from "./actions/toggle-unit-active.action";
 export * from "./actions/update-unit.action";
 
 /* Hooks -------------------------------------------------------------------- */
-export * from "./hooks/use-create-unit-feedback";
 
 /* Queries ------------------------------------------------------------------ */
 export * from "./queries/get-unit";
