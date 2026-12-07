@@ -2,22 +2,25 @@
 
 import { useTranslations } from "next-intl";
 
+type ValidationCode = string | readonly string[] | undefined;
+
 /**
  * Converte um código de validação (como uma mensagem do zod) em uma mensagem
  * traduzida.
  *
- * @param namespace Namespace onde o código é procurado. Se o código não existir
- * ali, usa a mensagem genérica de `core.validation.invalid`.
+ * @param code Código de validação.
+ *
+ * @returns Mensagem traduzida, ou `undefined` se não houver código.
  */
-export function useValidationMessage(namespace: string = "core.validation") {
-  const scoped = useTranslations(namespace as never);
+export function useValidationMessage(code: ValidationCode): string | undefined {
+  const scoped = useTranslations("core.validation");
   const generic = useTranslations("core.validation");
 
-  return (code?: string): string | undefined => {
-    // Se não houver código, retorna undefined
-    if (!code) return undefined;
+  // Obter código do array
+  const namespace = typeof code === "string" ? code : code?.at(0);
 
-    // Se houver código, tenta traduzir no namespace específico
-    return scoped.has(code as never) ? scoped(code as never) : generic("invalid");
-  };
+  if (!namespace) return undefined;
+
+  // Obter função de tradução
+  return scoped.has(namespace as never) ? scoped(namespace as never) : generic("invalid");
 }
