@@ -19,7 +19,6 @@ export const ROUTES = {
   /* Unidades --------------------------------------------------------------- */
   units: {
     list: "/unidades",
-    add: "/unidades/adicionar",
     details: (unitId: string) => `/unidades/${unitId}`,
   },
 

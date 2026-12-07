@@ -20,7 +20,6 @@ const STATIC_LABELS: Record<string, string> = {
   // TODO(Translations): Ver se é possível gerar esses labels a partir do arquivo de tradução.
   /* Unidades --------------------------------------------------------------- */
   [ROUTES.units.list]: "Gerenciar Unidades",
-  [ROUTES.units.add]: "Adicionar",
 
   /* Lanchonetes ------------------------------------------------------------ */
   [ROUTES.cafeterias.list]: "Gerenciar Lanchonetes",

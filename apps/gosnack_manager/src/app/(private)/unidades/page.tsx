@@ -1,11 +1,7 @@
 import { ICONS } from "@/core/constants/icons";
-import { ROUTES } from "@/core/constants/navigation/routes";
-import { getUnits, UnitList, UnitListSkeleton } from "@/features/units";
-import { Button } from "@/ui/primitives/button";
+import { CreateUnitButton, getUnits, UnitList, UnitListSkeleton } from "@/features/units";
 import { PageHeader } from "@/ui/shared/layout/headers/page-header";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
@@ -45,10 +41,7 @@ function ManageUnitsHeader() {
   return (
     <PageHeader title={texts("management.title")} subtitle={texts("management.subtitle")} icon={ICONS.entities.unit}>
       {/* Botão de Adicionar Unidade */}
-      <Button nativeButton={false} render={<Link href={ROUTES.units.add} />}>
-        <HugeiconsIcon icon={ICONS.actions.create} />
-        <span>{texts("actions.add.label")}</span>
-      </Button>
+      <CreateUnitButton />
     </PageHeader>
   );
 }

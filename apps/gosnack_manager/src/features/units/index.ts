@@ -14,6 +14,7 @@ export * from "./queries/get-units";
 export * from "./ui/forms/create-unit-form";
 export * from "./ui/forms/edit-unit-form";
 export * from "./ui/forms/unit-form-fields";
+export * from "./ui/create-unit-content";
 export * from "./ui/edit-unit-dialog";
 export * from "./ui/toggle-unit-active-dialog";
 export * from "./ui/unit-card";
