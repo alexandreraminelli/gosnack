@@ -1,6 +1,6 @@
-"use client";
-
+import type { FieldErrors } from "@/core/forms/form-state";
 import { useValidationMessage } from "@/core/hooks/use-validation-message";
+import type { UnitFormValues } from "@/domains/units";
 import { TextField } from "@/ui/shared/form/text-field";
 import { useTranslations } from "next-intl";
 
@@ -9,8 +9,8 @@ import { useTranslations } from "next-intl";
  * Props do componente {@link UnitFormFields}.
  */
 interface UnitFormFieldsProps {
-  defaultValues?: { name?: string; address?: string };
-  fieldErrors?: Partial<Record<"name" | "address", string>>;
+  defaultValues?: Partial<UnitFormValues>;
+  fieldErrors?: FieldErrors<"name" | "address">;
 }
 
 /* Component ---------------------------------------------------------------- */
