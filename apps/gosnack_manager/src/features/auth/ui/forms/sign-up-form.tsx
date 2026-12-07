@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { useId } from "react";
 
+import { useFormAction } from "@/core/hooks/use-form-action";
 import { useValidationMessage } from "@/core/hooks/use-validation-message";
 import { cn } from "@/core/lib/utils";
 import { USER_ROLES } from "@/domains/auth";
@@ -18,11 +19,6 @@ import { signUpAction, SignUpState } from "../../actions/sign-up.action";
 import { useAuthErrorMessage } from "../../hooks/use-auth-error-message";
 
 /**
- * Estado inicial do formulário de cadastro.
- */
-const initialState: SignUpState = { status: "idle", email: "" };
-
-/**
  * Formulário de criação de conta.
  *
  * Permite, em ambiente de desenvolvimento, criar uma conta de usuário para testes.
@@ -30,70 +26,62 @@ const initialState: SignUpState = { status: "idle", email: "" };
  * @see https://supabase.com/library/docs/nextjs/password-based-auth
  */
 export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutRef<"div">) {
-  // Textos
+  // Traduções
   const texts = useTranslations("core");
+  const getValidationMessage = useValidationMessage();
+  const getErrorMessage = useAuthErrorMessage();
+
+  const router = useRouter(); // Router do NextJS
 
   // IDs dos fields
-  const roleId = useId();
+  const roleId = useId(); // TODO(Select): Extrair Select para componente compartilhado
 
   // Opções de funções
   const roleItems = USER_ROLES.map((role) => ({
+    // TODO(Select): Extrair Select para componente compartilhado
     value: role,
     label: texts(`profile.role.options.${role}.singular`),
   }));
 
-  const router = useRouter();
+  // Action
+  const { action, fieldErrors, errorCode, values } = useFormAction<SignUpState>(
+    signUpAction, // Action
+    { status: "idle" }, // Estado inicial
+    {
+      // Callback de sucesso:
+      onSuccess: (state) => {
+        // Mensagem de sucesso
+        toast.add({
+          type: "success",
+          title: texts("auth.signUp.success.title"),
+          description: texts("auth.signUp.success.message"),
+        });
+        // Redirecionamento
+        router.push(state.redirectTo);
+      },
+      // Callback de erro:
+      onError: (state) => {
+        // Mensagem de erro
+        const { title, description } = getErrorMessage(state.code);
+        toast.add({
+          type: "error",
+          title,
+          description,
+        });
+      },
+    },
+  );
 
-  const getValidationMessage = useValidationMessage();
-  const getErrorMessage = useAuthErrorMessage();
-
-  const [state, formAction] = useActionState(async (prevState: SignUpState, formData: FormData): Promise<SignUpState> => {
-    // Repassar parâmetro next da URL para a action validar
-    formData.set("next", new URLSearchParams(window.location.search).get("next") ?? "");
-
-    // Executar action de cadastro
-    const result = await signUpAction(prevState, formData);
-
-    if (result.status === "success") {
-      // Notificação de sucesso
-      toast.add({
-        type: "success",
-        title: texts("auth.signUp.success.title"),
-        description: texts("auth.signUp.success.message"),
-      });
-      // Redirecionar para a página de destino
-      router.push(result.redirectTo);
-    } else if (result.status === "error") {
-      // Notificação de erro
-      const { title, description } = getErrorMessage(result.code);
-      toast.add({
-        type: "error",
-        title,
-        description,
-      });
-    }
-
-    return result; // Retornar o novo estado do formulário
-  }, initialState);
-
-  // Erros de validação por campo
-  const fieldErrors = state.status === "invalid" ? state.fieldErrors : undefined;
-  const emailError = getValidationMessage(fieldErrors?.email);
-  const passwordError = getValidationMessage(fieldErrors?.password);
-  const firstNameError = getValidationMessage(fieldErrors?.firstName);
-  const lastNameError = getValidationMessage(fieldErrors?.lastName);
-  const roleError = getValidationMessage(fieldErrors?.role);
-
-  // Erro para o Alert
-  const errorDescription = state.status === "error" ? getErrorMessage(state.code).description : null;
+  //  Obter mensagem de erro
+  const error = errorCode ? getErrorMessage(errorCode) : undefined;
 
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
-      {/* Alert Erro */}
-      {errorDescription && <ErrorAlert title={texts("auth.signUp.error.title")} description={errorDescription} />}
-
-      <form action={formAction}>
+    <div className={cn(className)} {...props}>
+      <form action={action}>
         <FieldGroup>
+          {/* Error Message ------------------------------------------------ */}
+          {error && <ErrorAlert title={texts("auth.signUp.error.title")} description={error.description} />}
+
           {/* Campo Primeiro Nome ------------------------------------------ */}
           <TextField
             name="firstName" //
@@ -101,7 +89,8 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
             placeholder={texts("auth.fields.firstName.placeholder")}
             type="text"
             autoComplete="given-name"
-            error={firstNameError}
+            error={getValidationMessage(fieldErrors?.firstName)}
+            defaultValue={values?.firstName}
             required
           />
 
@@ -112,11 +101,13 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
             placeholder={texts("auth.fields.lastName.placeholder")}
             type="text"
             autoComplete="family-name"
-            error={lastNameError}
+            error={getValidationMessage(fieldErrors?.lastName)}
+            defaultValue={values?.lastName}
             required
           />
 
           {/* Campo Papel -------------------------------------------------- */}
+          {/* TODO(Select): Extrair Select para componente compartilhado */}
           <Field>
             {/* Label */}
             <FieldLabel htmlFor={roleId}>{texts("profile.role.label")}</FieldLabel>
@@ -141,7 +132,7 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
             </Select>
 
             {/* Error */}
-            {roleError && <FieldError>{roleError}</FieldError>}
+            {fieldErrors?.role && <FieldError>{fieldErrors.role}</FieldError>}
           </Field>
 
           {/* Campo Email -------------------------------------------------- */}
@@ -152,7 +143,8 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
             type="email"
             autoComplete="email"
             required
-            error={emailError}
+            error={getValidationMessage(fieldErrors?.email)}
+            defaultValue={values?.email}
           />
 
           {/* Campo Senha -------------------------------------------------- */}
@@ -161,7 +153,7 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
             label={texts("auth.fields.password.label")}
             autoComplete="new-password"
             required
-            error={passwordError}
+            error={getValidationMessage(fieldErrors?.password)}
           />
 
           {/* Botão De Submissão ------------------------------------------- */}
