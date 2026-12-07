@@ -7,7 +7,6 @@ export * from "./actions/sign-up.action";
 
 /* Hooks -------------------------------------------------------------------- */
 export * from "./hooks/use-auth-error-message";
-export * from "./hooks/use-login-feedback";
 
 /* Queries ------------------------------------------------------------------ */
 export * from "./queries/get-current-profile";
