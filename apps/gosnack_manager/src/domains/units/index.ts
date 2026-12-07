@@ -7,3 +7,4 @@ export * from "./schemas/create-unit-schema";
 
 /* Types -------------------------------------------------------------------- */
 export * from "./types/school-unit";
+export * from "./types/unit-form";
