@@ -1,63 +1,74 @@
 "use client";
 
 import { ICONS } from "@/core/constants/icons";
-import { useValidationMessage } from "@/core/hooks/use-validation-message";
+import { useFormAction } from "@/core/hooks/use-form-action";
 import { Field, FieldGroup } from "@/ui/primitives/field";
+import { toast } from "@/ui/primitives/toast";
 import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
-import { TextField } from "@/ui/shared/form/text-field";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
-import { useActionState } from "react";
 import { createUnitAction, CreateUnitState } from "../../actions/create-unit.action";
-import { useCreateUnitFeedback } from "../../hooks/use-create-unit-feedback";
+import { UnitFormFields } from "./unit-form-fields";
 
+/* Props -------------------------------------------------------------------- */
+/**
+ * Props do componente {@link CreateUnitForm}.
+ */
+interface CreateUnitFormProps {
+  /** Callback quando a criação é concluída com sucesso. */
+  onSuccess?: () => void;
+}
+
+/* Component ---------------------------------------------------------------- */
 /**
  * Formulário de cadastro de unidades.
  */
-export function CreateUnitForm() {
+export function CreateUnitForm({ onSuccess }: CreateUnitFormProps) {
   // Translations
   const texts = useTranslations("core");
-  // Errors
-  const unitValidation = useValidationMessage("core.entities.unit.validation");
+  const errorTexts = useTranslations("core.entities.unit.errors");
 
-  // Action
-  const [state, action] = useActionState<CreateUnitState, FormData>(createUnitAction, { status: "idle" });
-  useCreateUnitFeedback(state); // Feedback de sucesso
+  // Executar action
+  const { action, fieldErrors, errorCode, values } = useFormAction<CreateUnitState>(
+    createUnitAction, // Action
+    { status: "idle" }, // Estado inicial
+    {
+      // Feedback de sucesso
+      onSuccess: () => {
+        toast.add({
+          type: "success",
+          title: texts("entities.unit.actions.add.success"),
+        });
+        onSuccess?.(); // Chamar callback de sucesso
+      },
+      // Feedback de erro
+      onError: () => {
+        toast.add({
+          type: "error",
+          title: texts("entities.unit.actions.add.error"),
+        });
+      },
+    },
+  );
 
-  // Erros
-  const fieldErrors = state.status === "invalid" ? state.fieldErrors : undefined;
-  const values = state.status === "invalid" || state.status === "error" ? state.values : undefined;
-  const formError = state.status === "error" ? state : undefined;
+  /* Após erro, preservar os valores digitados
+   * Após sucesso, limpar o form
+   */
+  const formValues = values ?? { name: "", address: "" };
 
   return (
     <form action={action}>
       <FieldGroup>
         {/* Error ---------------------------------------------------------- */}
-        {formError && <ErrorAlert title={texts("entities.unit.actions.add.error")} description={formError.formError} />}
+        {errorCode && <ErrorAlert title={texts("entities.unit.actions.add.error")} description={errorTexts(errorCode)} />}
 
-        {/* Nome ----------------------------------------------------------- */}
-        <TextField
-          name="name" //
-          label={texts("entities.unit.fields.name.label")}
-          defaultValue={values?.name}
-          error={unitValidation(fieldErrors?.name)}
-          maxLength={50}
-          required
-        />
-
-        {/* Endereço ------------------------------------------------------- */}
-        <TextField
-          name="address" //
-          label={texts("entities.unit.fields.address.label")}
-          defaultValue={values?.address}
-          error={unitValidation(fieldErrors?.address)}
-          maxLength={100}
-          required
-        />
+        {/* Fields --------------------------------------------------------- */}
+        <UnitFormFields defaultValues={formValues} fieldErrors={fieldErrors} />
 
         {/* Buttons -------------------------------------------------------- */}
         <Field orientation="responsive">
+          {/* Botão de enviar */}
           <SubmitButton loadingLabel={texts("entities.unit.actions.add.loading")}>
             <HugeiconsIcon icon={ICONS.actions.create} />
             <span>{texts("actions.create")}</span>

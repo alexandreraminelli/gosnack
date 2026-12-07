@@ -1,38 +1,22 @@
 "use server";
 
 import { ROUTES } from "@/core/constants/navigation/routes";
+import { FormState } from "@/core/forms/form-state";
 import { createClient } from "@/core/supabase/server";
-import { createUnit, createUnitSchema } from "@/domains/units";
+import { createUnit, createUnitSchema, type UnitFormField, type UnitFormValues } from "@/domains/units";
 import { revalidatePath } from "next/cache";
-
-/* Types -------------------------------------------------------------------- */
-
-/**
- * Tipagem para os valores do formulário de cadastro de unidades.
- */
-type CreateUnitValues = {
-  name: string;
-  address: string;
-};
-
-/**
- * Tipagem para os erros de validação do formulário de cadastro de unidades.
- */
-type CreateUnitFieldErrors = Partial<Record<keyof CreateUnitValues, string>>;
+import z from "zod";
 
 /* States ------------------------------------------------------------------- */
 /**
  * Estado do cadastro de unidades.
  */
-export type CreateUnitState =
-  | { status: "idle" }
-  | { status: "invalid"; values: CreateUnitValues; fieldErrors: CreateUnitFieldErrors }
-  | {
-      status: "error";
-      values: CreateUnitValues;
-      formError: "createFailed" | "forbidden";
-    }
-  | { status: "success"; unitId: string; name: string };
+export type CreateUnitState = FormState<
+  UnitFormValues, // valores do form
+  UnitFormField, // campos do form
+  "createFailed", // códigos de erro
+  { unitId: string; name: string } // valores de sucesso
+>;
 
 /* Action ------------------------------------------------------------------- */
 /**
@@ -46,17 +30,17 @@ export type CreateUnitState =
 export async function createUnitAction(_prev: CreateUnitState, formData: FormData): Promise<CreateUnitState> {
   // Extrair dados do formulário
   const values = {
-    name: String(formData.get("name") ?? ""),
-    address: String(formData.get("address") ?? ""),
+    name: String(formData.get("name") ?? "").trim(),
+    address: String(formData.get("address") ?? "").trim(),
   };
 
   // Validar formulário
   const parsed = createUnitSchema.safeParse(values);
   if (!parsed.success) {
     return {
-      status: "error",
+      status: "invalid",
+      fieldErrors: z.flattenError(parsed.error).fieldErrors,
       values,
-      formError: "createFailed",
     };
   }
 
@@ -66,18 +50,22 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
 
   // Verificar se houve erro
   if (!result.success) {
+    // Erro por duplicidade de nome ou endereço
     if (result.code === "duplicate" && result.field) {
-      return result.field === "name"
-        ? // Nome duplicado
-          { status: "invalid", values, fieldErrors: { name: "nameDuplicate" } }
-        : // Endereço duplicado
-          { status: "invalid", values, fieldErrors: { address: "addressDuplicate" } };
+      return {
+        status: "invalid",
+        values,
+        fieldErrors: {
+          [result.field]: [`${result.field}Duplicate`],
+        },
+      };
     }
-    return { status: "error", values, formError: "createFailed" };
+    // Erro desconhecido
+    return { status: "error", values, code: "createFailed" };
   }
 
-  // Redirecionar para a lista de unidades
+  // Revalidar cache da lista de unidades
   revalidatePath(ROUTES.units.list);
-  // Retornar dados da unidade
+  // Sucesso
   return { status: "success", unitId: result.id, name: parsed.data.name };
 }

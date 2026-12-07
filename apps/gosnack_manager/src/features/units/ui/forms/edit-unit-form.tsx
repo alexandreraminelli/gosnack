@@ -36,7 +36,7 @@ export function EditUnitForm({ unit, onSuccess }: EditUnitFormProps) {
     updateUnitAction.bind(null, unit.id), // Fixar ID da unidade como primeiro argumento da action
     { status: "idle" }, // Estado inicial
     {
-      // Feedback de sucesso:
+      // Callback de sucesso:
       onSuccess: () => {
         toast.add({
           type: "success",
@@ -45,7 +45,7 @@ export function EditUnitForm({ unit, onSuccess }: EditUnitFormProps) {
         });
         onSuccess?.(); // Chamar callback de sucesso
       },
-      // Feedback de erro:
+      // Callback de erro:
       onError: () => {
         toast.add({
           type: "error",
@@ -64,16 +64,14 @@ export function EditUnitForm({ unit, onSuccess }: EditUnitFormProps) {
     <form action={action}>
       <FieldGroup>
         {/* Error ---------------------------------------------------------- */}
-        {errorCode && (
-          // TODO(Error): Extrair Alert para componente separado
-          <ErrorAlert title={texts("entities.unit.actions.edit.error.title")} description={errorTexts(errorCode)} />
-        )}
+        {errorCode && <ErrorAlert title={texts("entities.unit.actions.edit.error.title")} description={errorTexts(errorCode)} />}
 
         {/* Fields --------------------------------------------------------- */}
         <UnitFormFields defaultValues={formValues} fieldErrors={fieldErrors} />
 
         {/* Botões --------------------------------------------------------- */}
         <Field orientation="responsive">
+          {/* Botão de enviar */}
           <SubmitButton loadingLabel={texts("entities.unit.actions.edit.loading")}>
             <span>{texts("actions.update")}</span>
           </SubmitButton>
