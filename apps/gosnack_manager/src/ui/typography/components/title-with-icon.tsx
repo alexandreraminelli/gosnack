@@ -28,7 +28,7 @@ export function TitleWithIcon({ title, subtitle, icon, level }: TitleWithIconPro
       {/* Ícone */}
       {icon && <SquareIconBadge icon={icon} className="xs:self-start" />}
 
-      <TitleWithSubtitle level={level} title={title} subtitle={subtitle} />
+      <TitleWithSubtitle level={level} title={title} titleClassName="text-center xs:text-start" subtitle={subtitle} subtitleClassName="text-center xs:text-start" />
     </div>
   );
 }
