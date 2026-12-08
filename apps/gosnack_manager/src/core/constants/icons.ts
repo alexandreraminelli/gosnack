@@ -14,8 +14,10 @@ import {
   ComputerIcon,
   Delete02Icon,
   Edit04Icon,
+  File02Icon,
   HashtagIcon,
   Home09Icon,
+  Image02Icon,
   InformationCircleIcon,
   Loading03Icon,
   Location01Icon,
@@ -52,6 +54,12 @@ export const ICONS = {
     moreDetails: InformationCircleIcon,
     openPage: Share04Icon,
     settings: Settings01Icon,
+  },
+
+  /* Attachments ------------------------------------------------------------ */
+  attachments: {
+    file: File02Icon,
+    image: Image02Icon,
   },
 
   /* Attributes ------------------------------------------------------------- */
