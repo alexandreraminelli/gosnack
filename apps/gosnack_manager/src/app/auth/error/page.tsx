@@ -1,6 +1,6 @@
 import { ROUTES } from "@/core/constants/navigation/routes";
 import { CardContent, CardHeader, CardTitle } from "@/ui/primitives/card";
-import LoadingSpinner from "@/ui/shared/feedback/loading-spinner";
+import { Spinner } from "@/ui/primitives/spinner";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -43,7 +43,7 @@ async function AuthErrorContent({ searchParams }: Props) {
  * Página de erro de autenticação.
  */
 export default async function AuthErrorPage({ searchParams }: Props) {
-  <Suspense fallback={<LoadingSpinner />}>
+  <Suspense fallback={<Spinner />}>
     <AuthErrorContent searchParams={searchParams} />
   </Suspense>;
 }

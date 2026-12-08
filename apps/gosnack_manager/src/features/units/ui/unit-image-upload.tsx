@@ -2,8 +2,8 @@
 
 import { createClient } from "@/core/supabase/client";
 import { deleteUnitImage, UNIT_IMAGE_MAX_BYTES, UNIT_IMAGE_TYPES, uploadUnitImage } from "@/domains/units";
+import { Spinner } from "@/ui/primitives/spinner";
 import { toast } from "@/ui/primitives/toast";
-import LoadingSpinner from "@/ui/shared/feedback/loading-spinner";
 import { cn } from "cn";
 import { useTranslations } from "next-intl";
 import { useTransition } from "react";
@@ -13,6 +13,7 @@ import { setUnitImageAction } from "../actions/set-unit-image.action";
 /* Props -------------------------------------------------------------------- */
 
 /* Component ---------------------------------------------------------------- */
+// TODO: Usar componente Attachment do Shadcn
 /**
  * Botão de upload de imagem da unidade.
  *
@@ -98,7 +99,7 @@ export function UnitImageUpload({ unitId }: { unitId: string }) {
       <input {...getInputProps()} />
       {isPending ? (
         <>
-          <LoadingSpinner />
+          <Spinner />
           <span>{texts("loading")}</span>
         </>
       ) : (

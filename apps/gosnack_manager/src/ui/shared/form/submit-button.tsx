@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/ui/primitives/button";
-import LoadingSpinner from "@/ui/shared/feedback/loading-spinner";
+import { Spinner } from "@/ui/primitives/spinner";
 import { useFormStatus } from "react-dom";
 
 /* Props -------------------------------------------------------------------- */
@@ -24,7 +24,7 @@ export function SubmitButton({ children, loadingLabel }: SubmitButtonProps) {
       {pending ? (
         // Carregando
         <>
-          <LoadingSpinner />
+          <Spinner data-icon="inline-start" />
           <span>{loadingLabel}</span>
         </>
       ) : (
