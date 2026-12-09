@@ -2,7 +2,7 @@
 
 import { ICONS } from "@/core/constants/icons";
 import { IMAGES } from "@/core/constants/images";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/ui/primitives/empty";
+import { Button } from "@/ui/primitives/button";
 import EmptyMessage from "@/ui/shared/feedback/empty-message";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
@@ -13,5 +13,12 @@ import { useTranslations } from "next-intl";
 export default function UnitsError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const texts = useTranslations("core.entities.unit.actions.list.error");
 
-  return <EmptyMessage title={texts("title")} description={[texts("unknown")]} image={IMAGES.illustrations.error}></EmptyMessage>;
+  return (
+    <EmptyMessage title={texts("title")} description={[texts("unknown")]} image={IMAGES.illustrations.error}>
+      <Button onClick={reset}>
+        <HugeiconsIcon icon={ICONS.actions.reload} />
+        {texts("retry")}
+      </Button>
+    </EmptyMessage>
+  );
 }
