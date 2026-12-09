@@ -18,6 +18,7 @@ export const IMAGES = {
     addUser: `${ILLUSTRATIONS_PATH}/add-user.svg`,
     cafeteria: `${ILLUSTRATIONS_PATH}/cafeteria.svg`,
     empty: `${ILLUSTRATIONS_PATH}/empty.svg`,
+    error: `${ILLUSTRATIONS_PATH}/error.svg`,
     notFound: `${ILLUSTRATIONS_PATH}/not-found.svg`,
     noSearch: `${ILLUSTRATIONS_PATH}/no-search.svg`,
     schoolUnit: `${ILLUSTRATIONS_PATH}/school-unit.svg`,

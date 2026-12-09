@@ -1,0 +1,17 @@
+"use client";
+
+import { ICONS } from "@/core/constants/icons";
+import { IMAGES } from "@/core/constants/images";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/ui/primitives/empty";
+import EmptyMessage from "@/ui/shared/feedback/empty-message";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { useTranslations } from "next-intl";
+
+/**
+ * Página de erro para a listagem de unidades escolares.
+ */
+export default function UnitsError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  const texts = useTranslations("core.entities.unit.actions.list.error");
+
+  return <EmptyMessage title={texts("title")} description={[texts("unknown")]} image={IMAGES.illustrations.error}></EmptyMessage>;
+}

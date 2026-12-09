@@ -26,6 +26,7 @@ import {
   ManagerIcon,
   MenuRestaurantIcon,
   Moon02Icon,
+  ReloadIcon,
   Restaurant02Icon,
   SchoolIcon,
   Settings01Icon,
@@ -54,6 +55,8 @@ export const ICONS = {
     moreDetails: InformationCircleIcon,
     openPage: Share04Icon,
     settings: Settings01Icon,
+
+    reload: ReloadIcon,
   },
 
   /* Attachments ------------------------------------------------------------ */

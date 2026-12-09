@@ -165,6 +165,7 @@
           "label": "Lista de Unidades",
           "error": {
             "title": "Erro ao carregar unidades",
+            "retry": "Tentar novamente",
             "empty": {
               "title": "Sem unidades para mostrar",
               "description": "Parece que não tem nenhuma unidade escolar cadastrada no sistema. Clique no botão abaixo para adicionar a primeira unidade."
@@ -172,7 +173,8 @@
             "noResults": {
               "title": "Nenhuma unidade encontrada",
               "description": "Não encontramos nenhuma unidade escolar que corresponda à sua pesquisa. Tente ajustar os filtros e buscar novamente."
-            }
+            },
+            "unknown": "Um erro desconhecido ocorreu. Não foi possível carregar a lista de unidades escolares. Por favor, tente novamente mais tarde."
           }
         },
         "view": {
@@ -230,7 +232,12 @@
     },
     "cafeteria": {
       "singular": "Lanchonete",
-      "plural": "Lanchonetes"
+      "plural": "Lanchonetes",
+
+      "management": {
+        "title": "Gerenciar Lanchonetes",
+        "subtitle": "Gerencie as lanchonetes do colégio."
+      }
     },
     "menu": {
       "singular": "Cardápio",
