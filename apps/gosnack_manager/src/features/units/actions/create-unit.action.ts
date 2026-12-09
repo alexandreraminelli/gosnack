@@ -51,7 +51,7 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
   // Verificar se houve erro
   if (!result.success) {
     // Erro por duplicidade de nome ou endereço
-    if (result.code === "duplicate" && result.field) {
+    if (result.code === "duplicate") {
       return {
         status: "invalid",
         values,
