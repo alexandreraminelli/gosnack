@@ -76,6 +76,7 @@ export async function getUnits(supabase: Client, { search, page = 1, pageSize = 
   let query = supabase
     .from("school_unit")
     .select("*", { count: "exact" })
+    .eq("marked_for_deletion", false) // não obter unidades self-deleted
     .order("name") // ordenar por nome
     .range(from, to); // Intervalo para paginação
 

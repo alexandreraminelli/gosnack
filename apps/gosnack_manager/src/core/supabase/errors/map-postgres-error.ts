@@ -1,0 +1,31 @@
+import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
+import { PostgrestError } from "@supabase/supabase-js";
+
+/**
+ * Códigos de erro comuns a qualquer operação no banco de dados.
+ */
+export type CommonErrorCode = "notFound" | "forbidden" | "unknown";
+
+/**
+ * Mapper que converte códigos de erro do Postgres para códigos de erro comuns.
+ */
+export function mapCommonError(error: PostgrestError): CommonErrorCode {
+  switch (error.code) {
+    case PostgresErrorCode.insufficientPrivilege:
+      return "forbidden"; // Sem permissões, bloqueio do RLS
+    case PostgresErrorCode.invalidTextRepresentation:
+      return "notFound"; // UUID inválido
+    default:
+      return "unknown";
+  }
+}
+
+/**
+ * Extrai a mensagem de erro do Postgres para identificar qual coluna violou a `unique` constraint.
+ */
+export function uniqueViolationColumn(error: PostgrestError): string | undefined {
+  return /Key \(([^)]+)\)=/
+    .exec(error.details ?? "")?.[1]
+    ?.split(",")[0]
+    ?.trim();
+}
