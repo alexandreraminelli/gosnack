@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Página de gerenciamento de unidades escolares.
  */
-export default async function ManageUnitsPage({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
+export default function ManageUnitsPage({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
   return (
     <section className="space-y-4">
       {/* Header */}
