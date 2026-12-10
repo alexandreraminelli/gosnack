@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/ui/primitives/tabs";
 import { TitleWithIcon } from "@/ui/typography/components/title-with-icon";
 import { Metadata } from "next";
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -20,11 +21,12 @@ type UnitPageProps = { params: Promise<{ unitId: string }> };
  * Metadados da página de detalhes da unidade.
  */
 export async function generateMetadata({ params }: UnitPageProps): Promise<Metadata> {
+  const texts = await getTranslations("core.entities.unit.actions.view");
   const { unitId } = await params;
   const unit = await getUnit(unitId);
 
   return {
-    title: unit?.name,
+    title: texts("title", { unitName: unit?.name ?? "" }),
   };
 }
 
