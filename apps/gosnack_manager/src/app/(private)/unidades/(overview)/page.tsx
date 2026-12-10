@@ -1,20 +1,38 @@
 import { ICONS } from "@/core/constants/icons";
 import { CreateUnitButton, getUnits, UnitList, UnitListSkeleton } from "@/features/units";
 import { PageHeader } from "@/ui/shared/layout/headers/page-header";
+import { Metadata } from "next";
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+/* Constants ---------------------------------------------------------------- */
 /**
  * Número de unidades escolares exibidas por página.
  */
 const PAGE_SIZE = 10;
 
+/* Props -------------------------------------------------------------------- */
 /**
  * Props da página de gerenciamento de unidades escolares.
  */
 type UnitsPageProps = { searchParams: Promise<{ q?: string; page?: string }> };
 
+/* Metadata ----------------------------------------------------------------- */
+/**
+ * Metadados da página de gerenciamento de unidades escolares.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const texts = await getTranslations("core.entities.unit.management");
+
+  return {
+    title: texts("title"),
+    description: texts("subtitle"),
+  };
+}
+
+/* Page --------------------------------------------------------------------- */
 /**
  * Página de gerenciamento de unidades escolares.
  */
