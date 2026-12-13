@@ -47,3 +47,28 @@ export function parseListParams(params: RawSearchParams) {
     page: parsePageParam(params.page),
   };
 }
+
+/**
+ * Monta a URL de uma página de listagem, preservando os filtros da query.
+ *
+ * Omite parâmetros vazios e padrão (como `page=1`) para manter a URL limpa.
+ *
+ * @param path Rota base da listagem (ex: `/lanchonetes`).
+ * @param query Parâmetros de busca (ex: `{ q: "termo" }`).
+ * @param page Página atual (omitida se for 1).
+ *
+ * @returns URL completa da página de listagem (ex: `/lanchonetes?q=termo&page=2`).
+ */
+export function buildListHref(path: string, query: Record<string, string | undefined>, page = 1): string {
+  const params = new URLSearchParams(); // Montar query string
+
+  for (const [key, value] of Object.entries(query)) {
+    if (value) params.set(key, value); // Adicionar apenas parâmetros não vazios
+  }
+  if (page > 1) {
+    params.set("page", String(page)); // Adicionar página apenas se for maior que 1
+  }
+
+  const queryString = params.toString(); // Montar query string
+  return queryString ? `${path}?${queryString}` : path;
+}
