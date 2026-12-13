@@ -9,7 +9,8 @@
     "edit": "Editar",
     "save": "Salvar",
     "submit": "Enviar",
-    "update": "Atualizar"
+    "update": "Atualizar",
+    "retry": "Tentar novamente"
   },
 
   "appName": {
@@ -165,10 +166,9 @@
           "label": "Lista de Unidades",
           "error": {
             "title": "Erro ao carregar unidades",
-            "retry": "Tentar novamente",
             "empty": {
               "title": "Sem unidades para mostrar",
-              "description": "Parece que não tem nenhuma unidade escolar cadastrada no sistema. Clique no botão abaixo para adicionar a primeira unidade."
+              "description": "Parece que não tem nenhuma unidade escolar cadastrada no sistema. Clique no botão para adicionar a primeira unidade."
             },
             "noResults": {
               "title": "Nenhuma unidade encontrada",
@@ -237,6 +237,24 @@
       "management": {
         "title": "Gerenciar Lanchonetes",
         "subtitle": "Gerencie as lanchonetes do colégio."
+      },
+
+      "actions": {
+        "list": {
+          "label": "Lista de Lanchonetes",
+          "error": {
+            "title": "Erro ao carregar lanchonetes",
+            "empty": {
+              "title": "Erro ao carregar lanchonetes",
+              "description": "Parece que não tem nenhuma lanchonete cadastrada no sistema. Clique no botão para adicionar a primeira lanchonete."
+            },
+            "noResults": {
+              "title": "Nenhuma lanchonete encontrada",
+              "description": "Não encontramos nenhuma lanchonete que corresponda à sua pesquisa. Tente ajustar os filtros e buscar novamente."
+            },
+            "unknown": "Um erro desconhecido ocorreu. Não foi possível carregar a lista de lanchonetes. Por favor, tente novamente mais tarde."
+          }
+        }
       }
     },
     "menu": {

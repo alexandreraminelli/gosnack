@@ -1,4 +1,9 @@
+import { IMAGES } from "@/core/constants/images";
+import { ROUTES } from "@/core/constants/navigation/routes";
 import { type Cafeteria } from "@/domains/cafeterias";
+import EmptyMessage from "@/ui/shared/feedback/empty-message";
+import { PaginatedList } from "@/ui/shared/layout/paginated-list";
+import { useTranslations } from "next-intl";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -7,28 +12,45 @@ import { type Cafeteria } from "@/domains/cafeterias";
 interface CafeteriaListProps {
   cafeterias: Cafeteria[];
   total: number;
+  page: number;
+  pageSize: number;
+  search?: string;
 }
 
 /* Component ---------------------------------------------------------------- */
 /**
  * Lista de lanchonetes.
  */
-export function CafeteriaList({ cafeterias, total }: CafeteriaListProps) {
-  return (
-    <section>
-      <p>Total: {total}</p>
+export function CafeteriaList({ cafeterias, total, page, pageSize, search }: CafeteriaListProps) {
+  const texts = useTranslations("core.entities.cafeteria.actions.list");
 
-      {/* Lista de Lanchonetes */}
-      <ul>
-        {cafeterias.map((cafeteria) => (
-          <li key={cafeteria.id}>
-            <p>{cafeteria.name}</p>
-            <p>{cafeteria.school_unit_id}</p>
-            <p>{cafeteria.location}</p>
-            <p>{cafeteria.id}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+  // Diferenciar "busca sem resultado" de "sem lanchonetes cadastradas"
+  const emptyKind = search ? "noResults" : "empty";
+  const emptyImage = search ? IMAGES.illustrations.noSearch : IMAGES.illustrations.cafeteria;
+
+  return (
+    <PaginatedList
+      label={texts("label")}
+      isLabelSrOnly
+      items={cafeterias}
+      // Cards
+      renderItem={(cafeteria) => (
+        <div key={cafeteria.id}>
+          <p>{cafeteria.name}</p>
+          <p>{cafeteria.school_unit_id}</p>
+          <p>{cafeteria.location}</p>
+          <p>{cafeteria.id}</p>
+        </div>
+      )}
+      // Paginação
+      total={total}
+      page={page}
+      pageSize={pageSize}
+      path={ROUTES.cafeterias.list}
+      // Pesquisa
+      query={{ q: search }}
+      // Mensagem de lista vazia
+      empty={<EmptyMessage title={texts(`error.${emptyKind}.title`)} description={[texts(`error.${emptyKind}.description`)]} image={emptyImage} />}
+    />
   );
 }

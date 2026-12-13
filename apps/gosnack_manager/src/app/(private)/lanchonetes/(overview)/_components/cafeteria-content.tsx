@@ -17,5 +17,5 @@ export async function CafeteriaContent({ searchParams }: { searchParams: Promise
   // Buscar lanchonetes no banco de dados
   const { cafeterias, total } = await getCafeterias({ search, page, pageSize: DEFAULT_PAGE_SIZE });
 
-  return <CafeteriaList cafeterias={cafeterias} total={total} />;
+  return <CafeteriaList cafeterias={cafeterias} total={total} page={page} pageSize={DEFAULT_PAGE_SIZE} search={search} />;
 }
