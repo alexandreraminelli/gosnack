@@ -1,6 +1,6 @@
 "use client";
 
-import { ResponsiveOverlayForm } from "@/ui/shared/responsive/responsive-overlay-form";
+import { ResponsiveOverlayForm } from "@/ui/shared/overlay/responsive-overlay-form";
 import { useTranslations } from "next-intl";
 import { CreateUnitForm } from "./forms/create-unit-form";
 

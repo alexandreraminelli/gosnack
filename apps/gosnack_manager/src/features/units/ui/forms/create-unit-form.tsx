@@ -7,7 +7,7 @@ import { FieldGroup } from "@/ui/primitives/field";
 import { toast } from "@/ui/primitives/toast";
 import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
-import { ResponsiveOverlayFormFooter } from "@/ui/shared/responsive/responsive-overlay-form";
+import { ResponsiveOverlayFormFooter } from "@/ui/shared/overlay/responsive-overlay-form";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
