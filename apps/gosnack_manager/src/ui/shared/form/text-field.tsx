@@ -22,13 +22,13 @@ export function TextField({ label, error, ...inputProps }: TextFieldProps) {
 
   return (
     <Field data-invalid={!!error}>
-      {/* Label */}
+      {/* Label -------------------------------------------------------------*/}
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
 
-      {/* Input */}
+      {/* Input -------------------------------------------------------------*/}
       <Input id={id} type="text" aria-invalid={!!error} {...inputProps} />
 
-      {/* Error */}
+      {/* Error -------------------------------------------------------------*/}
       {error && <FieldError>{error}</FieldError>}
     </Field>
   );
