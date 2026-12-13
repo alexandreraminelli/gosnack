@@ -98,7 +98,7 @@ function UserTile({ profile }: Pick<Props, "profile">) {
       {/* Avatar ----------------------------------------------------------- */}
       <Avatar>
         <AvatarImage src={profile.avatarUrl} />
-        <AvatarFallback className="bg-accent-foreground text-accent">{getInitials(profile.firstName, profile.lastName ?? "") || <HugeiconsIcon icon={ICONS.profile.user} />}</AvatarFallback>
+        <AvatarFallback className="bg-primary text-primary-foreground">{getInitials(profile.firstName, profile.lastName ?? "") || <HugeiconsIcon icon={ICONS.profile.user} />}</AvatarFallback>
       </Avatar>
 
       {/* Info ------------------------------------------------------------- */}
