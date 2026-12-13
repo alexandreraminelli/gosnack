@@ -1,8 +1,7 @@
-/* Props -------------------------------------------------------------------- */
-
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/ui/primitives/pagination";
 import { useTranslations } from "next-intl";
 
+/* Props -------------------------------------------------------------------- */
 /**
  * Props do componente {@link PaginationNav}
  */
