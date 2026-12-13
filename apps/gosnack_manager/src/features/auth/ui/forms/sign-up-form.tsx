@@ -1,22 +1,21 @@
 "use client";
 
-import { useId } from "react";
-
 import { useFormAction } from "@/core/hooks/use-form-action";
 import { useValidationMessage } from "@/core/hooks/use-validation-message";
 import { cn } from "@/core/lib/utils";
-import { USER_ROLES } from "@/domains/auth";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/ui/primitives/field";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/ui/primitives/select";
+import { Field, FieldGroup } from "@/ui/primitives/field";
 import { toast } from "@/ui/primitives/toast";
 import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
 import PasswordField from "@/ui/shared/form/password-field";
+import { SelectField } from "@/ui/shared/form/select-field";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
 import { TextField } from "@/ui/shared/form/text-field";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { signUpAction, SignUpState } from "../../actions/sign-up.action";
 import { useAuthErrorMessage } from "../../hooks/use-auth-error-message";
+// eslint-disable-next-line no-restricted-imports
+import { useRoleOptions } from "@/features/profile";
 
 /**
  * Formulário de criação de conta.
@@ -33,15 +32,8 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
 
   const router = useRouter(); // Router do NextJS
 
-  // IDs dos fields
-  const roleId = useId(); // TODO(Select): Extrair Select para componente compartilhado
-
   // Opções de funções
-  const roleItems = USER_ROLES.map((role) => ({
-    // TODO(Select): Extrair Select para componente compartilhado
-    value: role,
-    label: texts(`profile.role.options.${role}.singular`),
-  }));
+  const roleOptions = useRoleOptions();
 
   // Action
   const { action, fieldErrors, errorCode, values } = useFormAction<SignUpState>(
@@ -107,33 +99,15 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
           />
 
           {/* Campo Papel -------------------------------------------------- */}
-          {/* TODO(Select): Extrair Select para componente compartilhado */}
-          <Field>
-            {/* Label */}
-            <FieldLabel htmlFor={roleId}>{texts("profile.role.label")}</FieldLabel>
-
-            {/* Select */}
-            <Select items={roleItems} name="role">
-              {/* Trigger */}
-              <SelectTrigger>
-                <SelectValue placeholder={texts("profile.role.placeholder")} />
-              </SelectTrigger>
-
-              {/* Content */}
-              <SelectContent>
-                <SelectGroup>
-                  {roleItems.map((role) => (
-                    <SelectItem key={role.value} value={role.value}>
-                      {role.label}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-
-            {/* Error */}
-            {fieldErrors?.role && <FieldError>{fieldErrors.role}</FieldError>}
-          </Field>
+          <SelectField
+            name="role" //
+            label={texts("profile.role.label")}
+            placeholder={texts("profile.role.placeholder")}
+            options={roleOptions}
+            defaultValue={values?.role}
+            error={getValidationMessage(fieldErrors?.role)}
+            required
+          />
 
           {/* Campo Email -------------------------------------------------- */}
           <TextField
