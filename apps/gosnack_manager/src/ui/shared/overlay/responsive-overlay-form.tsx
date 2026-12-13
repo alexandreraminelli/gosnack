@@ -9,8 +9,8 @@ import { useFormStatus } from "react-dom";
 
 /* Context ------------------------------------------------------------------ */
 /**
- * Contexto que informa aos filhos se o overlay atual é um {@link Drawer}
- * (mobile) ou um {@link Dialog} (desktop).
+ * Contexto do {@link ResponsiveOverlayForm}.
+ * Informa aos filhos a Media Query e fornece um callback para fechar o drawer.
  */
 const ResponsiveOverlayContext = createContext<{
   /** Valor do hook de media query. */
@@ -47,10 +47,7 @@ interface ResponsiveOverlayFormProps {
   /** Descrição no cabeçalho do drawer/dialog. */
   description?: string;
 
-  /**
-   * Conteúdo do overlay.
-   * Pode ser uma função para receber `close`, útil para fechar quando um form for salvo.
-   */
+  /** Conteúdo do overlay. */
   children: React.ReactNode;
 }
 
@@ -127,7 +124,7 @@ interface ResponsiveOverlayFormFooterProps {
   /** Texto do botão que fecha o overlay. */
   cancelLabel: string;
 
-  /** Ação principal. Pode ser um {@link SubmitButton}. */
+  /** Botão de ação principal. Pode ser um {@link SubmitButton}. */
   children: React.ReactNode;
 }
 
