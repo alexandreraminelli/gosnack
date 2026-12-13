@@ -11,13 +11,14 @@ import { useTranslations } from "next-intl";
  * Página de erro para a listagem de unidades escolares.
  */
 export default function UnitsError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  const commonTexts = useTranslations("core.actions");
   const texts = useTranslations("core.entities.unit.actions.list.error");
 
   return (
     <EmptyMessage title={texts("title")} description={[texts("unknown")]} image={IMAGES.illustrations.error}>
       <Button onClick={reset}>
         <HugeiconsIcon icon={ICONS.actions.reload} />
-        {texts("retry")}
+        {commonTexts("retry")}
       </Button>
     </EmptyMessage>
   );
