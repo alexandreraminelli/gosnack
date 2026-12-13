@@ -1,17 +1,18 @@
 "use client";
 
 import { ICONS } from "@/core/constants/icons";
+import { ROUTES } from "@/core/constants/navigation/routes";
 import { useFormAction } from "@/core/hooks/use-form-action";
-import { Field, FieldGroup } from "@/ui/primitives/field";
+import { FieldGroup } from "@/ui/primitives/field";
 import { toast } from "@/ui/primitives/toast";
 import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
+import { ResponsiveOverlayFormFooter } from "@/ui/shared/responsive/responsive-overlay-form";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { createUnitAction, CreateUnitState } from "../../actions/create-unit.action";
 import { UnitFormFields } from "./unit-form-fields";
-import { useRouter } from "next/navigation";
-import { ROUTES } from "@/core/constants/navigation/routes";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -74,14 +75,14 @@ export function CreateUnitForm({ onSuccess }: CreateUnitFormProps) {
         {/* Fields --------------------------------------------------------- */}
         <UnitFormFields defaultValues={formValues} fieldErrors={fieldErrors} />
 
-        {/* Buttons -------------------------------------------------------- */}
-        <Field orientation="responsive">
+        {/* Buttons ---------------------------------------------------------- */}
+        <ResponsiveOverlayFormFooter cancelLabel={texts("actions.cancel")}>
           {/* Botão de enviar */}
           <SubmitButton loadingLabel={texts("entities.unit.actions.add.loading")}>
             <HugeiconsIcon icon={ICONS.actions.create} />
             <span>{texts("actions.create")}</span>
           </SubmitButton>
-        </Field>
+        </ResponsiveOverlayFormFooter>
       </FieldGroup>
     </form>
   );
