@@ -12,7 +12,22 @@ import { useFormStatus } from "react-dom";
  * Contexto que informa aos filhos se o overlay atual é um {@link Drawer}
  * (mobile) ou um {@link Dialog} (desktop).
  */
-const ResponsiveOverlayContext = createContext<{ isMobile: boolean } | null>(null);
+const ResponsiveOverlayContext = createContext<{
+  /** Valor do hook de media query. */
+  isMobile: boolean;
+  /** Callback para fechar o overlay. */
+  close: () => void;
+} | null>(null);
+
+/**
+ * Acesso ao overlay atual para fechar e saber se é mobile ou desktop.
+ */
+export function useResponsiveOverlay() {
+  const overlay = useContext(ResponsiveOverlayContext);
+  // Se usar o hook fora de um ResponsiveOverlayForm
+  if (!overlay) throw new Error("`useResponsiveOverlay` deve ser usado dentro de um `ResponsiveOverlayForm`");
+  return overlay;
+}
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -36,7 +51,7 @@ interface ResponsiveOverlayFormProps {
    * Conteúdo do overlay.
    * Pode ser uma função para receber `close`, útil para fechar quando um form for salvo.
    */
-  children: React.ReactNode | ((helpers: { close: () => void }) => React.ReactNode);
+  children: React.ReactNode;
 }
 
 /* Component ---------------------------------------------------------------- */
@@ -53,13 +68,10 @@ export function ResponsiveOverlayForm({ trigger, title, description, children }:
   // Estado de abertura
   const [open, setOpen] = useState(false);
 
+  const close = () => setOpen(false);
+
   // Conteúdo do overlay
-  const content = (
-    <ResponsiveOverlayContext value={{ isMobile }}>
-      {/* Se `children` for uma função, chamá-la com `close` para permitir que o form feche o overlay. */}
-      {typeof children === "function" ? children({ close: () => setOpen(false) }) : children}
-    </ResponsiveOverlayContext>
-  );
+  const content = <ResponsiveOverlayContext value={{ isMobile, close }}>{children}</ResponsiveOverlayContext>;
 
   // Render do trigger
   const triggerRender = trigger.render ?? <Button />;
@@ -128,17 +140,12 @@ interface ResponsiveOverlayFormFooterProps {
  */
 export function ResponsiveOverlayFormFooter({ cancelLabel, children }: ResponsiveOverlayFormFooterProps) {
   // Obter media query do contexto
-  const overlay = useContext(ResponsiveOverlayContext);
+  const { isMobile } = useResponsiveOverlay();
 
   // Desabilitar cancelar enquanto envia o form
   const { pending } = useFormStatus();
 
-  // Se o componente for usado fora de um ResponsiveOverlayForm
-  if (!overlay) {
-    throw new Error("`ResponsiveOverlayFormFooter` deve ser usado dentro de um `ResponsiveOverlayForm`");
-  }
-
-  if (overlay.isMobile) {
+  if (isMobile) {
     // Mobile: Drawer
     return (
       <DrawerFooter className="px-0">

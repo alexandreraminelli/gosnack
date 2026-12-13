@@ -7,7 +7,7 @@ import { FieldGroup } from "@/ui/primitives/field";
 import { toast } from "@/ui/primitives/toast";
 import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
-import { ResponsiveOverlayFormFooter } from "@/ui/shared/overlay/responsive-overlay-form";
+import { ResponsiveOverlayFormFooter, useResponsiveOverlay } from "@/ui/shared/overlay/responsive-overlay-form";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -31,8 +31,9 @@ export function CreateUnitForm({ onSuccess }: CreateUnitFormProps) {
   // Translations
   const texts = useTranslations("core");
   const errorTexts = useTranslations("core.entities.unit.errors");
-  // NextJS Router
-  const router = useRouter();
+
+  const router = useRouter(); // NextJS Router
+  const { close } = useResponsiveOverlay(); // Fechar overlay
 
   // Executar action
   const { action, fieldErrors, errorCode, values } = useFormAction<CreateUnitState>(
@@ -50,6 +51,7 @@ export function CreateUnitForm({ onSuccess }: CreateUnitFormProps) {
           },
         });
         onSuccess?.(); // Chamar callback de sucesso
+        close(); // Fechar overlay
       },
       // Feedback de erro
       onError: () => {

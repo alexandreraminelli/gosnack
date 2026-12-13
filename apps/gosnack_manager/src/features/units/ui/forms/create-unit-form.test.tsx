@@ -34,6 +34,11 @@ vi.mock("../../actions/create-unit.action", () => ({
   createUnitAction: vi.fn(),
 }));
 
+vi.mock("@/ui/shared/overlay/responsive-overlay-form", () => ({
+  useResponsiveOverlay: () => ({ isMobile: false, close: vi.fn() }),
+  ResponsiveOverlayFormFooter: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+}));
+
 import { CreateUnitForm } from "./create-unit-form";
 
 describe("CreateUnitForm", () => {

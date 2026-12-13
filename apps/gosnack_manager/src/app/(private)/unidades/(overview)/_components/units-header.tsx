@@ -1,6 +1,7 @@
 import { ICONS } from "@/core/constants/icons";
-import { CreateUnitButton } from "@/features/units";
+import { CreateUnitForm } from "@/features/units";
 import { PageHeader } from "@/ui/shared/layout/headers/page-header";
+import { ResponsiveOverlayForm } from "@/ui/shared/overlay/responsive-overlay-form";
 import { useTranslations } from "next-intl";
 
 /**
@@ -12,7 +13,9 @@ export function UnitsHeader() {
   return (
     <PageHeader title={texts("management.title")} subtitle={texts("management.subtitle")} icon={ICONS.entities.unit}>
       {/* Botão de Adicionar Unidade */}
-      <CreateUnitButton />
+      <ResponsiveOverlayForm trigger={{ label: texts("actions.add.label") }} title={texts("actions.add.labelFull")} description={texts("actions.add.subtitle")}>
+        <CreateUnitForm />
+      </ResponsiveOverlayForm>
     </PageHeader>
   );
 }
