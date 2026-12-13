@@ -160,7 +160,9 @@ export function ResponsiveOverlayFormFooter({ cancelLabel, children }: Responsiv
     return (
       <DialogFooter className="px-0">
         {/* Botão cancelar */}
-        <DialogClose render={<Button variant="outline" />}>{cancelLabel}</DialogClose>
+        <DialogClose render={<Button variant="outline" />} disabled={pending}>
+          {cancelLabel}
+        </DialogClose>
 
         {/* Botão principal */}
         {children}
