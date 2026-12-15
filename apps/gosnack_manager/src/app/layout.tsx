@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Geist } from "next/font/google";
+import { TooltipProvider } from "@/ui/primitives/tooltip";
 
 /* Fonts -------------------------------------------------------------------- */
 
@@ -60,8 +61,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             enableSystem // detecção automática de tema do browser/SO
             disableTransitionOnChange // desabilitar animações ao alternar tema
           >
-            {/* Componentes filhos de rotas e layouts */}
-            {children}
+            {/* Tooltip do Shadcn */}
+            <TooltipProvider>
+              {/* Componentes filhos de rotas e layouts */}
+
+              {children}
+            </TooltipProvider>
 
             {/* Componente Toast */}
             <Toaster />
