@@ -64,7 +64,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             {/* Tooltip do Shadcn */}
             <TooltipProvider>
               {/* Componentes filhos de rotas e layouts */}
-
               {children}
             </TooltipProvider>
 
