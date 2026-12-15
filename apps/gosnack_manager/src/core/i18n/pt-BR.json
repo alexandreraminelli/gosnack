@@ -241,6 +241,10 @@
       },
 
       "actions": {
+        "add": {
+          "label": "Adicionar Lanchonete"
+        },
+
         "list": {
           "label": "Lista de Lanchonetes",
           "cta": "Ver lanchonetes",
