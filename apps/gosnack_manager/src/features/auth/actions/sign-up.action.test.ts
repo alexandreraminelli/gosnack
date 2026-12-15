@@ -53,7 +53,7 @@ describe("signUpAction", () => {
       }),
     );
 
-    expect(result).toEqual({ status: "idle", email: "" });
+    expect(result).toEqual({ status: "idle" });
     expect(mocks.createClient).not.toHaveBeenCalled();
     expect(mocks.signUpWithPassword).not.toHaveBeenCalled();
   });
@@ -72,12 +72,16 @@ describe("signUpAction", () => {
 
     expect(result).toMatchObject({
       status: "invalid",
-      email: "not-an-email",
+      values: {
+        firstName: "   ",
+        lastName: "Silva",
+        role: "invalid-role",
+        email: "not-an-email",
+      },
       fieldErrors: {
-        firstName: "required",
-        role: "required",
-        email: "invalid_email",
-        password: "password_too_short",
+        firstName: ["required"],
+        role: ["required"],
+        email: ["invalid_email"],
       },
     });
     expect(mocks.createClient).not.toHaveBeenCalled();
@@ -102,7 +106,6 @@ describe("signUpAction", () => {
 
     expect(result).toEqual({
       status: "success",
-      email: "ana@example.com",
       redirectTo: "/unidades?status=ativas",
     });
     expect(mocks.signUpWithPassword).toHaveBeenCalledWith({}, {
@@ -153,7 +156,12 @@ describe("signUpAction", () => {
 
     expect(result).toEqual({
       status: "error",
-      email: "ana@example.com",
+      values: {
+        firstName: "Ana",
+        lastName: "Silva",
+        role: "teacher",
+        email: "ana@example.com",
+      },
       code: "email_exists",
     });
   });

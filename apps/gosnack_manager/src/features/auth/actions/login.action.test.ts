@@ -42,10 +42,10 @@ describe("loginAction", () => {
 
     expect(result).toMatchObject({
       status: "invalid",
-      email: "not-an-email",
+      values: { email: "not-an-email" },
       fieldErrors: {
-        email: "invalid_email",
-        password: "required",
+        email: ["invalid_email"],
+        password: ["required"],
       },
     });
     expect(mocks.createClient).not.toHaveBeenCalled();
@@ -67,7 +67,6 @@ describe("loginAction", () => {
 
     expect(result).toEqual({
       status: "success",
-      email: "person@example.com",
       redirectTo: "/unidades?status=ativas",
     });
     expect(mocks.createClient).toHaveBeenCalledOnce();
@@ -110,7 +109,7 @@ describe("loginAction", () => {
 
     expect(result).toEqual({
       status: "error",
-      email: "person@example.com",
+      values: { email: "person@example.com" },
       code: "invalid_credentials",
     });
   });

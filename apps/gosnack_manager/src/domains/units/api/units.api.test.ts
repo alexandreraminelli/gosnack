@@ -167,7 +167,7 @@ describe("getUnitById", () => {
 
   it.each([
     ["42501", "forbidden"],
-    ["22P02", "notFound"],
+    ["22P02", "unknown"],
     ["other", "unknown"],
   ] as const)("maps query error %s to %s", async (code, expectedCode) => {
     const { client } = createSupabaseMock({

@@ -47,9 +47,12 @@ describe("createUnitAction", () => {
     );
 
     expect(result).toEqual({
-      status: "error",
-      values: { name: "   ", address: "   " },
-      formError: "createFailed",
+      status: "invalid",
+      values: { name: "", address: "" },
+      fieldErrors: {
+        name: ["nameRequired"],
+        address: ["addressRequired"],
+      },
     });
     expect(mocks.createClient).not.toHaveBeenCalled();
     expect(mocks.createUnit).not.toHaveBeenCalled();
@@ -89,7 +92,7 @@ describe("createUnitAction", () => {
     expect(result).toEqual({
       status: "invalid",
       values: { name: "Escola Central", address: "Rua Um, 10" },
-      fieldErrors: { name: "nameDuplicate" },
+      fieldErrors: { name: ["nameDuplicate"] },
     });
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
@@ -106,7 +109,7 @@ describe("createUnitAction", () => {
     expect(result).toEqual({
       status: "invalid",
       values: { name: "Escola Central", address: "Rua Um, 10" },
-      fieldErrors: { address: "addressDuplicate" },
+      fieldErrors: { address: ["addressDuplicate"] },
     });
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
@@ -123,7 +126,7 @@ describe("createUnitAction", () => {
     expect(result).toEqual({
       status: "error",
       values: { name: "Escola Central", address: "Rua Um, 10" },
-      formError: "createFailed",
+      code: "createFailed",
     });
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });

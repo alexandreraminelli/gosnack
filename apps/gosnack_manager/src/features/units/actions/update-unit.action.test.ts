@@ -45,8 +45,10 @@ describe("updateUnitAction", () => {
 
     expect(result).toEqual({
       status: "invalid",
-      values: { name: "", address: "" },
-      fieldErrors: { name: "nameRequired", address: "addressRequired" },
+      fieldErrors: {
+        name: ["nameRequired"],
+        address: ["addressRequired"],
+      },
     });
     expect(mocks.createClient).not.toHaveBeenCalled();
     expect(mocks.updateUnit).not.toHaveBeenCalled();
@@ -82,7 +84,7 @@ describe("updateUnitAction", () => {
     await expect(updateUnitAction("unit-1", initialState, createFormData(values))).resolves.toEqual({
       status: "invalid",
       values,
-      fieldErrors: { [field]: `${field}Duplicate` },
+      fieldErrors: { [field]: [`${field}Duplicate`] },
     });
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
@@ -99,7 +101,7 @@ describe("updateUnitAction", () => {
     await expect(updateUnitAction("unit-1", initialState, createFormData(values))).resolves.toEqual({
       status: "error",
       values,
-      formError,
+      code: formError,
     });
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });

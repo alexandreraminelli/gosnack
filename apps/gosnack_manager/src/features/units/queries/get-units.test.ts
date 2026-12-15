@@ -50,6 +50,11 @@ describe("getUnits query", () => {
     mocks.createClient.mockResolvedValue({});
     mocks.fetchUnits.mockResolvedValue({ success: false, code: "forbidden" });
 
-    await expect(getUnits()).rejects.toThrow("core.entities.units.list.error.title");
+    await expect(getUnits()).rejects.toMatchObject({
+      name: "QueryError",
+      source: "getUnits",
+      code: "forbidden",
+      message: "getUnits failed: forbidden",
+    });
   });
 });
