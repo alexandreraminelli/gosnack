@@ -5,6 +5,7 @@ import { Button } from "@/ui/primitives/button";
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from "@/ui/primitives/card";
 import { FieldGroup } from "@/ui/primitives/field";
 import { ReadOnlyField } from "@/ui/shared/form/read-only-field";
+import { AutoGrid } from "@/ui/shared/layout/grid/auto-grid";
 import { ResponsiveOverlayForm } from "@/ui/shared/overlay/responsive-overlay-form";
 import { Heading } from "@/ui/typography/heading";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -26,7 +27,7 @@ export function UnitDetail({ unit }: UnitDetailProps) {
   const texts = useTranslations("core");
 
   return (
-    <section className="grid grid-cols-[repeat(auto-fill,minmax(var(--container-sm),1fr))] gap-4 *:h-fit">
+    <AutoGrid size="sm" align="start">
       {/* Detalhes */}
       <Card>
         <CardHeader>
@@ -81,6 +82,6 @@ export function UnitDetail({ unit }: UnitDetailProps) {
           <ToggleUnitActiveDialog unit={unit} />
         </CardFooter>
       </Card>
-    </section>
+    </AutoGrid>
   );
 }

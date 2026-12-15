@@ -7,6 +7,12 @@
 @theme {
   /* Breakpoints ------------------------------------------------------------ */
   --breakpoint-xs: 30rem;
+
+  /* Container -------------------------------------------------------------- */
+  --container-7xs: 8rem;
+  --container-6xs: 10rem;
+  --container-5xs: 12rem;
+  --container-4xs: 14rem;
 }
 
 @theme inline {

@@ -1,4 +1,5 @@
 import { buildListHref } from "@/core/lib/search-params";
+import { AutoGrid, AutoGridItem } from "@/ui/shared/layout/grid/auto-grid";
 import { PaginationNav } from "@/ui/shared/navigation/pagination-nav";
 import { cn } from "cn";
 
@@ -56,13 +57,11 @@ export function PaginatedList<T extends { id: string }>({ label, isLabelSrOnly =
       </header>
 
       {/* Lista de itens */}
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4">
+      <AutoGrid as="ul">
         {items.map((item) => (
-          <li key={item.id} className="flex">
-            {renderItem(item)}
-          </li>
+          <AutoGridItem key={item.id}>{renderItem(item)}</AutoGridItem>
         ))}
-      </ul>
+      </AutoGrid>
 
       {/* Controlador de paginação */}
       <footer>

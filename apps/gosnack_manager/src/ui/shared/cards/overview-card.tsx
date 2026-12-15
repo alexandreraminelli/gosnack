@@ -1,4 +1,5 @@
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/primitives/card";
+import { AutoGrid, AutoGridItem } from "@/ui/shared/layout/grid/auto-grid";
 import { IconSvgObject } from "@hugeicons/core-free-icons/types";
 import { HugeiconsIcon } from "@hugeicons/react";
 
@@ -21,7 +22,7 @@ export interface OverviewCardProps {
  */
 export function OverviewCard({ label, value, icon }: OverviewCardProps) {
   return (
-    <Card>
+    <Card className="flex-1">
       <CardHeader>
         {/* Título */}
         <CardTitle>{label}</CardTitle>
@@ -45,10 +46,12 @@ export function OverviewCard({ label, value, icon }: OverviewCardProps) {
  */
 export function OverviewCardList({ items }: { items: OverviewCardProps[] }) {
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(var(--container-3xs),1fr))] gap-4">
+    <AutoGrid as="ul" size="5xs">
       {items.map((item, index) => (
-        <OverviewCard key={index} {...item} />
+        <AutoGridItem key={index}>
+          <OverviewCard {...item} />
+        </AutoGridItem>
       ))}
-    </div>
+    </AutoGrid>
   );
 }
