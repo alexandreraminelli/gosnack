@@ -1,4 +1,5 @@
 import { Card, CardAction, CardContent, CardHeader } from "@/ui/primitives/card";
+import { Skeleton } from "@/ui/primitives/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/ui/primitives/tooltip";
 import { AutoGrid, AutoGridItem } from "@/ui/shared/layout/grid/auto-grid";
 import { Heading } from "@/ui/typography/heading";
@@ -6,6 +7,7 @@ import { Text } from "@/ui/typography/text";
 import { type IconSvgObject } from "@hugeicons/core-free-icons/types";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
+import { Suspense } from "react";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -15,7 +17,7 @@ export interface OverviewCardProps {
   /** Nome do atributo. */
   label: string;
   /** Valor do atributo. */
-  value: string | number;
+  value: string | number | Promise<string | number>;
   /** Ícone do atributo. */
   icon?: IconSvgObject;
 
@@ -50,7 +52,9 @@ export function OverviewCard({ label, value, icon, link }: OverviewCardProps) {
       </CardHeader>
 
       <CardContent>
-        <Text variant="large">{value}</Text>
+        <Suspense fallback={<Skeleton className="h-9 w-20" aria-hidden="true" />}>
+          <OverViewCardValue value={value} />
+        </Suspense>
       </CardContent>
     </>
   );
@@ -69,6 +73,14 @@ export function OverviewCard({ label, value, icon, link }: OverviewCardProps) {
   } else {
     return <Card className="flex-1">{cardContent}</Card>;
   }
+}
+
+/**
+ * Valor do card, que pode ser uma `Promise` ou valor direto.
+ * Se for uma `Promise`, exibe um {@link Skeleton} enquanto carrega o valor.
+ */
+async function OverViewCardValue({ value }: Pick<OverviewCardProps, "value">) {
+  return <Text variant="large">{value}</Text>;
 }
 
 /**

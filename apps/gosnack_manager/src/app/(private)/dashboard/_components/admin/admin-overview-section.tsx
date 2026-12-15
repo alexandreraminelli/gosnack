@@ -1,5 +1,6 @@
 import { ICONS } from "@/core/constants/icons";
 import { ROUTES } from "@/core/constants/navigation/routes";
+import { getUnitCount } from "@/features/units";
 import { OverviewCardList, type OverviewCardProps } from "@/ui/shared/cards/overview-card";
 import { useTranslations } from "next-intl";
 
@@ -14,7 +15,7 @@ export function AdminOverviewSection() {
     // Unidades
     {
       label: texts("entities.unit.plural"),
-      value: 5, // TODO(units): Obter quantidade de unidades
+      value: getUnitCount(),
       icon: ICONS.entities.unit,
       link: {
         label: texts("entities.unit.actions.list.cta"),

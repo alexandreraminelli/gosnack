@@ -7,6 +7,7 @@ export * from "./actions/update-unit.action";
 /* Hooks -------------------------------------------------------------------- */
 
 /* Queries ------------------------------------------------------------------ */
+export * from "./queries/get-unit-count";
 export * from "./queries/get-unit";
 export * from "./queries/get-units";
 

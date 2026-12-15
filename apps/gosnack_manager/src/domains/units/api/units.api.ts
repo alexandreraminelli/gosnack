@@ -30,7 +30,9 @@ function duplicateUnitField(error: PostgrestError): UnitField {
   return source.includes("address") ? "address" : "name";
 }
 
-/* Create ------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/*                                   Create                                   */
+/* -------------------------------------------------------------------------- */
 
 /**
  * Tipagem do resultado da operação de criação de unidade.
@@ -62,8 +64,36 @@ export async function createUnit(supabase: TypedSupabaseClient, input: CreateUni
   return { success: true, id: data.id };
 }
 
-/* Read --------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/*                                    Read                                    */
+/* -------------------------------------------------------------------------- */
 
+/* Count -------------------------------------------------------------------- */
+
+/**
+ * Resultado da função {@link countUnits}.
+ */
+export type CountUnitsResult =
+  | { success: true; count: number } // sucesso
+  | { success: false; code: Exclude<CommonErrorCode, "notFound"> }; // erro
+/**
+ * Obtém a contagem total de unidades escolares no banco de dados.
+ */
+export async function countUnits(supabase: TypedSupabaseClient): Promise<CountUnitsResult> {
+  // Executar consulta
+  const { count, error } = await supabase.from("school_unit").select("", { count: "exact" });
+
+  // Se houver erro
+  if (error) {
+    return {
+      success: false,
+      code: mapCommonError(error) === "forbidden" ? "forbidden" : "unknown",
+    };
+  }
+  return { success: true, count: count ?? 0 };
+}
+
+/* Get All ------------------------------------------------------------------ */
 /**
  * Parâmetros para a função {@link getUnits}.
  */
@@ -113,6 +143,8 @@ export async function getUnits(supabase: TypedSupabaseClient, { search, page, pa
   return { success: true, units: data ?? [], total: count ?? 0 };
 }
 
+/* Get One ------------------------------------------------------------------ */
+
 /**
  * Tipagem do resultado da função {@link getUnitById}.
  */
@@ -150,7 +182,9 @@ export async function getUnitById(supabase: TypedSupabaseClient, unitId: string)
   return { success: true, unit: data };
 }
 
-/* Update ------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/*                                   Update                                   */
+/* -------------------------------------------------------------------------- */
 
 /**
  * Atualiza uma unidade não self-deleted.
