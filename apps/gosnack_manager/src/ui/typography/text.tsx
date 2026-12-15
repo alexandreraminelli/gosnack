@@ -16,6 +16,8 @@ const textVariants = cva("", {
       muted: "text-sm text-muted-foreground",
       /** Legendas, hints. */
       small: "text-xs text-muted-foreground",
+      /** Texto grande de destaque. */
+      large: "text-3xl font-semibold text-foreground md:text-xl",
     },
   },
   defaultVariants: { variant: "body" },

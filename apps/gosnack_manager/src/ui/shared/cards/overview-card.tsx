@@ -1,6 +1,8 @@
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/primitives/card";
+import { Card, CardAction, CardContent, CardHeader } from "@/ui/primitives/card";
 import { AutoGrid, AutoGridItem } from "@/ui/shared/layout/grid/auto-grid";
-import { IconSvgObject } from "@hugeicons/core-free-icons/types";
+import { Heading } from "@/ui/typography/heading";
+import { Text } from "@/ui/typography/text";
+import { type IconSvgObject } from "@hugeicons/core-free-icons/types";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 /* Props -------------------------------------------------------------------- */
@@ -25,7 +27,10 @@ export function OverviewCard({ label, value, icon }: OverviewCardProps) {
     <Card className="flex-1">
       <CardHeader>
         {/* Título */}
-        <CardTitle>{label}</CardTitle>
+        <Heading level="h4" size="h5" className="font-normal">
+          {label}
+        </Heading>
+
         {/* Ícone */}
         {icon && (
           <CardAction>
@@ -35,7 +40,7 @@ export function OverviewCard({ label, value, icon }: OverviewCardProps) {
       </CardHeader>
 
       <CardContent>
-        <CardDescription>{value}</CardDescription>
+        <Text variant="large">{value}</Text>
       </CardContent>
     </Card>
   );
