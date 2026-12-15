@@ -7,6 +7,11 @@ import { PostgrestError } from "@supabase/supabase-js";
 export type CommonErrorCode = "notFound" | "forbidden" | "unknown";
 
 /**
+ * Códigos de erro sobre uma coleção (listar, contar, criar), em que `notFound` não faz sentido.
+ */
+export type CollectionErrorCode = Exclude<CommonErrorCode, "notFound">;
+
+/**
  * Mapper que converte códigos de erro do Postgres para códigos de erro comuns.
  */
 export function mapCommonError(error: PostgrestError): CommonErrorCode {

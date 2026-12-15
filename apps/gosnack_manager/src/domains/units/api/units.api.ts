@@ -1,4 +1,4 @@
-import { CommonErrorCode, mapCommonError, uniqueViolationColumn } from "@/core/supabase/errors/map-postgres-error";
+import { CollectionErrorCode, CommonErrorCode, mapCommonError, uniqueViolationColumn } from "@/core/supabase/errors/map-postgres-error";
 import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
 import { escapeLike, getPageRange } from "@/core/supabase/helpers/query-helpers";
 import { type TypedSupabaseClient } from "@/core/supabase/helpers/types";
@@ -43,7 +43,7 @@ function duplicateUnitField(error: PostgrestError): UnitField {
 export type CreateUnitResult =
   | { success: true; id: string } // sucesso
   | { success: false; code: "duplicate"; field: UnitField } // erro duplicada
-  | { success: false; code: Exclude<CommonErrorCode, "notFound"> };
+  | { success: false; code: CollectionErrorCode };
 
 /**
  * Cria uma nova unidade no banco de dados.
@@ -75,7 +75,7 @@ export async function createUnit(supabase: TypedSupabaseClient, input: CreateUni
  */
 export type CountUnitsResult =
   | { success: true; count: number } // sucesso
-  | { success: false; code: Exclude<CommonErrorCode, "notFound"> }; // erro
+  | { success: false; code: CollectionErrorCode }; // erro
 /**
  * Obtém a contagem total de unidades escolares no banco de dados.
  */

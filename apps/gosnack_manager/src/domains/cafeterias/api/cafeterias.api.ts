@@ -1,4 +1,4 @@
-import { CommonErrorCode, mapCommonError } from "@/core/supabase/errors/map-postgres-error";
+import { CollectionErrorCode, CommonErrorCode, mapCommonError } from "@/core/supabase/errors/map-postgres-error";
 import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
 import { escapeLike, getPageRange } from "@/core/supabase/helpers/query-helpers";
 import { TypedSupabaseClient } from "@/core/supabase/helpers/types";
@@ -41,6 +41,14 @@ export async function createCafeteria(supabase: TypedSupabaseClient, input: Cafe
 /* -------------------------------------------------------------------------- */
 /*                                    Read                                    */
 /* -------------------------------------------------------------------------- */
+
+/* Count -------------------------------------------------------------------- */
+/**
+ * Resultado da função {@link countCafeterias}.
+ */
+export type CountUnitsResult =
+  | { success: true; count: number } // sucesso
+  | { success: false; code: CollectionErrorCode }; // erro
 
 /* Get All ------------------------------------------------------------------ */
 /**
