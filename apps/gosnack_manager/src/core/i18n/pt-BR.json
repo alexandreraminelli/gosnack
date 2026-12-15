@@ -164,6 +164,7 @@
         },
         "list": {
           "label": "Lista de Unidades",
+          "cta": "Ver unidades",
           "error": {
             "title": "Erro ao carregar unidades",
             "empty": {
@@ -242,6 +243,7 @@
       "actions": {
         "list": {
           "label": "Lista de Lanchonetes",
+          "cta": "Ver lanchonetes",
           "error": {
             "title": "Erro ao carregar lanchonetes",
             "empty": {

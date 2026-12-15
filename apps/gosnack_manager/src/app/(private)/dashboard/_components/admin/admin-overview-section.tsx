@@ -1,4 +1,5 @@
 import { ICONS } from "@/core/constants/icons";
+import { ROUTES } from "@/core/constants/navigation/routes";
 import { OverviewCardList, type OverviewCardProps } from "@/ui/shared/cards/overview-card";
 import { useTranslations } from "next-intl";
 
@@ -15,12 +16,20 @@ export function AdminOverviewSection() {
       label: texts("entities.unit.plural"),
       value: 5, // TODO(units): Obter quantidade de unidades
       icon: ICONS.entities.unit,
+      link: {
+        label: texts("entities.unit.actions.list.cta"),
+        href: ROUTES.units.list,
+      },
     },
     // Lanchonetes
     {
       label: texts("entities.cafeteria.plural"),
       value: 8, // TODO(cafeterias): Obter quantidade de lanchonetes
       icon: ICONS.entities.cafeteria,
+      link: {
+        label: texts("entities.cafeteria.actions.list.cta"),
+        href: ROUTES.cafeterias.list,
+      },
     },
     // Usuários
     {
