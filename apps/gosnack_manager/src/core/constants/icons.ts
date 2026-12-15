@@ -13,12 +13,14 @@ import {
   Clock01Icon,
   ComputerIcon,
   Delete02Icon,
+  Dish01Icon,
   Edit04Icon,
   File02Icon,
   HashtagIcon,
   Home09Icon,
   Image02Icon,
   InformationCircleIcon,
+  Invoice01Icon,
   Loading03Icon,
   Location01Icon,
   LoginSquare01Icon,
@@ -97,6 +99,8 @@ export const ICONS = {
   entities: {
     cafeteria: Restaurant02Icon,
     menu: MenuRestaurantIcon,
+    order: Invoice01Icon,
+    product: Dish01Icon,
     unit: SchoolIcon,
   },
 

@@ -1,4 +1,4 @@
-import { AdminDashboard } from "@/app/(private)/dashboard/_components/admin-dashboard";
+import { AdminDashboard } from "@/app/(private)/dashboard/_components/admin/admin-dashboard";
 import { getCurrentProfile } from "@/features/auth";
 import { Suspense } from "react";
 

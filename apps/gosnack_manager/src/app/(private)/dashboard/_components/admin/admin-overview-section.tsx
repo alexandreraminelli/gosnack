@@ -1,0 +1,52 @@
+import { ICONS } from "@/core/constants/icons";
+import { OverviewCardList, type OverviewCardProps } from "@/ui/shared/cards/overview-card";
+import { useTranslations } from "next-intl";
+
+/**
+ * Cards de resumo do dashboard.
+ */
+export function AdminOverviewSection() {
+  const texts = useTranslations("core");
+
+  // Valores
+  const summaryItems: OverviewCardProps[] = [
+    // Unidades
+    {
+      label: texts("entities.unit.plural"),
+      value: 5, // TODO(units): Obter quantidade de unidades
+      icon: ICONS.entities.unit,
+    },
+    // Lanchonetes
+    {
+      label: texts("entities.cafeteria.plural"),
+      value: 8, // TODO(cafeterias): Obter quantidade de lanchonetes
+      icon: ICONS.entities.cafeteria,
+    },
+    // Usuários
+    {
+      label: texts("entities.user.plural"),
+      value: 150, // TODO(users): Obter quantidade de usuários
+      icon: ICONS.users.all,
+    },
+    // Funcionários
+    // Pedidos semana
+    {
+      label: texts("entities.order.plural"),
+      value: 120, // TODO(orders): Obter quantidade de pedidos da semana
+      icon: ICONS.entities.order,
+    },
+  ];
+
+  // TODO: Cards de resumo
+  return (
+    <section className="space-y-4">
+      {/* Título */}
+      <header>
+        <h2 className="text-2xl font-bold">{texts("navigation.groups.overview")}</h2>
+      </header>
+
+      {/* Cards */}
+      <OverviewCardList items={summaryItems} />
+    </section>
+  );
+}

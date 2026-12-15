@@ -264,6 +264,10 @@
     "order": {
       "singular": "Pedido",
       "plural": "Pedidos"
+    },
+    "user": {
+      "singular": "Usuário",
+      "plural": "Usuários"
     }
   },
 
@@ -307,6 +311,10 @@
       "label": "Função",
       "placeholder": "Selecione o papel do usuário",
       "options": {
+        "customer": {
+          "singular": "Cliente",
+          "plural": "Clientes"
+        },
         "student": {
           "singular": "Aluno",
           "plural": "Alunos"
