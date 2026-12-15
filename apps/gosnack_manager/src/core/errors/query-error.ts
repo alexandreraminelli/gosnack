@@ -1,7 +1,4 @@
-/**
- * Código de erro genérico para operações de query.
- */
-export type QueryErrorCode = "forbidden" | "notFound" | "unknown";
+import { CommonErrorCode } from "@/core/supabase/errors/map-postgres-error";
 
 /**
  * Erro lançado pelas queries quando a API de domínio devolve falha.
@@ -14,7 +11,7 @@ export class QueryError extends Error {
     /** Nome da query. */
     readonly source: string,
     /** Código de erro. */
-    readonly code: QueryErrorCode,
+    readonly code: CommonErrorCode,
   ) {
     super(`${source} failed: ${code}`);
     this.name = "QueryError";
