@@ -2,11 +2,11 @@
 
 import { useFormAction } from "@/core/hooks/use-form-action";
 import { SchoolUnit } from "@/domains/units";
-import { DialogClose } from "@/ui/primitives/dialog";
-import { Field, FieldGroup } from "@/ui/primitives/field";
+import { FieldGroup } from "@/ui/primitives/field";
 import { toast } from "@/ui/primitives/toast";
 import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
+import { ResponsiveOverlayFormFooter, useResponsiveOverlay } from "@/ui/shared/overlay/responsive-overlay-form";
 import { useTranslations } from "next-intl";
 import { updateUnitAction, UpdateUnitState } from "../../actions/update-unit.action";
 import { UnitFormFields } from "../forms/unit-form-fields";
@@ -31,6 +31,8 @@ export function EditUnitForm({ unit, onSuccess }: EditUnitFormProps) {
   const texts = useTranslations("core");
   const errorTexts = useTranslations("core.entities.unit.errors");
 
+  const { close } = useResponsiveOverlay(); // Fechar overlay
+
   // Action
   const { action, fieldErrors, errorCode, values } = useFormAction<UpdateUnitState>(
     updateUnitAction.bind(null, unit.id), // Fixar ID da unidade como primeiro argumento da action
@@ -44,6 +46,7 @@ export function EditUnitForm({ unit, onSuccess }: EditUnitFormProps) {
           description: texts("entities.unit.actions.edit.success.message"),
         });
         onSuccess?.(); // Chamar callback de sucesso
+        close(); // Fechar overlay
       },
       // Callback de erro:
       onError: () => {
@@ -70,14 +73,12 @@ export function EditUnitForm({ unit, onSuccess }: EditUnitFormProps) {
         <UnitFormFields defaultValues={formValues} fieldErrors={fieldErrors} />
 
         {/* Botões --------------------------------------------------------- */}
-        <Field orientation="responsive">
+        <ResponsiveOverlayFormFooter cancelLabel={texts("actions.cancel")}>
           {/* Botão de enviar */}
           <SubmitButton loadingLabel={texts("entities.unit.actions.edit.loading")}>
             <span>{texts("actions.update")}</span>
           </SubmitButton>
-
-          <DialogClose>{texts("actions.cancel")}</DialogClose>
-        </Field>
+        </ResponsiveOverlayFormFooter>
       </FieldGroup>
     </form>
   );

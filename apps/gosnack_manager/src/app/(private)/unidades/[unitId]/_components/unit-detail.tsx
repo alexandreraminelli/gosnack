@@ -1,9 +1,13 @@
+import { ICONS } from "@/core/constants/icons";
 import { SchoolUnit } from "@/domains/units";
-import { EditUnitDialog, ToggleUnitActiveDialog, UnitImage, UnitImageUpload } from "@/features/units";
+import { EditUnitForm, ToggleUnitActiveDialog, UnitImage, UnitImageUpload } from "@/features/units";
+import { Button } from "@/ui/primitives/button";
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from "@/ui/primitives/card";
 import { FieldGroup } from "@/ui/primitives/field";
 import { ReadOnlyField } from "@/ui/shared/form/read-only-field";
+import { ResponsiveOverlayForm } from "@/ui/shared/overlay/responsive-overlay-form";
 import { Heading } from "@/ui/typography/heading";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 
 /* Props -------------------------------------------------------------------- */
@@ -29,7 +33,20 @@ export function UnitDetail({ unit }: UnitDetailProps) {
           <Heading level="h3">{texts("common.detail.plural")}</Heading>
           {/* Botão de editar */}
           <CardAction>
-            <EditUnitDialog unit={unit} />
+            <ResponsiveOverlayForm
+              trigger={{
+                render: <Button variant="outline" />,
+                label: (
+                  <>
+                    <HugeiconsIcon icon={ICONS.actions.edit} />
+                    {texts("entities.unit.actions.edit.label")}
+                  </>
+                ),
+              }}
+              title={texts("entities.unit.actions.edit.label")}
+            >
+              <EditUnitForm unit={unit} />
+            </ResponsiveOverlayForm>
           </CardAction>
         </CardHeader>
 
