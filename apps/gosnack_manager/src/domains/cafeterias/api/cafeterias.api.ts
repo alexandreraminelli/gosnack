@@ -1,19 +1,18 @@
-import { CollectionErrorCode, CommonErrorCode, mapCommonError } from "@/core/supabase/errors/map-postgres-error";
-import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
+import { mapCollectionError, mapCommonError } from "@/core/supabase/errors/map-postgres-error";
 import { escapeLike, getPageRange } from "@/core/supabase/helpers/query-helpers";
-import { TypedSupabaseClient } from "@/core/supabase/helpers/types";
-import { CafeteriaInsert, CafeteriaWithUnitName } from "@/domains/cafeterias/types/cafeteria";
+import { CountResult, CreateRecordResult, GetCollectionResult, GetRecordResult, ListParams, TypedSupabaseClient } from "@/core/supabase/helpers/types";
+import { Cafeteria, CafeteriaInsert, CafeteriaWithUnitName } from "@/domains/cafeterias/types/cafeteria";
 
 /* -------------------------------------------------------------------------- */
 /*                                   Create                                   */
 /* -------------------------------------------------------------------------- */
-
 /**
  * Tipagem do resultado da operação de criação de lanchonete.
  */
-export type CreateCafeteriaResult =
-  | { success: true; id: string; name: string } // sucesso
-  | { success: false; code: "duplicate" | "unitNotFound" | CommonErrorCode }; // erro
+type CreateCafeteriaResult = CreateRecordResult<
+  { id: string }, // sucesso
+  { code: "duplicate" | "unitNotFound" } // erro
+>;
 /**
  * Cria uma nova lanchonete no banco de dados.
  */
@@ -23,19 +22,12 @@ export async function createCafeteria(supabase: TypedSupabaseClient, input: Cafe
 
   // Se houver erro
   if (error) {
-    switch (error.code) {
-      // Nome duplicado para a mesma unidade:
-      case PostgresErrorCode.uniqueViolation:
-        return { success: false, code: "duplicate" };
-      // Unidade não encontrada:
-      case PostgresErrorCode.foreignKeyViolation:
-        return { success: false, code: "unitNotFound" };
-      // Outros erros:
-      default:
-        return { success: false, code: mapCommonError(error) };
-    }
+    return {
+      success: false,
+      code: mapCollectionError(error),
+    };
   }
-  return { success: true, id: data.id, name: data.name }; // sucesso
+  return { success: true, id: data.id }; // sucesso
 }
 
 /* -------------------------------------------------------------------------- */
@@ -44,36 +36,37 @@ export async function createCafeteria(supabase: TypedSupabaseClient, input: Cafe
 
 /* Count -------------------------------------------------------------------- */
 /**
- * Resultado da função {@link countCafeterias}.
+ * Obtém a contagem total de lanchonetes no banco de dados.
  */
-export type CountUnitsResult =
-  | { success: true; count: number } // sucesso
-  | { success: false; code: CollectionErrorCode }; // erro
+export async function countCafeterias(supabase: TypedSupabaseClient): Promise<CountResult> {
+  // Executar consulta
+  const { count, error } = await supabase
+    .from("cafeteria") // Tabela
+    .select("", { count: "exact" }) // Contagem exata
+    .eq("marked_for_deletion", false); // Não contar self-deleted
 
-/* Get All ------------------------------------------------------------------ */
+  // Se houver erro
+  if (error) {
+    return {
+      success: false,
+      code: mapCollectionError(error),
+    };
+  }
+  return { success: true, count: count ?? 0 };
+}
+
+/* Get Collection ----------------------------------------------------------- */
 /**
- * Parâmetros para a operação de busca de lanchonetes {@link getCafeterias}.
+ * Parâmetros de listagem de lanchonetes.
  */
-export type GetCafeteriasParams = {
-  /** Texto para filtrar pelo nome. */
-  search?: string;
+type GetCafeteriasParams = ListParams & {
   /** Filtro de unidade. */
   unitId?: string;
-
-  /** Página atual. */
-  page?: number;
-  pageSize?: number;
 };
-/**
- * Resultado da operação de busca de lanchonetes {@link getCafeterias}.
- */
-export type GetCafeteriasResult =
-  | { success: true; cafeterias: CafeteriaWithUnitName[]; total: number } // sucesso
-  | { success: false; code: "forbidden" | "unknown" }; // erro
 /**
  * Busca lanchonetes no banco de dados.
  */
-export async function getCafeterias(supabase: TypedSupabaseClient, { search, unitId, page, pageSize }: GetCafeteriasParams = {}): Promise<GetCafeteriasResult> {
+export async function getCafeterias(supabase: TypedSupabaseClient, { search, unitId, page, pageSize }: GetCafeteriasParams = {}): Promise<GetCollectionResult<CafeteriaWithUnitName>> {
   // Intervalos para paginação
   const { from, to } = getPageRange(page, pageSize);
 
@@ -99,9 +92,35 @@ export async function getCafeterias(supabase: TypedSupabaseClient, { search, uni
   if (error)
     return {
       success: false,
-      code: mapCommonError(error) === "forbidden" ? "forbidden" : "unknown",
+      code: mapCollectionError(error),
     };
-  return { success: true, cafeterias: data ?? [], total: count ?? 0 }; // Sucesso
+  return { success: true, data: data ?? [], total: count ?? 0 }; // Sucesso
+}
+
+/* Get Record --------------------------------------------------------------- */
+/**
+ * Busca uma lanchonete específica pelo ID.
+ */
+export async function getCafeteriaById(supabase: TypedSupabaseClient, cafeteriaId: string): Promise<GetRecordResult<Cafeteria>> {
+  // Realizar consulta
+  const { data, error } = await supabase
+    .from("cafeteria") // Tabela
+    .select("*")
+    .eq("id", cafeteriaId) // Filtrar pelo ID
+    .eq("marked_for_deletion", false) // Ignorar self-deleted
+    .maybeSingle(); // Única linha
+
+  // Se houver erro
+  if (error) {
+    return {
+      success: false,
+      code: mapCommonError(error),
+    };
+  }
+  // Se não houver dados
+  if (!data) return { success: false, code: "notFound" };
+  // Sucesso
+  return { success: true, data };
 }
 
 /* -------------------------------------------------------------------------- */
