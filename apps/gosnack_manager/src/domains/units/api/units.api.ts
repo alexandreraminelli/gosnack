@@ -12,12 +12,12 @@ import { PostgrestError } from "@supabase/supabase-js";
 /**
  * Campos de texto da unidade que podem ser editados e são usados na criação.
  */
-export type UnitField = "name" | "address";
+type UnitField = "name" | "address";
 
 /**
  * Campos editáveis da unidade escolar.
  */
-export type UnitUpdate = Pick<TablesUpdate<"school_unit">, "name" | "address" | "image_url">;
+type UnitUpdate = Pick<TablesUpdate<"school_unit">, UnitField | "image_url">;
 
 /* Helpers ------------------------------------------------------------------ */
 
@@ -36,7 +36,7 @@ function duplicateUnitField(error: PostgrestError): UnitField {
 /**
  * Tipagem do resultado da operação de criação de unidade.
  */
-export type CreateUnitResult = CreateRecordResult<
+type CreateUnitResult = CreateRecordResult<
   { id: string }, // sucesso
   { code: "duplicate"; field: UnitField } // erro
 >;
@@ -109,7 +109,7 @@ export async function getUnits(supabase: TypedSupabaseClient, { search, page, pa
   if (error)
     return {
       success: false,
-      code: mapCommonError(error) === "forbidden" ? "forbidden" : "unknown",
+      code: mapCollectionError(error),
     };
   // Se houver sucesso, retornar dados
   return { success: true, data: data ?? [], total: count ?? 0 };
@@ -164,11 +164,10 @@ async function patchUnit(supabase: TypedSupabaseClient, id: string, patch: Table
 /**
  * Resultado da operação de edição de campos de texto da unidade.
  */
-export type UpdateUnitResult = UpdateRecordResult<{
+type UpdateUnitResult = UpdateRecordResult<{
   code: "duplicate";
   field: UnitField;
 }>;
-
 /**
  * Atualizar os campos de texto informados de uma unidade.
  */
