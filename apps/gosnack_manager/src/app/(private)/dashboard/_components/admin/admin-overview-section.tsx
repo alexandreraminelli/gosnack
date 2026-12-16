@@ -1,5 +1,6 @@
 import { ICONS } from "@/core/constants/icons";
 import { ROUTES } from "@/core/constants/navigation/routes";
+import { getCafeteriaCount } from "@/features/cafeterias";
 import { getUnitCount } from "@/features/units";
 import { OverviewCardList, type OverviewCardProps } from "@/ui/shared/cards/overview-card";
 import { useTranslations } from "next-intl";
@@ -25,7 +26,7 @@ export function AdminOverviewSection() {
     // Lanchonetes
     {
       label: texts("entities.cafeteria.plural"),
-      value: 8, // TODO(cafeterias): Obter quantidade de lanchonetes
+      value: getCafeteriaCount(),
       icon: ICONS.entities.cafeteria,
       link: {
         label: texts("entities.cafeteria.actions.list.cta"),
