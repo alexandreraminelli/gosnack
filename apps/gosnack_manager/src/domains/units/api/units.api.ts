@@ -76,7 +76,7 @@ export async function countUnits(supabase: TypedSupabaseClient): Promise<CountRe
   if (error) {
     return {
       success: false,
-      code: mapCommonError(error) === "forbidden" ? "forbidden" : "unknown",
+      code: mapCollectionError(error),
     };
   }
   return { success: true, count: count ?? 0 };
