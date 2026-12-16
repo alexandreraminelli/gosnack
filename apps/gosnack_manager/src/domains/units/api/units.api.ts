@@ -1,7 +1,7 @@
 import { CollectionErrorCode, CommonErrorCode, mapCommonError, uniqueViolationColumn } from "@/core/supabase/errors/map-postgres-error";
 import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
 import { escapeLike, getPageRange } from "@/core/supabase/helpers/query-helpers";
-import { type TypedSupabaseClient } from "@/core/supabase/helpers/types";
+import { CountResult, type TypedSupabaseClient } from "@/core/supabase/helpers/types";
 import { TablesUpdate } from "@/core/supabase/supabase";
 import { CreateUnitInput } from "@/domains/units/schemas/create-unit-schema";
 import { SchoolUnit } from "@/domains/units/types/school-unit";
@@ -71,17 +71,14 @@ export async function createUnit(supabase: TypedSupabaseClient, input: CreateUni
 /* Count -------------------------------------------------------------------- */
 
 /**
- * Resultado da função {@link countUnits}.
- */
-export type CountUnitsResult =
-  | { success: true; count: number } // sucesso
-  | { success: false; code: CollectionErrorCode }; // erro
-/**
  * Obtém a contagem total de unidades escolares no banco de dados.
  */
-export async function countUnits(supabase: TypedSupabaseClient): Promise<CountUnitsResult> {
+export async function countUnits(supabase: TypedSupabaseClient): Promise<CountResult> {
   // Executar consulta
-  const { count, error } = await supabase.from("school_unit").select("", { count: "exact" });
+  const { count, error } = await supabase
+    .from("school_unit") // Tabela
+    .select("", { count: "exact" }) // Contagem exata
+    .eq("marked_for_deletion", false); // Não contar self-deleted
 
   // Se houver erro
   if (error) {
