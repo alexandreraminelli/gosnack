@@ -21,14 +21,14 @@ import { getUnits } from "./get-units";
 
 describe("getUnits query", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
   });
 
   it("forwards the params and returns the units and total", async () => {
     const supabase = {};
     const params = { search: "Central", page: 2, pageSize: 5 };
     mocks.createClient.mockResolvedValue(supabase);
-    mocks.fetchUnits.mockResolvedValue({ success: true, units: [], total: 1 });
+    mocks.fetchUnits.mockResolvedValue({ success: true, data: [], total: 1 });
 
     await expect(getUnits(params)).resolves.toEqual({ units: [], total: 1 });
 
@@ -39,7 +39,7 @@ describe("getUnits query", () => {
   it("uses empty params by default", async () => {
     const supabase = {};
     mocks.createClient.mockResolvedValue(supabase);
-    mocks.fetchUnits.mockResolvedValue({ success: true, units: [], total: 0 });
+    mocks.fetchUnits.mockResolvedValue({ success: true, data: [], total: 0 });
 
     await expect(getUnits()).resolves.toEqual({ units: [], total: 0 });
 

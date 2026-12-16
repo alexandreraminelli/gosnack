@@ -1,7 +1,7 @@
 import { CollectionErrorCode, CommonErrorCode, mapCommonError, uniqueViolationColumn } from "@/core/supabase/errors/map-postgres-error";
 import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
 import { escapeLike, getPageRange } from "@/core/supabase/helpers/query-helpers";
-import { CountResult, type TypedSupabaseClient } from "@/core/supabase/helpers/types";
+import { CountResult, GetCollectionResult, GetRecordResult, ListParams, type TypedSupabaseClient } from "@/core/supabase/helpers/types";
 import { TablesUpdate } from "@/core/supabase/supabase";
 import { CreateUnitInput } from "@/domains/units/schemas/create-unit-schema";
 import { SchoolUnit } from "@/domains/units/types/school-unit";
@@ -69,7 +69,6 @@ export async function createUnit(supabase: TypedSupabaseClient, input: CreateUni
 /* -------------------------------------------------------------------------- */
 
 /* Count -------------------------------------------------------------------- */
-
 /**
  * Obtém a contagem total de unidades escolares no banco de dados.
  */
@@ -90,28 +89,11 @@ export async function countUnits(supabase: TypedSupabaseClient): Promise<CountRe
   return { success: true, count: count ?? 0 };
 }
 
-/* Get All ------------------------------------------------------------------ */
-/**
- * Parâmetros para a função {@link getUnits}.
- */
-export type GetUnitsParams = {
-  /** Texto para filtrar pelo nome. */
-  search?: string;
-
-  /** Página atual. */
-  page?: number;
-  pageSize?: number;
-};
-/**
- * Resultado da função {@link getUnits}.
- */
-export type GetUnitsResult =
-  | { success: true; units: SchoolUnit[]; total: number } // Sucesso
-  | { success: false; code: "forbidden" | "unknown" }; // Erro
+/* Get Collection ----------------------------------------------------------- */
 /**
  * Busca unidades escolares no banco de dados.
  */
-export async function getUnits(supabase: TypedSupabaseClient, { search, page, pageSize }: GetUnitsParams = {}): Promise<GetUnitsResult> {
+export async function getUnits(supabase: TypedSupabaseClient, { search, page, pageSize }: ListParams = {}): Promise<GetCollectionResult<SchoolUnit>> {
   // Intervalos para paginação
   const { from, to } = getPageRange(page, pageSize);
 
@@ -137,28 +119,14 @@ export async function getUnits(supabase: TypedSupabaseClient, { search, page, pa
       code: mapCommonError(error) === "forbidden" ? "forbidden" : "unknown",
     };
   // Se houver sucesso, retornar dados
-  return { success: true, units: data ?? [], total: count ?? 0 };
+  return { success: true, data: data ?? [], total: count ?? 0 };
 }
 
-/* Get One ------------------------------------------------------------------ */
-
-/**
- * Tipagem do resultado da função {@link getUnitById}.
- */
-export type GetUnitByIdResult =
-  | {
-      success: true;
-      unit: SchoolUnit;
-    }
-  | {
-      success: false;
-      code: "notFound" | "forbidden" | "unknown";
-    };
-
+/* Get Record --------------------------------------------------------------- */
 /**
  * Busca uma unidade específica pelo ID.
  */
-export async function getUnitById(supabase: TypedSupabaseClient, unitId: string): Promise<GetUnitByIdResult> {
+export async function getUnitById(supabase: TypedSupabaseClient, unitId: string): Promise<GetRecordResult<SchoolUnit>> {
   // Realizar consulta
   const { data, error } = await supabase
     .from("school_unit")
@@ -176,7 +144,7 @@ export async function getUnitById(supabase: TypedSupabaseClient, unitId: string)
   // Se não houver dados
   if (!data) return { success: false, code: "notFound" };
   // Se houver sucesso, retornar dados
-  return { success: true, unit: data };
+  return { success: true, data };
 }
 
 /* -------------------------------------------------------------------------- */

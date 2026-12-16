@@ -19,9 +19,41 @@ export type ApiResult<TData extends object = object, TCode extends string = Comm
   | ({ success: true } & TData) // sucesso
   | { success: false; code: TCode }; // erro
 
-/* Read --------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/*                                    Read                                    */
+/* -------------------------------------------------------------------------- */
 
+/* Count -------------------------------------------------------------------- */
 /**
  * Resultado de uma contagem de registros.
  */
 export type CountResult = ApiResult<{ count: number }, CollectionErrorCode>;
+
+/* Get Collection ----------------------------------------------------------- */
+/**
+ * Parâmetros comuns de listagem.
+ */
+export type ListParams = {
+  /** Texto para filtrar pelo nome. */
+  search?: string;
+  /** Página atual (começa em 1). */
+  page?: number;
+  /** Quantidade de itens por página. */
+  pageSize?: number;
+};
+/**
+ * Resultado de uma obtenção de coleção de registros.
+ *
+ * @template T Tipo da entidade retornada em lista.
+ *
+ * `total`: quantidade de registros que atendem ao filtro.
+ */
+export type GetCollectionResult<T> = ApiResult<{ data: T[]; total: number }, CollectionErrorCode>;
+
+/* Get Record --------------------------------------------------------------- */
+/**
+ * Resultado de uma obtenção de um registro.
+ *
+ * @template T Tipo da entidade retornada.
+ */
+export type GetRecordResult<T> = ApiResult<{ data: T }>;

@@ -15,7 +15,7 @@ export const getUnit = cache(async (unitId: string): Promise<SchoolUnit | null> 
   const result = await getUnitById(supabase, unitId);
 
   if (result.success) {
-    return result.unit; // unidade encontrada
+    return result.data; // unidade encontrada
   } else {
     // Se não encontrado, retorna null
     if (result.code === "notFound") return null;

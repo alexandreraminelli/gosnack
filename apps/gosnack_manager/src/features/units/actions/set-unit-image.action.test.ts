@@ -36,16 +36,28 @@ import { ROUTES } from "@/core/constants/navigation/routes";
 import { setUnitImageAction } from "./set-unit-image.action";
 
 const unitId = "123e4567-e89b-12d3-a456-426614174000";
-const path = `${unitId}/987e6543-e21b-12d3-a456-426614174000.jpg`;
-const imageUrl = `https://example.supabase.co/${path}`;
-const previousPath = `${unitId}/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.png`;
+const imagePath = `${unitId}/987e6543-e21b-12d3-a456-426614174000.jpg`;
+const imageUrl = `https://example.supabase.co/${imagePath}`;
+const previousImagePath = `${unitId}/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.png`;
+const previousImageUrl = `https://example.supabase.co/${previousImagePath}`;
+
+function givenValidImagePath() {
+  const supabase = {};
+  mocks.isUnitImagePath.mockReturnValue(true);
+  mocks.createClient.mockResolvedValue(supabase);
+  return supabase;
+}
+
+function givenUnitWithImage(image_url: string | null) {
+  mocks.getUnitById.mockResolvedValue({ success: true, data: { image_url } });
+}
 
 describe("setUnitImageAction", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
   });
 
-  it("rejects an invalid image path without creating a Supabase client", async () => {
+  it("rejects an invalid image path before creating a client", async () => {
     mocks.isUnitImagePath.mockReturnValue(false);
 
     await expect(setUnitImageAction(unitId, "invalid-path")).resolves.toEqual({
@@ -62,13 +74,11 @@ describe("setUnitImageAction", () => {
     ["notFound", "notFound"],
     ["forbidden", "forbidden"],
     ["unknown", "updateFailed"],
-  ] as const)("maps a unit lookup failure (%s)", async (code, expectedCode) => {
-    const supabase = {};
-    mocks.isUnitImagePath.mockReturnValue(true);
-    mocks.createClient.mockResolvedValue(supabase);
+  ] as const)("maps a unit lookup failure (%s) to %s", async (code, expectedCode) => {
+    const supabase = givenValidImagePath();
     mocks.getUnitById.mockResolvedValue({ success: false, code });
 
-    await expect(setUnitImageAction(unitId, path)).resolves.toEqual({
+    await expect(setUnitImageAction(unitId, imagePath)).resolves.toEqual({
       success: false,
       code: expectedCode,
     });
@@ -79,36 +89,36 @@ describe("setUnitImageAction", () => {
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
-  it("updates the image, removes its previous file, and revalidates unit routes", async () => {
-    const supabase = {};
-    mocks.isUnitImagePath.mockReturnValue(true);
-    mocks.createClient.mockResolvedValue(supabase);
-    mocks.getUnitById.mockResolvedValue({
-      success: true,
-      unit: { image_url: `https://example.supabase.co/${previousPath}` },
-    });
+  it("saves the new image before removing the old image and revalidating routes", async () => {
+    const supabase = givenValidImagePath();
+    givenUnitWithImage(previousImageUrl);
     mocks.getUnitImageUrl.mockReturnValue(imageUrl);
-    mocks.getUnitImagePath.mockReturnValue(previousPath);
+    mocks.getUnitImagePath.mockReturnValue(previousImagePath);
     mocks.updateUnit.mockResolvedValue({ success: true });
 
-    await expect(setUnitImageAction(unitId, path)).resolves.toEqual({ success: true });
+    await expect(setUnitImageAction(unitId, imagePath)).resolves.toEqual({ success: true });
 
+    expect(mocks.getUnitImageUrl).toHaveBeenCalledWith(supabase, imagePath);
     expect(mocks.updateUnit).toHaveBeenCalledWith(supabase, unitId, { image_url: imageUrl });
-    expect(mocks.deleteUnitImage).toHaveBeenCalledWith(supabase, previousPath);
+    expect(mocks.getUnitImagePath).toHaveBeenCalledWith(previousImageUrl);
+    expect(mocks.deleteUnitImage).toHaveBeenCalledWith(supabase, previousImagePath);
     expect(mocks.revalidatePath).toHaveBeenNthCalledWith(1, ROUTES.units.list);
     expect(mocks.revalidatePath).toHaveBeenNthCalledWith(2, ROUTES.units.details(unitId));
+    expect(mocks.deleteUnitImage.mock.invocationCallOrder[0]).toBeGreaterThan(
+      mocks.updateUnit.mock.invocationCallOrder[0],
+    );
   });
 
-  it("does not delete a previous file when the unit has no image", async () => {
-    mocks.isUnitImagePath.mockReturnValue(true);
-    mocks.createClient.mockResolvedValue({});
-    mocks.getUnitById.mockResolvedValue({ success: true, unit: { image_url: null } });
+  it("does not remove an image when the unit has no previous image", async () => {
+    givenValidImagePath();
+    givenUnitWithImage(null);
     mocks.getUnitImageUrl.mockReturnValue(imageUrl);
     mocks.getUnitImagePath.mockReturnValue(null);
     mocks.updateUnit.mockResolvedValue({ success: true });
 
-    await expect(setUnitImageAction(unitId, path)).resolves.toEqual({ success: true });
+    await expect(setUnitImageAction(unitId, imagePath)).resolves.toEqual({ success: true });
 
+    expect(mocks.getUnitImagePath).toHaveBeenCalledWith(null);
     expect(mocks.deleteUnitImage).not.toHaveBeenCalled();
     expect(mocks.revalidatePath).toHaveBeenCalledTimes(2);
   });
@@ -117,14 +127,13 @@ describe("setUnitImageAction", () => {
     ["notFound", "notFound"],
     ["forbidden", "forbidden"],
     ["unknown", "updateFailed"],
-  ] as const)("maps an image update failure (%s)", async (code, expectedCode) => {
-    mocks.isUnitImagePath.mockReturnValue(true);
-    mocks.createClient.mockResolvedValue({});
-    mocks.getUnitById.mockResolvedValue({ success: true, unit: { image_url: null } });
+  ] as const)("maps an image update failure (%s) to %s", async (code, expectedCode) => {
+    givenValidImagePath();
+    givenUnitWithImage(previousImageUrl);
     mocks.getUnitImageUrl.mockReturnValue(imageUrl);
     mocks.updateUnit.mockResolvedValue({ success: false, code });
 
-    await expect(setUnitImageAction(unitId, path)).resolves.toEqual({
+    await expect(setUnitImageAction(unitId, imagePath)).resolves.toEqual({
       success: false,
       code: expectedCode,
     });

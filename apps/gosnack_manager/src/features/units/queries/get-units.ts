@@ -1,6 +1,7 @@
 import { QueryError } from "@/core/errors/query-error";
+import { ListParams } from "@/core/supabase/helpers/types";
 import { createClient } from "@/core/supabase/server";
-import { getUnits as fetchUnits, SchoolUnit, type GetUnitsParams } from "@/domains/units";
+import { getUnits as fetchUnits, SchoolUnit } from "@/domains/units";
 
 /**
  * Dados da listagem de unidades escolares.
@@ -15,7 +16,7 @@ export type UnitListData = {
  *
  * @throws {QueryError} Se a consulta falhar.
  */
-export async function getUnits(params: GetUnitsParams = {}): Promise<UnitListData> {
+export async function getUnits(params: ListParams = {}): Promise<UnitListData> {
   const supabase = await createClient();
   // Executar consulta na API
   const result = await fetchUnits(supabase, params);
@@ -25,5 +26,5 @@ export async function getUnits(params: GetUnitsParams = {}): Promise<UnitListDat
     throw new QueryError("getUnits", result.code);
   }
   // Sucesso: retornar unidades e lista
-  return { units: result.units, total: result.total };
+  return { units: result.data, total: result.total };
 }

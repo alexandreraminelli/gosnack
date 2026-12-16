@@ -39,7 +39,7 @@ export async function setUnitImageAction(unitId: string, path: string): Promise<
   if (!result.success) return { success: false, code: result.code === "notFound" || result.code === "forbidden" ? result.code : "updateFailed" };
 
   // Remover imagem anterior, caso exista
-  const previousPath = getUnitImagePath(current.unit.image_url);
+  const previousPath = getUnitImagePath(current.data.image_url);
   if (previousPath) await deleteUnitImage(supabase, previousPath);
 
   // Revalidar rotas no Next.js
