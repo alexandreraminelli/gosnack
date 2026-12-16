@@ -46,7 +46,7 @@ export function OverviewCard({ label, value, icon, link }: OverviewCardProps) {
         {/* Ícone */}
         {icon && (
           <CardAction>
-            <HugeiconsIcon icon={icon} />
+            <HugeiconsIcon icon={icon} className="text-muted-foreground" />
           </CardAction>
         )}
       </CardHeader>
