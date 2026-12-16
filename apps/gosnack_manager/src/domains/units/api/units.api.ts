@@ -132,7 +132,7 @@ export async function getUnitById(supabase: TypedSupabaseClient, unitId: string)
   if (error)
     return {
       success: false,
-      code: mapCommonError(error) === "forbidden" ? "forbidden" : "unknown",
+      code: mapCommonError(error),
     };
   // Se não houver dados
   if (!data) return { success: false, code: "notFound" };
