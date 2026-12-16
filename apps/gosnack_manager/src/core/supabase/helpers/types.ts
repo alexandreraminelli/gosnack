@@ -2,11 +2,13 @@ import { CollectionErrorCode, CommonErrorCode } from "@/core/supabase/errors/map
 import { Database } from "@/core/supabase/supabase";
 import { SupabaseClient } from "@supabase/supabase-js";
 
+/* Supabase Client ---------------------------------------------------------- */
 /**
  * Tipo especial de {@link SupabaseClient} com a tipagem do schema do banco de dados.
  */
 export type TypedSupabaseClient = SupabaseClient<Database>;
 
+/* API Result --------------------------------------------------------------- */
 /**
  * Resultado de uma operação da API:
  * - Sucesso: com dados retornados.
@@ -18,6 +20,18 @@ export type TypedSupabaseClient = SupabaseClient<Database>;
 export type ApiResult<TData extends object = object, TCode extends string = CommonErrorCode> =
   | ({ success: true } & TData) // sucesso
   | { success: false; code: TCode }; // erro
+
+/* Create Record ------------------------------------------------------------ */
+/**
+ * Resultado de uma operação de criação de registro.
+ *
+ * @template TData Dados retornados em caso de sucesso. Por padrão, `{ id: string }`.
+ * @template TError Códigos de erro específicos da operação. Por padrão, nenhum.
+ */
+export type CreateRecordResult<TData extends object = { id: string }, TError extends { code: string } = never> =
+  | ({ success: true } & TData) // sucesso
+  | { success: false; code: CollectionErrorCode } // erros comuns
+  | ({ success: false } & TError); // error específicos
 
 /* -------------------------------------------------------------------------- */
 /*                                    Read                                    */
@@ -57,3 +71,15 @@ export type GetCollectionResult<T> = ApiResult<{ data: T[]; total: number }, Col
  * @template T Tipo da entidade retornada.
  */
 export type GetRecordResult<T> = ApiResult<{ data: T }>;
+
+/* -------------------------------------------------------------------------- */
+/*                                   Update                                   */
+/* -------------------------------------------------------------------------- */
+
+/* Update Record ------------------------------------------------------------ */
+/**
+ * Resultado de uma operação de atualização de registro.
+ *
+ * @template TError Códigos de erro específicos da operação.
+ */
+export type UpdateRecordResult<TError extends { code: string } = never> = ApiResult | ({ success: false } & TError);

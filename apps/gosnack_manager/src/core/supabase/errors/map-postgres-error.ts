@@ -1,6 +1,8 @@
 import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
 import { PostgrestError } from "@supabase/supabase-js";
 
+/* Types -------------------------------------------------------------------- */
+
 /**
  * Códigos de erro comuns a qualquer operação no banco de dados.
  */
@@ -11,8 +13,10 @@ export type CommonErrorCode = "notFound" | "forbidden" | "unknown";
  */
 export type CollectionErrorCode = Exclude<CommonErrorCode, "notFound">;
 
+/* Mappers ------------------------------------------------------------------ */
+
 /**
- * Mapper que converte códigos de erro do Postgres para códigos de erro comuns.
+ * Mapper que converte códigos de erro do Postgres ({@link PostgrestError}) para códigos de erro comuns ({@link CommonErrorCode}).
  */
 export function mapCommonError(error: PostgrestError): CommonErrorCode {
   switch (error.code) {
@@ -24,6 +28,16 @@ export function mapCommonError(error: PostgrestError): CommonErrorCode {
       return "unknown";
   }
 }
+
+/**
+ * Mapper que converte erros de coleção do Postgres ({@link PostgrestError}) para códigos de erro de coleção ({@link CollectionErrorCode}).
+ */
+export function mapCollectionError(error: PostgrestError): CollectionErrorCode {
+  const code = mapCommonError(error);
+  return code === "notFound" ? "unknown" : code;
+}
+
+/* Helpers ------------------------------------------------------------------ */
 
 /**
  * Extrai a mensagem de erro do Postgres para identificar qual coluna violou a `unique` constraint.

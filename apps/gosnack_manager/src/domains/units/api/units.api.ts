@@ -1,7 +1,7 @@
-import { CollectionErrorCode, CommonErrorCode, mapCommonError, uniqueViolationColumn } from "@/core/supabase/errors/map-postgres-error";
+import { mapCollectionError, mapCommonError, uniqueViolationColumn } from "@/core/supabase/errors/map-postgres-error";
 import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
 import { escapeLike, getPageRange } from "@/core/supabase/helpers/query-helpers";
-import { CountResult, GetCollectionResult, GetRecordResult, ListParams, type TypedSupabaseClient } from "@/core/supabase/helpers/types";
+import { ApiResult, CountResult, CreateRecordResult, GetCollectionResult, GetRecordResult, ListParams, UpdateRecordResult, type TypedSupabaseClient } from "@/core/supabase/helpers/types";
 import { TablesUpdate } from "@/core/supabase/supabase";
 import { CreateUnitInput } from "@/domains/units/schemas/create-unit-schema";
 import { SchoolUnit } from "@/domains/units/types/school-unit";
@@ -33,18 +33,13 @@ function duplicateUnitField(error: PostgrestError): UnitField {
 /* -------------------------------------------------------------------------- */
 /*                                   Create                                   */
 /* -------------------------------------------------------------------------- */
-
 /**
  * Tipagem do resultado da operação de criação de unidade.
- * - Se a operação for bem-sucedida, retorna o ID da unidade criada.
- * - Se houver erro de duplicada, retorna o campo que causou o erro.
- * - Se houver outro erro, retorna apenas o código de erro.
  */
-export type CreateUnitResult =
-  | { success: true; id: string } // sucesso
-  | { success: false; code: "duplicate"; field: UnitField } // erro duplicada
-  | { success: false; code: CollectionErrorCode };
-
+export type CreateUnitResult = CreateRecordResult<
+  { id: string }, // sucesso
+  { code: "duplicate"; field: UnitField } // erro
+>;
 /**
  * Cria uma nova unidade no banco de dados.
  */
@@ -54,12 +49,10 @@ export async function createUnit(supabase: TypedSupabaseClient, input: CreateUni
 
   // Verificar se houve erro
   if (error) {
-    if (error.code === PostgresErrorCode.uniqueViolation) {
-      return { success: false, code: "duplicate", field: duplicateUnitField(error) };
-    }
-    const code = mapCommonError(error);
-    // notFound não faz sentido aqui
-    return { success: false, code: code === "notFound" ? "unknown" : code };
+    return {
+      success: false,
+      code: mapCollectionError(error),
+    };
   }
   return { success: true, id: data.id };
 }
@@ -171,10 +164,10 @@ async function patchUnit(supabase: TypedSupabaseClient, id: string, patch: Table
 /**
  * Resultado da operação de edição de campos de texto da unidade.
  */
-export type UpdateUnitResult =
-  | { success: true } // sucesso
-  | { success: false; code: "duplicate"; field: "name" | "address" } // duplicado
-  | { success: false; code: CommonErrorCode }; // outro erro
+export type UpdateUnitResult = UpdateRecordResult<{
+  code: "duplicate";
+  field: UnitField;
+}>;
 
 /**
  * Atualizar os campos de texto informados de uma unidade.
@@ -196,20 +189,13 @@ export async function updateUnit(supabase: TypedSupabaseClient, id: string, patc
 }
 
 /**
- * Resultado da operação de ativação/desativação de uma unidade.
- */
-export type ToggleUnitActiveResult =
-  | { success: true } // sucesso
-  | { success: false; code: "notFound" | "forbidden" | "unknown" }; // erro
-
-/**
  * Ativa ou desativa uma unidade.
  *
  * @param supabase Cliente Supabase
  * @param id ID da unidade
  * @param active Novo estado da unidade (true = ativar, false = desativar)
  */
-export async function toggleUnitActive(supabase: TypedSupabaseClient, id: string, active: boolean): Promise<ToggleUnitActiveResult> {
+export async function toggleUnitActive(supabase: TypedSupabaseClient, id: string, active: boolean): Promise<ApiResult> {
   // Executar atualização no Supabase
   const { error, found } = await patchUnit(supabase, id, { active });
 
