@@ -14,20 +14,11 @@ import { useRouter } from "next/navigation";
 import { createUnitAction, CreateUnitState } from "../../actions/create-unit.action";
 import { UnitFormFields } from "./unit-form-fields";
 
-/* Props -------------------------------------------------------------------- */
-/**
- * Props do componente {@link CreateUnitForm}.
- */
-interface CreateUnitFormProps {
-  /** Callback quando a criação é concluída com sucesso. */
-  onSuccess?: () => void;
-}
-
 /* Component ---------------------------------------------------------------- */
 /**
  * Formulário de cadastro de unidades.
  */
-export function CreateUnitForm({ onSuccess }: CreateUnitFormProps) {
+export function CreateUnitForm() {
   // Translations
   const texts = useTranslations("core");
   const errorTexts = useTranslations("core.entities.unit.errors");
@@ -50,7 +41,6 @@ export function CreateUnitForm({ onSuccess }: CreateUnitFormProps) {
             onClick: () => router.push(ROUTES.units.details(state.unitId)),
           },
         });
-        onSuccess?.(); // Chamar callback de sucesso
         close(); // Fechar overlay
       },
       // Feedback de erro
