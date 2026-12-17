@@ -162,6 +162,11 @@
             "message": "Ocorreu um erro ao tentar atualizar as informações da unidade. Por favor, tente novamente."
           }
         },
+        "select": {
+          "label": "Selecionar Unidade",
+          "placeholder": "Selecione uma unidade escolar",
+          "loading": "Carregando unidades..."
+        },
         "list": {
           "label": "Lista de Unidades",
           "cta": "Ver unidades",
