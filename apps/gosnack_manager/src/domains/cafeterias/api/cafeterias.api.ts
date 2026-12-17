@@ -1,6 +1,7 @@
 import { mapCollectionError, mapCommonError } from "@/core/supabase/errors/map-postgres-error";
 import { escapeLike, getPageRange } from "@/core/supabase/helpers/query-helpers";
 import { CountResult, CreateRecordResult, GetCollectionResult, GetRecordResult, ListParams, TypedSupabaseClient } from "@/core/supabase/helpers/types";
+import { CreateCafeteriaField } from "@/domains/cafeterias/schemas/cafeteria-schema";
 import { Cafeteria, CafeteriaInsert, CafeteriaWithUnitName } from "@/domains/cafeterias/types/cafeteria";
 
 /* -------------------------------------------------------------------------- */
@@ -11,7 +12,8 @@ import { Cafeteria, CafeteriaInsert, CafeteriaWithUnitName } from "@/domains/caf
  */
 type CreateCafeteriaResult = CreateRecordResult<
   { id: string }, // sucesso
-  { code: "duplicate" | "unitNotFound" } // erro
+  // erros:
+  { code: "duplicate"; field: CreateCafeteriaField } | { code: "unitNotFound" }
 >;
 /**
  * Cria uma nova lanchonete no banco de dados.
