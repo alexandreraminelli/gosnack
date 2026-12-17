@@ -3,7 +3,7 @@
 import { ROUTES } from "@/core/constants/navigation/routes";
 import { FormState } from "@/core/forms/form-state";
 import { createClient } from "@/core/supabase/server";
-import { createUnitSchema, UnitFormField, UnitFormValues, updateUnit } from "@/domains/units";
+import { unitSchema, updateUnit, type UnitField, type UnitFormValues } from "@/domains/units";
 import { revalidatePath } from "next/cache";
 import z from "zod";
 
@@ -13,7 +13,7 @@ import z from "zod";
  */
 export type UpdateUnitState = FormState<
   UnitFormValues, // valores do form
-  UnitFormField, // campos do form
+  UnitField, // campos do form
   "updateFailed" | "notFound", // códigos de erro
   { name: string } // valores de sucesso
 >;
@@ -34,9 +34,9 @@ export async function updateUnitAction(unitId: string, _prev: UpdateUnitState, f
   };
 
   // Validar formulário
-  const parsed = createUnitSchema.safeParse(values);
+  const parsed = unitSchema.safeParse(values);
   if (!parsed.success) {
-    return { status: "invalid", fieldErrors: z.flattenError(parsed.error).fieldErrors };
+    return { status: "invalid", values, fieldErrors: z.flattenError(parsed.error).fieldErrors };
   }
 
   // Chamar API do Supabase

@@ -3,7 +3,7 @@ import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
 import { escapeLike, getPageRange } from "@/core/supabase/helpers/query-helpers";
 import { ApiResult, CountResult, CreateRecordResult, GetCollectionResult, GetRecordResult, ListParams, UpdateRecordResult, type TypedSupabaseClient } from "@/core/supabase/helpers/types";
 import { TablesUpdate } from "@/core/supabase/supabase";
-import { CreateUnitInput } from "@/domains/units/schemas/create-unit-schema";
+import { UnitInput } from "@/domains/units/schemas/school-unit-schema";
 import { SchoolUnit } from "@/domains/units/types/school-unit";
 import { PostgrestError } from "@supabase/supabase-js";
 
@@ -43,7 +43,7 @@ type CreateUnitResult = CreateRecordResult<
 /**
  * Cria uma nova unidade no banco de dados.
  */
-export async function createUnit(supabase: TypedSupabaseClient, input: CreateUnitInput): Promise<CreateUnitResult> {
+export async function createUnit(supabase: TypedSupabaseClient, input: UnitInput): Promise<CreateUnitResult> {
   // Executar inserção no Supabase
   const { data, error } = await supabase.from("school_unit").insert(input).select("id").single();
 

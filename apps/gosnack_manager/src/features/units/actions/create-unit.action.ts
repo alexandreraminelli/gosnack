@@ -3,7 +3,7 @@
 import { ROUTES } from "@/core/constants/navigation/routes";
 import { FormState } from "@/core/forms/form-state";
 import { createClient } from "@/core/supabase/server";
-import { createUnit, createUnitSchema, type UnitFormField, type UnitFormValues } from "@/domains/units";
+import { createUnit, unitSchema, type UnitField, type UnitFormValues } from "@/domains/units";
 import { revalidatePath } from "next/cache";
 import z from "zod";
 
@@ -13,7 +13,7 @@ import z from "zod";
  */
 export type CreateUnitState = FormState<
   UnitFormValues, // valores do form
-  UnitFormField, // campos do form
+  UnitField, // campos do form
   "createFailed", // códigos de erro
   { unitId: string; name: string } // valores de sucesso
 >;
@@ -35,7 +35,7 @@ export async function createUnitAction(_prev: CreateUnitState, formData: FormDat
   };
 
   // Validar formulário
-  const parsed = createUnitSchema.safeParse(values);
+  const parsed = unitSchema.safeParse(values);
   if (!parsed.success) {
     return {
       status: "invalid",
