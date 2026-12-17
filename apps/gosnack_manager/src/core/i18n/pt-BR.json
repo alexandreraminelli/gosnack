@@ -235,6 +235,16 @@
       "singular": "Lanchonete",
       "plural": "Lanchonetes",
 
+      "fields": {
+        "name": {
+          "label": "Nome da lanchonete"
+        },
+        "location": {
+          "label": "Localização",
+          "placeholder": "Exemplo: Pátio do ensino médio; Ao lado da biblioteca"
+        }
+      },
+
       "management": {
         "title": "Gerenciar Lanchonetes",
         "subtitle": "Gerencie as lanchonetes do colégio."
@@ -242,7 +252,16 @@
 
       "actions": {
         "add": {
-          "label": "Adicionar Lanchonete"
+          "label": "Adicionar Lanchonete",
+          "loading": "Criando lanchonete...",
+          "success": "Lanchonete adicionada com sucesso",
+          "error": "Erro ao adicionar lanchonete"
+        },
+        "edit": {
+          "label": "Editar Lanchonete",
+          "loading": "Atualizando lanchonete...",
+          "success": "Lanchonete atualizada com sucesso",
+          "erro": "Erro ao atualizar lanchonete"
         },
 
         "list": {
@@ -260,7 +279,35 @@
             },
             "unknown": "Um erro desconhecido ocorreu. Não foi possível carregar a lista de lanchonetes. Por favor, tente novamente mais tarde."
           }
+        },
+        "view": {
+          "label": "Ver lanchonete",
+          "title": "Lanchonete {cafeteriaName}",
+          "error": {
+            "notFound": {
+              "title": "Lanchonete Não Encontrada",
+              "description": "A lanchonete que você está tentando acessar não existe ou foi removida."
+            }
+          }
+        },
+        "toggleActive": {
+          "disable": {
+            "label": "Desabilitar Lanchonete",
+            "description": "Desabilitar esta lanchonete fará com que ela deixe de estar visível para os clientes. Você pode reabilitá-la a qualquer momento.",
+            "confirmation": "Tem certeza que deseja desabilitar a lanchonete {cafeteriaName}?"
+          },
+          "enable": {
+            "label": "Habilitar Lanchonete",
+            "description": "Habilitar esta lanchonete fará com que ela volte a estar visível para os clientes.",
+            "confirmation": "Tem certeza que deseja habilitar a lanchonete {cafeteriaName}?"
+          }
         }
+      },
+
+      "errors": {
+        "createFailed": "Falha ao criar a lanchonete. Por favor, tente novamente.",
+        "notFound": "Lanchonete não encontrada.",
+        "updateFailed": "Falha ao atualizar a lanchonete. Por favor, tente novamente."
       }
     },
     "menu": {
