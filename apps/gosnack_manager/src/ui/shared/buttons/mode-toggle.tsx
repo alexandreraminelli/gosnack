@@ -3,7 +3,7 @@
 import { ICONS } from "@/core/constants/icons";
 import { Button } from "@/ui/primitives/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/ui/primitives/dropdown-menu";
-import { Skeleton } from "@/ui/primitives/skeleton";
+import { Spinner } from "@/ui/primitives/spinner";
 import { HugeiconsIcon, IconSvgElement } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
@@ -61,7 +61,7 @@ export function ModeToggle({ size = "icon", ...props }: React.ComponentPropsWith
         render={
           <Button variant="outline" size={size} {...props}>
             {/* Ícone tema atual */}
-            {mounted ? <HugeiconsIcon icon={currentThemeIcon} /> : <Skeleton className="size-full" />}
+            {mounted ? <HugeiconsIcon icon={currentThemeIcon} /> : <Spinner />}
 
             {/* Label */}
             <span className="sr-only">{texts("toggle")}</span>
