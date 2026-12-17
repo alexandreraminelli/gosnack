@@ -2,6 +2,7 @@
 export * from "./api/cafeterias.api";
 
 /* Schemas ------------------------------------------------------------------ */
+export * from "./schemas/cafeteria-schema";
 
 /* Types -------------------------------------------------------------------- */
 export * from "./types/cafeteria";
