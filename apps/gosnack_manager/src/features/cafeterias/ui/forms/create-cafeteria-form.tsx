@@ -8,7 +8,6 @@ import { CreateCafeteriaFormValues } from "@/domains/cafeterias";
 import { FieldGroup } from "@/ui/primitives/field";
 import { toast } from "@/ui/primitives/toast";
 import { ErrorAlert } from "@/ui/shared/feedback/error-alert";
-import { ComboBoxField } from "@/ui/shared/form/combobox-field";
 import { SubmitButton } from "@/ui/shared/form/submit-button";
 import { ResponsiveOverlayFormFooter, useResponsiveOverlay } from "@/ui/shared/overlay/responsive-overlay-form";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -16,6 +15,8 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { createCafeteriaAction, CreateCafeteriaState } from "../../actions/create-cafeteria.action";
 import { CafeteriaFormFields } from "./cafeteria-form-fields";
+// eslint-disable-next-line no-restricted-imports
+import { UnitComboBoxField } from "@/features/units/ui/unit-combobox-field";
 
 /* Component ---------------------------------------------------------------- */
 /**
@@ -75,25 +76,15 @@ export function CreateCafeteriaForm() {
         {errorCode && <ErrorAlert title={texts("entities.cafeteria.actions.add.error")} description={errorTexts(errorCode)} />}
 
         {/* Fields --------------------------------------------------------- */}
-        {/* TODO: Tornar componente reutilizável */}
-        <ComboBoxField
-          name="school_unit_id" //
-          label={texts("entities.unit.fullSingular")}
-          // loading={loadingUnits} // TODO: Obter unidades
-          loadingPlaceholder={texts("entities.unit.actions.select.loading")}
-          placeholder={texts("entities.unit.actions.select.placeholder")}
-          empty={texts("entities.unit.actions.list.error.empty.title")}
-          // options={unitOptions} // TODO: Obter unidades
-          options={[
-            { label: "Unidade 1", value: "unit-1" },
-            { label: "Unidade 2", value: "unit-2" },
-            { label: "Unidade 3", value: "unit-3" },
-          ]}
-          defaultValue={values?.school_unit_id}
+        {/* Unidade Escolar */}
+        <UnitComboBoxField
+          defaultValue={values?.school_unit_id} //
           error={validation(fieldErrors?.school_unit_id)}
+          onlyActive
           required
         />
 
+        {/* Nome + Localização */}
         <CafeteriaFormFields defaultValues={formValues} fieldErrors={fieldErrors} />
 
         {/* Buttons -------------------------------------------------------- */}

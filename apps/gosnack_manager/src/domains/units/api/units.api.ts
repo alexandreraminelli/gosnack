@@ -1,7 +1,7 @@
 import { mapCollectionError, mapCommonError, uniqueViolationColumn } from "@/core/supabase/errors/map-postgres-error";
 import { PostgresErrorCode } from "@/core/supabase/errors/postgres-error-code";
 import { escapeLike, getPageRange } from "@/core/supabase/helpers/query-helpers";
-import { ApiResult, CountResult, CreateRecordResult, GetCollectionResult, GetRecordResult, ListParams, UpdateRecordResult, type TypedSupabaseClient } from "@/core/supabase/helpers/types";
+import { ApiResult, CountResult, CreateRecordResult, GetCollectionOptionsResult, GetCollectionResult, GetRecordResult, ListParams, UpdateRecordResult, type TypedSupabaseClient } from "@/core/supabase/helpers/types";
 import { TablesUpdate } from "@/core/supabase/supabase";
 import { UnitInput } from "@/domains/units/schemas/school-unit-schema";
 import { SchoolUnit } from "@/domains/units/types/school-unit";
@@ -113,6 +113,42 @@ export async function getUnits(supabase: TypedSupabaseClient, { search, page, pa
     };
   // Se houver sucesso, retornar dados
   return { success: true, data: data ?? [], total: count ?? 0 };
+}
+
+/* Get Collection As Option ------------------------------------------------- */
+/**
+ * Tipagem das opções de unidades para seleção.
+ */
+type UnitOption = Pick<SchoolUnit, "id" | "name">;
+/**
+ * Parâmetros da action de obtenção das opções de unidades.
+ */
+type GetUnitOptionsParams = {
+  /** Se deve obter somente unidades ativas. */
+  onlyActive?: boolean;
+};
+/**
+ * Lista `id` e `name` das unidades cadastradas, ordenadas por nome, para
+ * campos de seleção.
+ */
+export async function getUnitOptions(supabase: TypedSupabaseClient, { onlyActive = false }: GetUnitOptionsParams): Promise<GetCollectionOptionsResult<UnitOption>> {
+  // Query de consulta
+  let query = supabase
+    .from("school_unit")
+    .select("id, name") // obter apenas ID e nome
+    .eq("marked_for_deletion", false) // não obter unidades self-deleted
+    .order("name"); // ordem alfabética por nome
+
+  // Se deve obter somente unidades ativas
+  if (onlyActive) query = query.eq("active", true);
+
+  // Realizar consulta no banco de dados
+  const { data, error } = await query;
+
+  // Se houver erro
+  if (error) return { success: false, code: mapCollectionError(error) };
+
+  return { success: true, data }; // Sucesso
 }
 
 /* Get Record --------------------------------------------------------------- */

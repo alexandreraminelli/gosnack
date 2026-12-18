@@ -60,9 +60,13 @@ export type ListParams = {
  *
  * @template T Tipo da entidade retornada em lista.
  *
- * `total`: quantidade de registros que atendem ao filtro.
+ * `total`: quantidade de registros que atendem ao filtro (além da paginação).
  */
 export type GetCollectionResult<T> = ApiResult<{ data: T[]; total: number }, CollectionErrorCode>;
+/**
+ * Resultado da obtenção de uma coleção de opções de registros para campos de seleção.
+ */
+export type GetCollectionOptionsResult<T> = ApiResult<{ data: T[] }, CollectionErrorCode>;
 
 /* Get Record --------------------------------------------------------------- */
 /**
