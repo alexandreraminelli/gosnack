@@ -1,5 +1,9 @@
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/ui/primitives/pagination";
+import { ICONS } from "@/core/constants/icons";
+import { Button } from "@/ui/primitives/button";
+import { Pagination, PaginationContent, PaginationItem } from "@/ui/primitives/pagination";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -33,25 +37,42 @@ export function PaginationNav({ page, totalPages, buildPageHref }: PaginationNav
       <PaginationContent>
         {/* Botão de Página Anterior */}
         <PaginationItem>
-          <PaginationPrevious text={texts("previous")} href={previousDisabled ? undefined : buildPageHref(page - 1)} aria-disabled={previousDisabled} tabIndex={previousDisabled ? -1 : undefined} className={previousDisabled ? "pointer-events-none opacity-50" : undefined} />
+          {previousDisabled ? (
+            <Button disabled variant="ghost" size="default" className="ps-2!" aria-label={texts("previous")}>
+              <HugeiconsIcon icon={ICONS.arrow.left} data-icon="inline-start" />
+              <span className="hidden sm:block">{texts("previous")}</span>
+            </Button>
+          ) : (
+            <Button variant="ghost" size="default" className="ps-2!" nativeButton={false} render={<Link href={buildPageHref(page - 1)} aria-label={texts("previous")} />}>
+              <HugeiconsIcon icon={ICONS.arrow.left} data-icon="inline-start" />
+              <span className="hidden sm:block">{texts("previous")}</span>
+            </Button>
+          )}
         </PaginationItem>
 
         {/* Páginas numéricas */}
 
         {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
           <PaginationItem key={p}>
-            <PaginationLink
-              isActive={p === page} // Destacar página atual
-              href={buildPageHref(p)}
-            >
+            <Button variant={p === page ? "outline" : "ghost"} size="icon" nativeButton={false} render={<Link href={buildPageHref(p)} aria-current={p === page ? "page" : undefined} />}>
               {p}
-            </PaginationLink>
+            </Button>
           </PaginationItem>
         ))}
 
         {/* Botão de Próxima Página */}
         <PaginationItem>
-          <PaginationNext text={texts("next")} href={nextDisabled ? undefined : buildPageHref(page + 1)} aria-disabled={nextDisabled} tabIndex={nextDisabled ? -1 : undefined} className={nextDisabled ? "pointer-events-none opacity-50" : undefined} />
+          {nextDisabled ? (
+            <Button disabled variant="ghost" size="default" className="pe-2!" aria-label={texts("next")}>
+              <span className="hidden sm:block">{texts("next")}</span>
+              <HugeiconsIcon icon={ICONS.arrow.right} data-icon="inline-start" />
+            </Button>
+          ) : (
+            <Button variant="ghost" size="default" className="pe-2!" nativeButton={false} render={<Link href={buildPageHref(page + 1)} aria-label={texts("next")} />}>
+              <span className="hidden sm:block">{texts("next")}</span>
+              <HugeiconsIcon icon={ICONS.arrow.right} data-icon="inline-start" />
+            </Button>
+          )}
         </PaginationItem>
       </PaginationContent>
     </Pagination>
