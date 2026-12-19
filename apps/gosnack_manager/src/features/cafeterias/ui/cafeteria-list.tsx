@@ -1,9 +1,10 @@
 import { IMAGES } from "@/core/constants/images";
 import { ROUTES } from "@/core/constants/navigation/routes";
-import type { Cafeteria, CafeteriaWithUnitName } from "@/domains/cafeterias";
+import type { CafeteriaWithUnitName } from "@/domains/cafeterias";
 import EmptyMessage from "@/ui/shared/feedback/empty-message";
 import { ListViewParams, PaginatedList } from "@/ui/shared/layout/paginated-list";
 import { useTranslations } from "next-intl";
+import { CafeteriaCard } from "./cafeteria-card";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -11,7 +12,7 @@ import { useTranslations } from "next-intl";
  */
 interface CafeteriaListProps extends ListViewParams {
   /** Lista de lanchonetes. */
-  cafeterias: Cafeteria[] | CafeteriaWithUnitName[];
+  cafeterias: CafeteriaWithUnitName[];
 }
 
 /* Component ---------------------------------------------------------------- */
@@ -31,14 +32,7 @@ export function CafeteriaList({ cafeterias, total, page, pageSize, search }: Caf
       isLabelSrOnly
       items={cafeterias}
       // Cards
-      renderItem={(cafeteria) => (
-        <div key={cafeteria.id}>
-          <p>{cafeteria.name}</p>
-          <p>{cafeteria.school_unit_id}</p>
-          <p>{cafeteria.location}</p>
-          <p>{cafeteria.id}</p>
-        </div>
-      )}
+      renderItem={(cafeteria) => <CafeteriaCard cafeteria={cafeteria} className="w-full" />}
       // Paginação
       total={total}
       page={page}
