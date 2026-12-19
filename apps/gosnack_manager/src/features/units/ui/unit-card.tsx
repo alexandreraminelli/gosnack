@@ -1,14 +1,15 @@
 import { ICONS } from "@/core/constants/icons";
 import { ROUTES } from "@/core/constants/navigation/routes";
 import { SchoolUnit } from "@/domains/units";
+import { Badge } from "@/ui/primitives/badge";
 import { Button } from "@/ui/primitives/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/ui/primitives/card";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/primitives/card";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/ui/primitives/tooltip";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ClassNameValue, cn } from "cn";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { UnitImage } from "./unit-image";
-import { Badge } from "@/ui/primitives/badge";
 
 /* Props -------------------------------------------------------------------- */
 /**
@@ -33,21 +34,26 @@ export function UnitCard({ unit, className }: UnitCardProps) {
 
       {/* Header */}
       <CardHeader>
+        {/* Nome */}
         <CardTitle>{unit.name}</CardTitle>
+        {/* Endereço */}
         <CardDescription>{unit.address}</CardDescription>
+
+        {/* Botão de Abrir Detalhes */}
+        <CardAction>
+          <Tooltip>
+            <TooltipTrigger render={<Button nativeButton={false} render={<Link href={ROUTES.units.details(unit.id)} aria-label={texts("actions.view.label")} />} variant="secondary" size="icon" />}>
+              <HugeiconsIcon icon={ICONS.actions.moreDetails} />
+            </TooltipTrigger>
+            <TooltipContent>{texts("actions.view.label")}</TooltipContent>
+          </Tooltip>
+        </CardAction>
       </CardHeader>
 
       <CardContent>
         {/* TODO: Badges de estado */}
         {!unit.active && <Badge variant="destructive">{texts("state.disabled")}</Badge>}
       </CardContent>
-
-      <CardFooter>
-        <Button nativeButton={false} render={<Link href={ROUTES.units.details(unit.id)} />} variant="secondary" className="w-full">
-          <HugeiconsIcon icon={ICONS.actions.moreDetails} />
-          <span>{texts("actions.view.label")}</span>
-        </Button>
-      </CardFooter>
     </Card>
   );
 }
