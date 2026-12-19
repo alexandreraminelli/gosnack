@@ -1,20 +1,17 @@
 import { IMAGES } from "@/core/constants/images";
 import { ROUTES } from "@/core/constants/navigation/routes";
-import { type Cafeteria } from "@/domains/cafeterias";
+import type { Cafeteria, CafeteriaWithUnitName } from "@/domains/cafeterias";
 import EmptyMessage from "@/ui/shared/feedback/empty-message";
-import { PaginatedList } from "@/ui/shared/layout/paginated-list";
+import { ListViewParams, PaginatedList } from "@/ui/shared/layout/paginated-list";
 import { useTranslations } from "next-intl";
 
 /* Props -------------------------------------------------------------------- */
 /**
  * Props do componente {@link CafeteriaList}.
  */
-interface CafeteriaListProps {
-  cafeterias: Cafeteria[];
-  total: number;
-  page: number;
-  pageSize: number;
-  search?: string;
+interface CafeteriaListProps extends ListViewParams {
+  /** Lista de lanchonetes. */
+  cafeterias: Cafeteria[] | CafeteriaWithUnitName[];
 }
 
 /* Component ---------------------------------------------------------------- */

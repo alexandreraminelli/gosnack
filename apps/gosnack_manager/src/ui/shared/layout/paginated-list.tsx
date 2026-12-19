@@ -4,12 +4,29 @@ import { PaginationNav } from "@/ui/shared/navigation/pagination-nav";
 import { cn } from "cn";
 
 /* Props -------------------------------------------------------------------- */
+
+/**
+ * Parâmetros compartilháveis de visualização de lista.
+ */
+export interface ListViewParams {
+  /** Quantidade total de itens. */
+  total: number;
+
+  /** Página atual na paginação. */
+  page: number;
+  /** Quantidade de itens por página. */
+  pageSize: number;
+
+  /** Termo de pesquisa. */
+  search?: string;
+}
+
 /**
  * Props do componente {@link PaginatedList}.
  *
  * @template T Tipo dos itens da lista. Deve ter a propriedade `id` do tipo string.
  */
-interface PaginatedListProps<T extends { id: string }> {
+interface PaginatedListProps<T extends { id: string }> extends Omit<ListViewParams, "search"> {
   /** Título da lista. */
   label: string;
   /** Se o título deve ser visível apenas para leitores e tela e semântica. */
@@ -20,13 +37,6 @@ interface PaginatedListProps<T extends { id: string }> {
 
   /** Como renderizar cada item (ex: card). */
   renderItem: (item: T) => React.ReactNode;
-
-  /** Quantidade total de itens. */
-  total: number;
-  /** Página atual na paginação. */
-  page: number;
-  /** Quantidade de itens por página. */
-  pageSize: number;
 
   /** Rota da listagem, usada para montar os links de paginação. */
   path: string;

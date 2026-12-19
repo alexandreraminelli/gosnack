@@ -2,7 +2,7 @@ import { IMAGES } from "@/core/constants/images";
 import { ROUTES } from "@/core/constants/navigation/routes";
 import { SchoolUnit } from "@/domains/units";
 import EmptyMessage from "@/ui/shared/feedback/empty-message";
-import { PaginatedList } from "@/ui/shared/layout/paginated-list";
+import { ListViewParams, PaginatedList } from "@/ui/shared/layout/paginated-list";
 import { useTranslations } from "next-intl";
 import { UnitCard } from "./unit-card";
 
@@ -10,12 +10,9 @@ import { UnitCard } from "./unit-card";
 /**
  * Props do componente {@link UnitList}.
  */
-interface UnitListProps {
+interface UnitListProps extends ListViewParams {
+  /** Lista de unidades. */
   units: SchoolUnit[];
-  total: number;
-  page: number;
-  pageSize: number;
-  search?: string;
 }
 
 /* Component ---------------------------------------------------------------- */
