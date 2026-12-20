@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gosnack_client/core/extensions/build_context_x.dart';
 import 'package:gosnack_client/core/resources/icons.dart';
@@ -8,6 +7,7 @@ import 'package:gosnack_client/core/theme/dimensions/spacing.dart';
 import 'package:gosnack_client/core/widgets/common/texts/form_header.dart';
 import 'package:gosnack_client/core/widgets/layout/main_appbar.dart';
 import 'package:gosnack_client/core/widgets/ui/button.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tela de login do aplicativo.
 class LoginScreen extends StatelessWidget {

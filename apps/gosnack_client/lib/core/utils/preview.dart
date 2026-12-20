@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:gosnack_client/core/theme/theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Classe que define o tema do Flutter Widget Preview para o app GoSnack.
 final class GoSnackPreviewTheme extends PreviewThemeData {

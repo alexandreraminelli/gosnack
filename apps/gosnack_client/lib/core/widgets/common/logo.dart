@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gosnack_client/core/extensions/build_context_x.dart';
 import 'package:gosnack_client/core/extensions/context_extensions.dart';
 import 'package:gosnack_client/core/resources/vectors.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Variações da logo do aplicativo.
 enum LogoVariation {

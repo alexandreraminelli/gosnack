@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:gosnack_client/core/extensions/build_context_x.dart';
@@ -10,6 +9,7 @@ import 'package:gosnack_client/core/theme/dimensions/spacing.dart';
 import 'package:gosnack_client/core/widgets/ui/button.dart';
 import 'package:gosnack_client/features/onboarding/presentation/cubit/on_boarding_cubit.dart';
 import 'package:gosnack_client/features/onboarding/presentation/widgets/on_boarding_slide.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 /// Carrossel de slides do OnBoarding.

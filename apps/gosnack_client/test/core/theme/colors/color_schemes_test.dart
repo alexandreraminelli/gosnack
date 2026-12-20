@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gosnack_client/core/theme/colors/app_palette.dart';
 import 'package:gosnack_client/core/theme/colors/color_schemes.dart';
 import 'package:gosnack_client/core/theme/colors/colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('AppColorSchemes', () {

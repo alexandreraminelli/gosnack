@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gosnack_client/core/router/routes.dart';
@@ -7,6 +6,7 @@ import 'package:gosnack_client/core/theme/dimensions/sizes.dart';
 import 'package:gosnack_client/core/widgets/common/logo.dart';
 import 'package:gosnack_client/features/onboarding/presentation/cubit/on_boarding_cubit.dart';
 import 'package:gosnack_client/features/onboarding/presentation/widgets/on_boarding_carrousel.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tela de OnBoarding (Boas-Vindas).
 class OnBoardingScreen extends StatelessWidget {

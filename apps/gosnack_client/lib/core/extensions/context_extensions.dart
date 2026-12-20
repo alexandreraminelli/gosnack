@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:gosnack_client/core/theme/colors/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Extensão para acessar o tema do contexto do Material de forma mais
 /// conveniente.

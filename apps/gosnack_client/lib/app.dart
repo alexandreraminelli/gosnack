@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gosnack_client/core/theme/theme.dart';
 import 'package:gosnack_client/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget raiz do aplicativo GoSnack.
 class GoSnackApp extends StatelessWidget {

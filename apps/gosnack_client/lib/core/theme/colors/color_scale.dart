@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Escala de 10 tons (50, 100, 200, ..., 800, 900) de uma cor.
 @immutable

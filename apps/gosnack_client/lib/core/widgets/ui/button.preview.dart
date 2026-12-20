@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:gosnack_client/core/resources/icons.dart';
 import 'package:gosnack_client/core/utils/preview.dart';
 import 'package:gosnack_client/core/widgets/ui/button.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Pré-visualização do botão primário.
 @GoSnackPreview(

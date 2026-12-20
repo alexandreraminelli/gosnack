@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:gosnack_client/core/theme/colors/color_scale.dart';
 import 'package:gosnack_client/core/theme/colors/colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Cores que variam entre o tema claro e o escuro.
 @immutable

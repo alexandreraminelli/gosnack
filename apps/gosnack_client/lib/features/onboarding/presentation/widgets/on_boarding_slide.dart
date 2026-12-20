@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:gosnack_client/core/extensions/context_extensions.dart';
 import 'package:gosnack_client/core/resources/animations.dart';
@@ -6,6 +5,7 @@ import 'package:gosnack_client/core/theme/dimensions/sizes.dart';
 import 'package:gosnack_client/core/theme/dimensions/spacing.dart';
 import 'package:gosnack_client/core/utils/preview.dart';
 import 'package:lottie/lottie.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Slide que compõe o carrossel de OnBoarding.
 class OnBoardingSlide extends StatelessWidget {

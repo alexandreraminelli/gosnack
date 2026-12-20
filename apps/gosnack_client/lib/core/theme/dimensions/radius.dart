@@ -1,7 +1,7 @@
 // ignore_for_file: public_member_api_docs Nomes autodescritivos.
 
-import 'package:flutter/material.dart';
 import 'package:gosnack_client/core/theme/dimensions/sizes.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Raio de borda do aplicativo.
 abstract final class KRadius {

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +11,7 @@ import 'package:gosnack_client/core/widgets/layout/main_appbar.dart';
 import 'package:gosnack_client/core/widgets/ui/button.dart';
 import 'package:gosnack_client/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:gosnack_client/features/auth/presentation/widgets/sign_up_form.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tela de criação de conta.
 class CreateAccountScreen extends StatelessWidget {
@@ -45,7 +45,7 @@ class CreateAccountScreen extends StatelessWidget {
 
 class _CreateAccountView extends StatelessWidget {
   // Constructors ----------------------------------------------------------- //
-  const new({super.key});
+  const new();
 
   // Build Method ----------------------------------------------------------- //
   @override

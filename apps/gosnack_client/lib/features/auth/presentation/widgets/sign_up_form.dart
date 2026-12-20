@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -9,6 +8,7 @@ import 'package:gosnack_client/core/widgets/ui/button.dart';
 import 'package:gosnack_client/core/widgets/ui/icon_widget.dart';
 import 'package:gosnack_client/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:gosnack_client/features/auth/presentation/validators/auth_validators.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Formulário de criação de conta com e-mail e senha.
 class SignUpForm extends StatefulWidget {

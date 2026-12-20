@@ -6,8 +6,8 @@ version: 0.1.0+1
 
 # Environment ---------------------------------------------------------------- #
 environment:
-  sdk: ^3.13.7 # Versão do Dart
-  flutter: ^3.47.9 # Versão do Flutter
+  sdk: ^3.14.3 # Versão do Dart
+  flutter: ^3.50.3 # Versão do Flutter
 
 # Dependencies --------------------------------------------------------------- #
 dependencies:
@@ -17,6 +17,8 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
+  flutter_localizations:
+    sdk: flutter
   flutter_native_splash: ^2.4.8
   flutter_svg: ^2.4.0
   gap: ^3.1.0
@@ -27,6 +29,7 @@ dependencies:
   intl: ^0.20.3
   logger: ^2.8.0
   lottie: ^3.8.2
+  material_ui: ^1.14.0
   shared_preferences: ^2.5.6
   smooth_page_indicator: ^3.0.0
   supabase_flutter: ^2.18.3
@@ -37,10 +40,9 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  google_sign_in_platform_interface: any
   mocktail: ^1.0.5
   very_good_analysis: ^11.0.0
-
-# Flutter Configuration ------------------------------------------------------ #
 flutter:
   uses-material-design: true
   generate: true # Gerar arquivos de internacionalização automaticamente

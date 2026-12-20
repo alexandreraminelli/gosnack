@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gosnack_client/core/di/injection_container.dart';
@@ -8,6 +7,7 @@ import 'package:gosnack_client/features/auth/presentation/views/create_account_s
 import 'package:gosnack_client/features/auth/presentation/views/login_screen.dart';
 import 'package:gosnack_client/features/onboarding/presentation/cubit/on_boarding_cubit.dart';
 import 'package:gosnack_client/features/onboarding/presentation/views/on_boarding_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Função de redirecionamento para o [GoRouter] com base no estado da sessão do
 /// usuário.

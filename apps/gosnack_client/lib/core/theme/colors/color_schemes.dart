@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:gosnack_client/core/theme/colors/app_palette.dart';
 import 'package:gosnack_client/core/theme/colors/colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Esquema de cores do app para o modo claro e escuro.
 abstract final class AppColorSchemes {

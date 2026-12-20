@@ -1,7 +1,7 @@
 // ignore_for_file: public_member_api_docs Nomes de propriedades tipográficas
 // são autoexplicativos
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tipografia do aplicativo.
 abstract final class AppTypography {

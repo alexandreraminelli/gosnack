@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:gosnack_client/core/extensions/build_context_x.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Validações em comum do aplicativo.
 abstract class AppValidators {

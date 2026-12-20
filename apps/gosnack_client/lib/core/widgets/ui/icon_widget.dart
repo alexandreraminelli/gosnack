@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:gosnack_client/core/extensions/context_extensions.dart';
 import 'package:gosnack_client/core/resources/icons.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget de ícone do aplicativo.
 ///

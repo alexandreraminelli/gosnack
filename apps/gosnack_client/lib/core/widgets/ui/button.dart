@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:gosnack_client/core/extensions/context_extensions.dart';
 import 'package:gosnack_client/core/resources/icons.dart';
@@ -9,6 +8,7 @@ import 'package:gosnack_client/core/theme/dimensions/sizes.dart';
 import 'package:gosnack_client/core/theme/dimensions/spacing.dart';
 import 'package:gosnack_client/core/theme/typography/typography.dart';
 import 'package:gosnack_client/core/widgets/ui/icon_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Button Properties -------------------------------------------------------- //
 
