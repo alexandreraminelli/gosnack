@@ -57,16 +57,8 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
     // Main Widget ---------------------------------------------------------- //
     return AppBar(
       // Appearance --------------------------------------------------------- //
-      backgroundColor: context.palette.content2,
-      foregroundColor: context.palette.content2foreground,
+      foregroundColor: context.palette.foreground,
       elevation: 0, // sem sombra
-      // Border radius:
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(KSizes.radiusLg),
-        ),
-      ),
-
       // Title -------------------------------------------------------------- //
       centerTitle: true,
       title: title,
