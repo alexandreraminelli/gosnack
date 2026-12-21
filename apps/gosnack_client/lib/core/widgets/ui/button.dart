@@ -47,8 +47,8 @@ enum ButtonVariant {
       border: null,
     ),
     secondary => (
-      background: palette.defaultScale[100],
-      foreground: palette.defaultScale[900],
+      background: palette.defaultColor,
+      foreground: palette.accentSoftForeground,
       border: AppColors.primary,
     ),
     tertiary => (
@@ -62,13 +62,13 @@ enum ButtonVariant {
       border: palette.defaultColor,
     ),
     warning => (
-      background: AppColors.warning,
-      foreground: AppColors.warningForeground,
+      background: palette.warning,
+      foreground: palette.warningForeground,
       border: null,
     ),
     danger => (
-      background: AppColors.danger,
-      foreground: AppColors.dangerForeground,
+      background: palette.danger,
+      foreground: palette.dangerForeground,
       border: null,
     ),
   };

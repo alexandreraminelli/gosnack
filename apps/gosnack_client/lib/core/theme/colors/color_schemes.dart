@@ -22,8 +22,8 @@ abstract final class AppColorSchemes {
       primary: AppColors.primary,
       onPrimary: AppColors.primaryForeground,
 
-      error: AppColors.danger,
-      onError: AppColors.dangerForeground,
+      error: palette.danger,
+      onError: palette.dangerForeground,
 
       // Variam Com O Tema -------------------------------------------------- //
       secondary: palette.defaultColor,
@@ -31,14 +31,14 @@ abstract final class AppColorSchemes {
 
       surface: palette.background,
       onSurface: palette.foreground,
-      onSurfaceVariant: palette.defaultScale[600],
-      surfaceContainerLow: palette.defaultScale[50],
-      surfaceContainer: palette.defaultScale[100],
-      surfaceContainerHigh: palette.defaultScale[200],
-      surfaceContainerHighest: palette.defaultScale[300],
+      onSurfaceVariant: palette.muted,
+      surfaceContainerLow: palette.surface,
+      surfaceContainer: palette.surfaceSecondary,
+      surfaceContainerHigh: palette.surfaceTertiary,
+      surfaceContainerHighest: palette.surfaceTertiary,
 
       outline: palette.defaultColor,
-      outlineVariant: palette.divider,
+      outlineVariant: palette.separatorSecondary,
     );
   }
 }

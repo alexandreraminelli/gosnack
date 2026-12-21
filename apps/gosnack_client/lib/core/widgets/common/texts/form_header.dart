@@ -49,7 +49,7 @@ class FormHeader extends StatelessWidget {
                 subtitle!,
                 textAlign: TextAlign.center,
                 style: context.textTheme.bodyMedium?.copyWith(
-                  color: context.palette.content4foreground,
+                  color: context.palette.foreground,
                 ),
               ),
             ],

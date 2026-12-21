@@ -44,7 +44,7 @@ abstract final class AppTheme {
 
       // Material Widgets --------------------------------------------------- //
       dividerTheme: DividerThemeData(
-        color: palette.divider,
+        color: palette.separator,
         thickness: KSizes.borderSm,
         space: KSizes.borderSm,
       ),

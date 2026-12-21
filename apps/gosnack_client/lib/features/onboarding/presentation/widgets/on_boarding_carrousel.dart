@@ -110,8 +110,8 @@ class _OnBoardingCarrouselState extends State<OnBoardingCarrousel> {
       effect: ExpandingDotsEffect(
         dotHeight: KSizes.xs2, // espessura
         // Cor dos pontos:
-        dotColor: context.palette.content4,
-        activeDotColor: context.palette.content1foreground,
+        dotColor: context.palette.defaultColor,
+        activeDotColor: context.palette.accent,
       ),
     );
 

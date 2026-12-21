@@ -1,154 +1,244 @@
-import 'package:gosnack_client/core/theme/colors/color_scale.dart';
+// ignore_for_file: public_member_api_docs - Os nomes das cores são
+// autodescritivas
+
 import 'package:gosnack_client/core/theme/colors/colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Cores que variam entre o tema claro e o escuro.
 @immutable
 class AppPalette extends ThemeExtension<AppPalette> {
-  // Constructor ------------------------------------------------------------ //
-
+  // ------------------------------------------------------------------------ //
+  //                                Constructor                               //
+  // ------------------------------------------------------------------------ //
   /// Construtor do [AppPalette] que recebe todas as cores necessárias para o
   /// tema.
   const new({
-    required this.background,
-    required this.foreground,
+    // Accent --------------------------------------------------------------- //
+    required this.accent,
+    required this.accentForeground,
+    required this.accentSoftForeground,
 
-    required this.divider,
+    // Default -------------------------------------------------------------- //
     required this.defaultColor,
     required this.defaultForeground,
 
-    required this.content1,
-    required this.content2,
-    required this.content3,
-    required this.content4,
+    // Success -------------------------------------------------------------- //
+    required this.success,
+    required this.successForeground,
 
-    required this.content1foreground,
-    required this.content2foreground,
-    required this.content3foreground,
-    required this.content4foreground,
+    // Warning -------------------------------------------------------------- //
+    required this.warning,
+    required this.warningForeground,
 
-    required this.primaryScale,
-    required this.defaultScale,
-    required this.successScale,
-    required this.warningScale,
-    required this.dangerScale,
+    // Danger --------------------------------------------------------------- //
+    required this.danger,
+    required this.dangerForeground,
+
+    // Separator ------------------------------------------------------------ //
+    required this.separator,
+    required this.separatorSecondary,
+    required this.separatorTertiary,
+
+    // Foreground ----------------------------------------------------------- //
+    required this.foreground,
+    required this.muted,
+    required this.segment,
+    required this.overlay,
+
+    // Field ---------------------------------------------------------------- //
+    required this.fieldBorder,
+    required this.fieldBackground,
+    required this.fieldForeground,
+
+    // Surface -------------------------------------------------------------- //
+    required this.surface,
+    required this.surfaceForeground,
+    required this.surfaceSecondary,
+    required this.surfaceSecondaryForeground,
+    required this.surfaceTertiary,
+    required this.surfaceTertiaryForeground,
+
+    // Background ----------------------------------------------------------- //
+    required this.background,
+    required this.backgroundSecondary,
+    required this.backgroundTertiary,
+    required this.backgroundInverse,
   });
 
-  // Properties ------------------------------------------------------------- //
+  // ------------------------------------------------------------------------ //
+  //                               Color Tokens                               //
+  // ------------------------------------------------------------------------ //
 
-  /// Cor de fundo do app.
-  final Color background;
+  // Accent (Primary) ------------------------------------------------------- //
+  final Color accent;
+  final Color accentForeground;
+  final Color accentSoftForeground;
 
-  /// Cor de primeiro plano do app (texto, ícones, etc.).
-  final Color foreground;
-
-  /// Cor de divisória do app (linhas, bordas, etc.).
-  final Color divider;
-
-  /// Cor padrão do app (usada em cards, containers, etc).
+  // Default ---------------------------------------------------------------- //
   final Color defaultColor;
-
-  /// Cor de primeiro plano padrão do app (usada em texto, ícones, etc).
   final Color defaultForeground;
 
-  /// Escala da cor primária do app.
-  final ColorScale primaryScale;
+  // Success ---------------------------------------------------------------- //
+  final Color success;
+  final Color successForeground;
 
-  /// Escala da cor neutra do app.
-  final Color content1;
+  // Warning ---------------------------------------------------------------- //
+  final Color warning;
+  final Color warningForeground;
 
-  /// Escala da cor neutra do app.
-  final Color content2;
+  // Danger ----------------------------------------------------------------- //
+  final Color danger;
+  final Color dangerForeground;
 
-  /// Escala da cor neutra do app.
-  final Color content3;
+  // Separator -------------------------------------------------------------- //
+  final Color separator;
+  final Color separatorSecondary;
+  final Color separatorTertiary;
 
-  /// Escala da cor neutra do app.
-  final Color content4;
+  // Foreground ------------------------------------------------------------- //
+  final Color foreground;
+  final Color muted;
+  final Color segment;
+  final Color overlay;
 
-  /// Foreground da cor neutra do app.
-  final Color content1foreground;
+  // Field ------------------------------------------------------------------ //
+  final Color fieldBackground;
+  final Color fieldForeground;
+  final Color fieldBorder;
 
-  /// Foreground da cor neutra do app.
-  final Color content2foreground;
+  // Surface ---------------------------------------------------------------- //
+  final Color surface;
+  final Color surfaceForeground;
+  final Color surfaceSecondary;
+  final Color surfaceSecondaryForeground;
+  final Color surfaceTertiary;
+  final Color surfaceTertiaryForeground;
 
-  /// Foreground da cor neutra do app.
-  final Color content3foreground;
+  // Background ------------------------------------------------------------- //
+  final Color background;
+  final Color backgroundSecondary;
+  final Color backgroundTertiary;
+  final Color backgroundInverse;
 
-  /// Foreground da cor neutra do app.
-  final Color content4foreground;
-
-  /// Escala da cor neutra do app.
-  final ColorScale defaultScale;
-
-  /// Escala da cor de sucesso do app.
-  final ColorScale successScale;
-
-  /// Escala da cor de aviso do app.
-  final ColorScale warningScale;
-
-  /// Escala da cor de perigo do app.
-  final ColorScale dangerScale;
-
-  // Light Colors ----------------------------------------------------------- //
+  // ------------------------------------------------------------------------ //
+  //                               Light Colors                               //
+  // ------------------------------------------------------------------------ //
 
   /// Paleta de cores no modo claro.
   static const light = AppPalette(
-    background: AppColors.white,
-    foreground: AppColors.onWhite,
+    // Accent --------------------------------------------------------------- //
+    accent: AppColors.primary,
+    accentForeground: AppColors.primaryForeground,
+    accentSoftForeground: AppColors.primary900,
 
-    divider: AppColors.blackAlpha15,
+    // Default -------------------------------------------------------------- //
+    defaultColor: Color(0xFFEBEBEC),
+    defaultForeground: AppColors.eclipse,
 
-    defaultColor: AppColors.zinc300,
-    defaultForeground: AppColors.black,
+    // Success -------------------------------------------------------------- //
+    success: Color(0xFF17C964),
+    successForeground: AppColors.eclipse,
 
-    content1: AppColors.zinc50,
-    content2: AppColors.zinc100,
-    content3: AppColors.zinc300,
-    content4: AppColors.zinc300,
+    // Warning -------------------------------------------------------------- //
+    warning: Color(0xFFF5A524),
+    warningForeground: AppColors.eclipse,
 
-    content1foreground: AppColors.zinc900,
-    content2foreground: AppColors.zinc800,
-    content3foreground: AppColors.zinc700,
-    content4foreground: AppColors.zinc600,
+    // Danger --------------------------------------------------------------- //
+    danger: Color(0xFFFF383C),
+    dangerForeground: AppColors.snow,
 
-    primaryScale: AppColors.primaryScale,
-    defaultScale: AppColors.zincScale,
-    successScale: AppColors.successScale,
-    warningScale: AppColors.warningScale,
-    dangerScale: AppColors.dangerScale,
+    // Separator ------------------------------------------------------------ //
+    separator: Color(0xFFE4E4E7),
+    separatorSecondary: Color(0xFFD7D7D7),
+    separatorTertiary: Color(0xFFCDCDCE),
+
+    // Foreground ----------------------------------------------------------- //
+    foreground: AppColors.eclipse,
+    muted: AppColors.zinc600,
+    segment: AppColors.eclipse,
+    overlay: Color(0xFF18181B),
+
+    // Field ---------------------------------------------------------------- //
+    fieldBackground: AppColors.white,
+    fieldForeground: AppColors.eclipse,
+    fieldBorder: Color(0xFFDEDEE0),
+
+    // Surface -------------------------------------------------------------- //
+    surface: AppColors.white,
+    surfaceForeground: AppColors.eclipse,
+    surfaceSecondary: Color(0xFFEFEFF0),
+    surfaceSecondaryForeground: AppColors.eclipse,
+    surfaceTertiary: Color(0xFFEAEAEB),
+    surfaceTertiaryForeground: AppColors.eclipse,
+
+    // Background ----------------------------------------------------------- //
+    background: Color(0xFFF5F5F5),
+    backgroundSecondary: Color(0xFFEBEBEB),
+    backgroundTertiary: Color(0xFFE1E1E1),
+    backgroundInverse: AppColors.eclipse,
   );
 
-  // Dark Colors ------------------------------------------------------------ //
+  // ------------------------------------------------------------------------ //
+  //                                Dark Colors                               //
+  // ------------------------------------------------------------------------ //
 
   /// Paleta de cores pro modo escuro.
-  static final dark = AppPalette(
-    background: AppColors.black,
-    foreground: AppColors.onBlack,
+  static const dark = AppPalette(
+    // Accent --------------------------------------------------------------- //
+    accent: AppColors.primary,
+    accentForeground: AppColors.primaryForeground,
+    accentSoftForeground: AppColors.primary400,
 
-    divider: AppColors.whiteAlpha15,
+    // Default -------------------------------------------------------------- //
+    defaultColor: Color(0xFF27272A),
+    defaultForeground: AppColors.snow,
 
-    defaultColor: AppColors.zinc700,
-    defaultForeground: AppColors.white,
+    // Success -------------------------------------------------------------- //
+    success: Color(0xFF17C964),
+    successForeground: AppColors.eclipse,
 
-    content1: AppColors.zinc900,
-    content2: AppColors.zinc800,
-    content3: AppColors.zinc700,
-    content4: AppColors.zinc600,
+    // Warning -------------------------------------------------------------- //
+    warning: Color(0xFFF7B750),
+    warningForeground: AppColors.eclipse,
 
-    content1foreground: AppColors.zinc300,
-    content2foreground: AppColors.zinc200,
-    content3foreground: AppColors.zinc100,
-    content4foreground: AppColors.zinc50,
+    // Danger --------------------------------------------------------------- //
+    danger: Color(0xFFDB3B3E),
+    dangerForeground: AppColors.snow,
 
-    primaryScale: AppColors.primaryScale.reversed,
-    defaultScale: AppColors.zincScale.reversed,
-    successScale: AppColors.successScale.reversed,
-    warningScale: AppColors.warningScale.reversed,
-    dangerScale: AppColors.dangerScale.reversed,
+    // Separator ------------------------------------------------------------ //
+    separator: Color(0xFF1A1A1D),
+    separatorSecondary: Color(0xFF353538),
+    separatorTertiary: Color(0xFF3C3C3F),
+
+    // Foreground ----------------------------------------------------------- //
+    foreground: AppColors.snow,
+    muted: AppColors.zinc400,
+    segment: AppColors.snow,
+    overlay: Color(0xFFFCFCFC),
+
+    // Field ---------------------------------------------------------------- //
+    fieldBackground: AppColors.eclipse,
+    fieldForeground: AppColors.snow,
+    fieldBorder: Color(0xFF28282C),
+
+    // Surface -------------------------------------------------------------- //
+    surface: AppColors.eclipse,
+    surfaceForeground: AppColors.snow,
+    surfaceSecondary: Color(0xFF232325),
+    surfaceSecondaryForeground: AppColors.snow,
+    surfaceTertiary: Color(0xFF262728),
+    surfaceTertiaryForeground: AppColors.snow,
+
+    // Background ----------------------------------------------------------- //
+    background: Color(0xFF060607),
+    backgroundSecondary: Color(0xFF0C0C0E),
+    backgroundTertiary: Color(0xFF131316),
+    backgroundInverse: AppColors.snow,
   );
 
-  // ThemeExtension --------------------------------------------------------- //
+  // ------------------------------------------------------------------------ //
+  //                             Theme Extensions                             //
+  // ------------------------------------------------------------------------ //
 
   @override
   AppPalette copyWith() => this;

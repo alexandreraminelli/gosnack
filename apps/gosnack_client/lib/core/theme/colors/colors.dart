@@ -10,10 +10,9 @@ abstract final class AppColors {
   // Base ------------------------------------------------------------------- //
 
   static const Color white = Colors.white;
+  static const Color snow = Color(0xFFFCFCFC);
   static const Color black = Colors.black;
-
-  static const Color onWhite = Color(0xFF11181C);
-  static const Color onBlack = Color(0xFFECEDEE);
+  static const Color eclipse = Color(0xFF18181B);
 
   // Transparências --------------------------------------------------------- //
 
@@ -51,7 +50,6 @@ abstract final class AppColors {
   static const Color primaryForeground = black;
 
   // Zinc ------------------------------------------------------------------- //
-
   static const Color zinc50 = Color(0xFFFAFAFA);
   static const Color zinc100 = Color(0xFFF4F4F5);
   static const Color zinc200 = Color(0xFFE4E4E7);
@@ -76,90 +74,16 @@ abstract final class AppColors {
     zinc900,
   ]);
 
-  // Success ---------------------------------------------------------------- //
-
-  static const Color success50 = Color(0xFFE8FAF0);
-  static const Color success100 = Color(0xFFD1F4E0);
-  static const Color success200 = Color(0xFFA2E9C1);
-  static const Color success300 = Color(0xFF74DFA2);
-  static const Color success400 = Color(0xFF45D483);
-  static const Color success500 = Color(0xFF17C964);
-  static const Color success600 = Color(0xFF12A150);
-  static const Color success700 = Color(0xFF0E793C);
-  static const Color success800 = Color(0xFF095028);
-  static const Color success900 = Color(0xFF052814);
-
-  static const ColorScale successScale = ColorScale([
-    success50,
-    success100,
-    success200,
-    success300,
-    success400,
-    success500,
-    success600,
-    success700,
-    success800,
-    success900,
-  ]);
-
-  static const Color success = success500;
-  static const Color successForeground = black;
-
-  // Warning ---------------------------------------------------------------- //
-
-  static const Color warning50 = Color(0xFFFEFCE8);
-  static const Color warning100 = Color(0xFFFDEDD3);
-  static const Color warning200 = Color(0xFFFBDBA7);
-  static const Color warning300 = Color(0xFFF9C97C);
-  static const Color warning400 = Color(0xFFF7B750);
-  static const Color warning500 = Color(0xFFF5A524);
-  static const Color warning600 = Color(0xFFC4841D);
-  static const Color warning700 = Color(0xFF936316);
-  static const Color warning800 = Color(0xFF62420E);
-  static const Color warning900 = Color(0xFF312107);
-
-  static const ColorScale warningScale = ColorScale([
-    warning50,
-    warning100,
-    warning200,
-    warning300,
-    warning400,
-    warning500,
-    warning600,
-    warning700,
-    warning800,
-    warning900,
-  ]);
-
-  static const Color warning = warning500;
-  static const Color warningForeground = black;
-
-  // Danger ----------------------------------------------------------------- //
-
-  static const Color danger50 = Color(0xFFFEE7EF);
-  static const Color danger100 = Color(0xFFFDD0DF);
-  static const Color danger200 = Color(0xFFFAA0BF);
-  static const Color danger300 = Color(0xFFF871A0);
-  static const Color danger400 = Color(0xFFF54180);
-  static const Color danger500 = Color(0xFFF31260);
-  static const Color danger600 = Color(0xFFC20E4D);
-  static const Color danger700 = Color(0xFF920B3A);
-  static const Color danger800 = Color(0xFF610726);
-  static const Color danger900 = Color(0xFF310413);
-
-  static const ColorScale dangerScale = ColorScale([
-    danger50,
-    danger100,
-    danger200,
-    danger300,
-    danger400,
-    danger500,
-    danger600,
-    danger700,
-    danger800,
-    danger900,
-  ]);
-
-  static const Color danger = danger500;
-  static const Color dangerForeground = white;
+  // Neutral ---------------------------------------------------------------- //
+  static const Color neutral50 = Color(0xFFFAFAFA);
+  static const Color neutral100 = Color(0xFFF5F5F5);
+  static const Color neutral200 = Color(0xFFE5E5E5);
+  static const Color neutral300 = Color(0xFFD4D4D4);
+  static const Color neutral400 = Color(0xFFA3A3A3);
+  static const Color neutral500 = Color(0xFF737373);
+  static const Color neutral600 = Color(0xFF525252);
+  static const Color neutral700 = Color(0xFF404040);
+  static const Color neutral800 = Color(0xFF262626);
+  static const Color neutral900 = Color(0xFF171717);
+  static const Color neutral950 = Color(0xFF0A0A0A);
 }
