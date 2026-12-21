@@ -46,6 +46,16 @@ abstract final class AuthValidators {
     return null;
   }
 
+  /// Validar campo de senha atual.
+  static String? validateCurrentPassword(
+    String? value, {
+    required BuildContext context,
+  }) {
+    final password = value ?? '';
+    if (password.isEmpty) return context.l10n.validationRequiredField;
+    return null;
+  }
+
   /// Validar campos de nome (primeiro e último).
   static String? validateName(
     String? value, {

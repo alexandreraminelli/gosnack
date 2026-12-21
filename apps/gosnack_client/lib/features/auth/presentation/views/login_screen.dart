@@ -1,4 +1,7 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:gosnack_client/core/di/injection_container.dart';
 import 'package:gosnack_client/core/extensions/build_context_x.dart';
 import 'package:gosnack_client/core/resources/icons.dart';
 import 'package:gosnack_client/core/router/routes.dart';
@@ -7,6 +10,8 @@ import 'package:gosnack_client/core/theme/dimensions/spacing.dart';
 import 'package:gosnack_client/core/widgets/common/texts/form_header.dart';
 import 'package:gosnack_client/core/widgets/layout/main_appbar.dart';
 import 'package:gosnack_client/core/widgets/ui/button.dart';
+import 'package:gosnack_client/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:gosnack_client/features/auth/presentation/widgets/login_form.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Tela de login do aplicativo.
@@ -58,28 +63,48 @@ class LoginScreen extends StatelessWidget {
       ],
     );
 
-    return Scaffold(
-      // AppBar ------------------------------------------------------------- //
-      appBar: const MainAppBar(),
-      // Body --------------------------------------------------------------- //
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: KSpacing.horizontalScreenPadding.copyWith(
-            bottom: KSizes.md,
-          ),
-          child: Column(
-            children: [
-              // Header ----------------------------------------------------- //
-              FormHeader(
-                title: context.l10n.authLoginTitle,
-                subtitle: context.l10n.authLoginSubTitle,
+    return BlocProvider(
+      create: (context) => sl<AuthBloc>(),
+      child: BlocListener<AuthBloc, AuthState>(
+        // Escutar apenas quando houver erro de autenticação
+        listenWhen: (_, state) => state is AuthError,
+
+        // Exibir uma mensagem de erro quando ocorrer um erro de autenticação
+        listener: (context, state) {
+          if (state is AuthError) {
+            // TODO(SnackBar): Criar SnackBar customizado
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(SnackBar(content: Text(state.message)));
+          }
+        },
+
+        child: Scaffold(
+          // AppBar ------------------------------------------------------------- //
+          appBar: const MainAppBar(),
+          // Body --------------------------------------------------------------- //
+          body: SingleChildScrollView(
+            child: Padding(
+              padding: KSpacing.horizontalScreenPadding.copyWith(
+                bottom: KSizes.md,
               ),
+              child: Column(
+                children: [
+                  // Header ----------------------------------------------------- //
+                  FormHeader(
+                    title: context.l10n.authLoginTitle,
+                    subtitle: context.l10n.authLoginSubTitle,
+                  ),
 
-              // Form ------------------------------------------------------- //
+                  // Form ------------------------------------------------------- //
+                  const LoginForm(),
 
-              // Footer ----------------------------------------------------- //
-              footer,
-            ],
+                  // Footer ----------------------------------------------------- //
+                  const Gap(KSizes.xl2),
+                  footer,
+                ],
+              ),
+            ),
           ),
         ),
       ),

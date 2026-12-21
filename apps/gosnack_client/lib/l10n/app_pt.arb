@@ -20,6 +20,10 @@
   "@authLastNameLabel": {
     "description": "Rótulo de último nome"
   },
+  "authLoginSubmit": "Login",
+  "@authLoginSubmit": {
+    "description": "Ação de submeter formulário de login"
+  },
   "authLoginSubTitle": "Entre com sua conta para explorar o cardápio da lanchonete do seu colégio, fazer pedidos e aproveitar seus intervalos ao máximo!",
   "@authLoginSubTitle": {
     "description": "Subtítulo da tela de login."
@@ -60,7 +64,7 @@
   "@authSignIn": {
     "description": "Ação de realizar login no aplicativo."
   },
-  "authSignInCTA": "Já tem uma conta? Entre agora!",
+  "authSignInCTA": "Já tem uma conta? Entre agora",
   "@authSignInCTA": {
     "description": "Chamada para ação para o formulário de login."
   },

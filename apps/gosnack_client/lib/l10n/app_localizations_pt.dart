@@ -26,6 +26,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get authLastNameLabel => 'Último Nome';
 
   @override
+  String get authLoginSubmit => 'Login';
+
+  @override
   String get authLoginSubTitle =>
       'Entre com sua conta para explorar o cardápio da lanchonete do seu colégio, fazer pedidos e aproveitar seus intervalos ao máximo!';
 
@@ -62,7 +65,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get authSignIn => 'Entrar';
 
   @override
-  String get authSignInCTA => 'Já tem uma conta? Entre agora!';
+  String get authSignInCTA => 'Já tem uma conta? Entre agora';
 
   @override
   String get authSignInWithGoogle => 'Entrar com Google';

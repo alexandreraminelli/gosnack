@@ -121,6 +121,12 @@ abstract class AppLocalizations {
   /// **'Último Nome'**
   String get authLastNameLabel;
 
+  /// Ação de submeter formulário de login
+  ///
+  /// In pt, this message translates to:
+  /// **'Login'**
+  String get authLoginSubmit;
+
   /// Subtítulo da tela de login.
   ///
   /// In pt, this message translates to:
@@ -184,7 +190,7 @@ abstract class AppLocalizations {
   /// Chamada para ação para o formulário de login.
   ///
   /// In pt, this message translates to:
-  /// **'Já tem uma conta? Entre agora!'**
+  /// **'Já tem uma conta? Entre agora'**
   String get authSignInCTA;
 
   /// Ação de realizar login no aplicativo com Google.
