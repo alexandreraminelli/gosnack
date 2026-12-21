@@ -228,7 +228,7 @@ class AppButton extends StatelessWidget {
       shape: WidgetStatePropertyAll(
         RoundedRectangleBorder(
           // Border Radius
-          borderRadius: KRadius.md,
+          borderRadius: KRadius.circularDefault,
           // Borda
           side: border == null
               ? BorderSide.none
